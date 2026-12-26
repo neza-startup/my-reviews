@@ -790,16 +790,18 @@ a {
   border-radius: 16px;
   background: rgba(47, 107, 255, 0.1);
   color: #2f6bff;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  line-height: 0;
   flex: none;
+  font-size: 22px;
 }
 
 .step-chip svg {
-  width: 28px;
-  height: 28px;
   display: block;
+  height: 1em;
+  width: auto;
 }
 
 .step h3 {
@@ -830,15 +832,19 @@ a {
   height: 52px;
   border-radius: 26px;
   background: var(--chip);
-  display: flex;
+  color: var(--blue);
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  line-height: 0;
   flex: none;
+  font-size: 20px;
 }
 
-.icon-bubble img {
-  width: 24px;
-  height: 24px;
+.icon-bubble svg {
+  display: block;
+  height: 1em;
+  width: auto;
 }
 
 .variants {
@@ -1112,15 +1118,17 @@ a {
   border-radius: 14px;
   background: rgba(47, 107, 255, 0.1);
   color: #2f6bff;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  line-height: 0;
+  font-size: 18px;
 }
 
 .usecase-icon svg {
-  width: 22px;
-  height: 22px;
   display: block;
+  height: 1em;
+  width: auto;
 }
 
 .usecase h3 {
@@ -1366,9 +1374,11 @@ a {
   border-radius: 50%;
   border: 2px solid #e1e4ea;
   background: #fff;
-  display: flex;
+  color: #8a91a0;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  line-height: 0;
   flex: none;
 }
 
@@ -1377,29 +1387,37 @@ a {
   height: 44px;
   border-radius: 50%;
   background: #f1f2f5;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  line-height: 0;
+  font-size: 18px;
 }
 
-.journey-icon img {
-  width: 22px;
-  height: 22px;
+.journey-icon svg {
+  display: block;
+  height: 1em;
+  width: auto;
 }
 
 .journey-icon[data-tone="amber"] {
   background: #fff9ec;
   border-color: #f1ddb0;
+  color: #a8741a;
 }
 
 .journey-icon[data-tone="amber"] > span { background: #fbebcb; }
 
-.journey-icon[data-tone="mr"] { border-color: #cfe0ff; }
+.journey-icon[data-tone="mr"] {
+  border-color: #cfe0ff;
+  color: var(--blue);
+}
 .journey-icon[data-tone="mr"] > span { background: #eef2ff; }
 
 .journey-icon[data-tone="done"] {
   background: var(--blue);
   border-color: var(--blue);
+  color: #fff;
 }
 
 .journey-icon[data-tone="done"] > span { background: #4c82ff; }
@@ -1456,7 +1474,22 @@ a {
   height: 56px;
   transform: translate(-50%, -50%);
   z-index: 2;
-  filter: drop-shadow(0 6px 16px rgba(13, 20, 51, 0.1));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #d6e2ff;
+  color: #2f6bff;
+  font-size: 18px;
+  box-shadow: 0 6px 16px rgba(13, 20, 51, 0.1);
+}
+
+.journey-badge svg {
+  display: block;
+  height: 1em;
+  width: auto;
 }
 
 .journey-banner {
