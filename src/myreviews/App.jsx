@@ -267,17 +267,18 @@ function FooterArrow() {
   return <span className="footer-arrow" aria-hidden="true">↗</span>
 }
 
-function FooterContactLink({ href, icon, iconClass, children, external = false, pill = false }) {
+function FooterContactLink({ href, icon, iconClass, children, external = false, pill = false, label }) {
   return (
     <a
       className={pill ? 'footer-line footer-social' : 'footer-line'}
       href={href}
+      aria-label={label}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
       <span className={pill ? 'footer-pill' : `footer-icon ${iconClass || ''}`.trim()}>
         <img src={icon} alt="" width="15" height="15" />
       </span>
-      <span>{children}</span>
+      <span className="footer-social-label">{children}</span>
       <FooterArrow />
     </a>
   )
@@ -744,15 +745,23 @@ export default function App() {
               <p className="footer-tagline">Más reseñas en Google, a un toque.</p>
               <a className="footer-site" href={SITE_URL}>{SITE_HOST}</a>
             </div>
-            <nav className="footer-col" aria-label="Producto">
+            <nav className="footer-col footer-product" aria-label="Producto">
               <p className="footer-heading">Producto</p>
-              <a href="#como-funciona">Cómo funciona</a>
-              <a href="#beneficios">Beneficios</a>
-              <a href="#personalizada">Personalizada</a>
-              <a href="#panel">Panel</a>
-              <a href="#ideal">Ideal para</a>
-              <a href="#formatos">Formatos</a>
-              <a href="#preguntas">Preguntas frecuentes</a>
+              <div className="footer-product-links">
+                <div className="footer-product-row">
+                  <a href="#como-funciona">Cómo funciona</a>
+                  <a href="#beneficios">Beneficios</a>
+                </div>
+                <div className="footer-product-row">
+                  <a href="#personalizada">Personalizada</a>
+                  <a href="#panel">Panel</a>
+                  <a href="#ideal">Ideal para</a>
+                </div>
+                <div className="footer-product-row">
+                  <a href="#formatos">Formatos</a>
+                  <a href="#preguntas">Preguntas frecuentes</a>
+                </div>
+              </div>
             </nav>
             <div className="footer-col footer-neza">
               <p className="footer-heading">Neza Startup</p>
@@ -771,13 +780,13 @@ export default function App() {
                 </FooterContactLink>
               </div>
               <div className="footer-socials">
-                <FooterContactLink href={INSTAGRAM_URL} icon="/myreviews/footer/icon-instagram.svg" external pill>
+                <FooterContactLink href={INSTAGRAM_URL} icon="/myreviews/footer/icon-instagram.svg" external pill label="Instagram">
                   @neza.startup
                 </FooterContactLink>
-                <FooterContactLink href={FACEBOOK_URL} icon="/myreviews/footer/icon-facebook.svg" external pill>
+                <FooterContactLink href={FACEBOOK_URL} icon="/myreviews/footer/icon-facebook.svg" external pill label="Facebook">
                   /neza.startup
                 </FooterContactLink>
-                <FooterContactLink href={WHATSAPP_FOOTER_URL} icon="/myreviews/footer/icon-whatsapp.svg" external pill>
+                <FooterContactLink href={WHATSAPP_FOOTER_URL} icon="/myreviews/footer/icon-whatsapp.svg" external pill label="WhatsApp">
                   {PHONE_LABEL}
                 </FooterContactLink>
               </div>

@@ -2021,7 +2021,12 @@ a {
   color: #0f172a;
 }
 
-.footer-col > a {
+.footer-product-links,
+.footer-product-row {
+  display: contents;
+}
+
+.footer-product a {
   font-size: 15px;
   font-weight: 400;
   line-height: 1.21;
@@ -2029,7 +2034,7 @@ a {
   white-space: nowrap;
 }
 
-.footer-col > a:hover,
+.footer-product a:hover,
 .footer-line:hover span:not(.footer-arrow):not(.footer-icon):not(.footer-pill) {
   color: #0f172a;
 }
@@ -2243,6 +2248,117 @@ a {
   .footer-brand,
   .footer-tagline {
     width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer .wrap {
+    width: min(1280px, calc(100% - 40px));
+  }
+
+  .footer-inner {
+    align-items: center;
+    gap: 0;
+    padding: 48px 0 40px;
+  }
+
+  .footer-cols {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+  }
+
+  .footer-brand {
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 28px;
+  }
+
+  .footer-tagline {
+    width: auto;
+    max-width: 100%;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .footer-site {
+    text-align: center;
+  }
+
+  .footer-product,
+  .footer-neza {
+    align-items: center;
+    width: 100%;
+  }
+
+  .footer-product {
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .footer-heading {
+    text-align: center;
+  }
+
+  .footer-product-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-product-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .footer-neza {
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .footer-contact {
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-socials {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 10px;
+  }
+
+  .footer-social {
+    gap: 0;
+  }
+
+  .footer-social .footer-social-label,
+  .footer-social .footer-arrow {
+    display: none;
+  }
+
+  .footer-pill {
+    width: 40px;
+    height: 40px;
+  }
+
+  .footer-pill img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .footer-rule {
+    margin: 0 0 20px;
+  }
+
+  .footer-copy {
+    margin: 0;
   }
 }
 
@@ -2602,17 +2718,6 @@ a {
 
   .final-sub {
     font-size: 17px;
-  }
-
-  .footer-inner {
-    gap: 32px;
-    padding: 48px 0 28px;
-  }
-
-  .footer-cols {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 32px;
   }
 
   .footer-brand {
