@@ -1,4 +1,23 @@
-import { CHOOSE_WHATSAPP_URL, KIT_WHATSAPP_URL, PLACA_WHATSAPP_URL, STAND_WHATSAPP_URL, TARJETA_WHATSAPP_URL, WHATSAPP_URL } from './contact.js'
+import {
+  CHOOSE_WHATSAPP_URL,
+  EMAIL_LABEL,
+  EMAIL_MAILTO,
+  FACEBOOK_URL,
+  INSTAGRAM_URL,
+  KIT_WHATSAPP_URL,
+  MAPS_URL,
+  NEZA_HOST,
+  NEZA_URL,
+  PHONE_LABEL,
+  PHONE_TEL,
+  PLACA_WHATSAPP_URL,
+  SITE_HOST,
+  SITE_URL,
+  STAND_WHATSAPP_URL,
+  TARJETA_WHATSAPP_URL,
+  WHATSAPP_FOOTER_URL,
+  WHATSAPP_URL,
+} from './contact.js'
 import { Card, Phone, Scaled, Stand } from './pieces.jsx'
 
 const STEPS = [
@@ -228,6 +247,42 @@ function QuoteLink({ className, children, href = WHATSAPP_URL }) {
   )
 }
 
+function BrandLockup() {
+  return (
+    <span className="lockup">
+      <span className="lockup-neza">
+        <img src="/myreviews/icon-star-neza.svg" width="18" height="18" alt="" />
+        <span>Neza</span>
+      </span>
+      <span className="lockup-divider" aria-hidden="true" />
+      <span className="lockup-reviews">
+        <img src="/myreviews/logo-mark-24.svg" width="24" height="24" alt="" />
+        <span>myReviews</span>
+      </span>
+    </span>
+  )
+}
+
+function FooterArrow() {
+  return <span className="footer-arrow" aria-hidden="true">↗</span>
+}
+
+function FooterContactLink({ href, icon, iconClass, children, external = false, pill = false }) {
+  return (
+    <a
+      className={pill ? 'footer-line footer-social' : 'footer-line'}
+      href={href}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+    >
+      <span className={pill ? 'footer-pill' : `footer-icon ${iconClass || ''}`.trim()}>
+        <img src={icon} alt="" width="15" height="15" />
+      </span>
+      <span>{children}</span>
+      <FooterArrow />
+    </a>
+  )
+}
+
 function CompareMark({ kind }) {
   const [src, alt] = COMPARE_MARKS[kind]
   return <img className="compare-mark" src={src} alt={alt} width="36" height="36" />
@@ -283,10 +338,8 @@ export default function App() {
       <a className="skip" href="#contenido">Saltar al contenido</a>
       <header className="nav" id="inicio">
         <div className="wrap nav-inner">
-          <a className="logo" href="#inicio">
-            <img src="/myreviews/logo-mark.svg" width="40" height="40" alt="" />
-            <span className="wordmark">myReviews</span>
-            <span className="logo-pill">by Neza Startup</span>
+          <a className="logo" href="#inicio" aria-label="Neza myReviews, inicio">
+            <BrandLockup />
           </a>
           <nav className="nav-links" aria-label="Secciones">
             <a href="#como-funciona">Cómo funciona</a>
@@ -683,12 +736,55 @@ export default function App() {
 
       <footer className="footer">
         <div className="wrap footer-inner">
-          <div className="footer-brand">
-            <p>myReviews by Neza Startup</p>
-            <p>Cuernavaca · CDMX</p>
+          <div className="footer-cols">
+            <div className="footer-brand">
+              <a className="logo" href="#inicio" aria-label="Neza myReviews, inicio">
+                <BrandLockup />
+              </a>
+              <p className="footer-tagline">Más reseñas en Google, a un toque.</p>
+              <a className="footer-site" href={SITE_URL}>{SITE_HOST}</a>
+            </div>
+            <nav className="footer-col" aria-label="Producto">
+              <p className="footer-heading">Producto</p>
+              <a href="#como-funciona">Cómo funciona</a>
+              <a href="#beneficios">Beneficios</a>
+              <a href="#personalizada">Personalizada</a>
+              <a href="#panel">Panel</a>
+              <a href="#ideal">Ideal para</a>
+              <a href="#formatos">Formatos</a>
+              <a href="#preguntas">Preguntas frecuentes</a>
+            </nav>
+            <div className="footer-col footer-neza">
+              <p className="footer-heading">Neza Startup</p>
+              <div className="footer-contact">
+                <FooterContactLink href={MAPS_URL} icon="/myreviews/footer/icon-pin.svg" external>
+                  Cuernavaca y CDMX, México
+                </FooterContactLink>
+                <FooterContactLink href={PHONE_TEL} icon="/myreviews/footer/icon-phone.svg" iconClass="footer-icon-phone">
+                  {PHONE_LABEL}
+                </FooterContactLink>
+                <FooterContactLink href={EMAIL_MAILTO} icon="/myreviews/footer/icon-mail.svg">
+                  {EMAIL_LABEL}
+                </FooterContactLink>
+                <FooterContactLink href={NEZA_URL} icon="/myreviews/footer/icon-globe.svg" external>
+                  {NEZA_HOST}
+                </FooterContactLink>
+              </div>
+              <div className="footer-socials">
+                <FooterContactLink href={INSTAGRAM_URL} icon="/myreviews/footer/icon-instagram.svg" external pill>
+                  @neza.startup
+                </FooterContactLink>
+                <FooterContactLink href={FACEBOOK_URL} icon="/myreviews/footer/icon-facebook.svg" external pill>
+                  /neza.startup
+                </FooterContactLink>
+                <FooterContactLink href={WHATSAPP_FOOTER_URL} icon="/myreviews/footer/icon-whatsapp.svg" external pill>
+                  {PHONE_LABEL}
+                </FooterContactLink>
+              </div>
+            </div>
           </div>
-          <a href="https://myreviews.nezastartup.com/">myreviews.nezastartup.com</a>
-          <p className="footer-copy">© 2026 Neza Startup</p>
+          <div className="footer-rule" aria-hidden="true" />
+          <p className="footer-copy">© 2026 Neza Startup. All rights reserved.</p>
         </div>
       </footer>
     </>
