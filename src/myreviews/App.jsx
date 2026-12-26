@@ -264,7 +264,22 @@ function BrandLockup() {
 }
 
 function FooterArrow() {
-  return <span className="footer-arrow" aria-hidden="true">↗</span>
+  return (
+    <svg
+      className="footer-arrow"
+      viewBox="0 0 12 12"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M3 9L9 3M4 3H9V8"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
 }
 
 function FooterContactLink({ href, icon, iconClass, children, external = false, pill = false, label }) {
