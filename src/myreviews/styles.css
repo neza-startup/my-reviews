@@ -2083,6 +2083,8 @@ a {
   width: 15px;
   height: 15px;
   object-fit: contain;
+  object-position: center;
+  display: block;
 }
 
 .footer-pill {
@@ -2351,6 +2353,8 @@ a {
   .footer-pill img {
     width: 18px;
     height: 18px;
+    object-fit: contain;
+    object-position: center;
   }
 
   .footer-rule {
