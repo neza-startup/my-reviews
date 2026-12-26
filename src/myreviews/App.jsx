@@ -256,7 +256,7 @@ function BrandLockup() {
       </span>
       <span className="lockup-divider" aria-hidden="true" />
       <span className="lockup-reviews">
-        <img src="/myreviews/logo-mark-24.svg" width="24" height="24" alt="" />
+        <img src="/myreviews/icon-pin-star.svg" width="17" height="17" alt="" />
         <span>myReviews</span>
       </span>
     </span>

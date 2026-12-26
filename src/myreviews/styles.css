@@ -115,8 +115,8 @@ a {
 }
 
 .lockup-reviews img {
-  width: 24px;
-  height: 24px;
+  width: 17px;
+  height: 17px;
   flex: none;
 }
 
@@ -2087,8 +2087,8 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #eff6ff;
-  border: 1px solid #dbeafe;
+  background: #ffffff;
+  border: 1px solid #bfdbfe;
   border-radius: 999px;
 }
 
