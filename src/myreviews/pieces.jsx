@@ -100,17 +100,56 @@ export function Stand({ business = 'Tu Negocio' }) {
   )
 }
 
+const IPHONE_STARS = [1.42, 22.15, 42.89, 63.62, 84.35]
+
 export function Phone() {
   return (
-    <div className="phone">
-      <div className="phone-screen">
-        <p className="phone-kicker">GOOGLE MAPS · RESEÑA</p>
-        <img className="phone-mark" src="/myreviews/logo-mark.svg" alt="" />
-        <p className="phone-biz">Tu Negocio</p>
-        <Stars theme="classic" width={128.857} height={22} />
-        <p className="phone-q">¿Qué tal tu experiencia?</p>
-        <div className="phone-box" />
-        <span className="phone-publish">Publicar</span>
+    <div className="iphone">
+      <span className="iphone-key iphone-key-action" />
+      <span className="iphone-key iphone-key-vol-up" />
+      <span className="iphone-key iphone-key-vol-down" />
+      <span className="iphone-key iphone-key-power" />
+      <span className="iphone-key iphone-key-camera" />
+      <div className="iphone-rim">
+        <div className="iphone-bezel">
+          <div className="iphone-screen">
+            <div className="iphone-status">
+              <p className="iphone-time">9:41</p>
+              <span className="iphone-island">
+                <img className="iphone-lens" src="/myreviews/iphone/camera.svg" alt="" width="11" height="11" />
+              </span>
+              <span className="iphone-sys">
+                <img src="/myreviews/iphone/signal.svg" alt="" width="16.746" height="10.266" />
+                <img src="/myreviews/iphone/wifi.svg" alt="" width="15.654" height="11.5035" />
+                <img src="/myreviews/iphone/battery.svg" alt="" width="25.4835" height="12.0135" />
+              </span>
+            </div>
+            <div className="iphone-nav">
+              <p>Google Maps</p>
+            </div>
+            <img className="iphone-mark" src="/myreviews/logo-mark.svg" alt="" width="114.542" height="114.542" />
+            <p className="iphone-biz">Tu Negocio</p>
+            <div className="iphone-stars">
+              {IPHONE_STARS.map((left) => (
+                <img
+                  key={left}
+                  alt=""
+                  src="/myreviews/pieces/classic/star.svg"
+                  width="34.0276"
+                  height="32.3603"
+                  style={{ left: `${left}%` }}
+                />
+              ))}
+            </div>
+            <p className="iphone-q">¿Qué tal tu experiencia?</p>
+            <div className="iphone-comment">
+              <p>¡Excelente atención! Muy recomendados.</p>
+              <span>38/500</span>
+            </div>
+            <div className="iphone-cta">Publicar reseña</div>
+            <span className="iphone-home" />
+          </div>
+        </div>
       </div>
     </div>
   )

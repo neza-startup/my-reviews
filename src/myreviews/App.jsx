@@ -314,7 +314,9 @@ export default function App() {
             <p className="hero-note">Ejemplo ilustrativo · tarjeta, stand de mesa y la pantalla que ve tu cliente</p>
             <div className="hero-visual" aria-hidden="true">
               <img className="glow" src="/myreviews/hero-glow.svg" alt="" />
-              <Phone />
+              <Scaled className="at-phone" scale="hero-phone">
+                <Phone />
+              </Scaled>
               <Scaled className="at-card" scale="hero-card">
                 <Card />
               </Scaled>
@@ -741,7 +743,7 @@ export default function App() {
             </div>
           </div>
           <div className="footer-rule" aria-hidden="true" />
-          <p className="footer-copy">© 2026 Neza Startup. All rights reserved.</p>
+          <p className="footer-copy">© 2026 myReviews by Neza Startup. All rights reserved.</p>
         </div>
       </footer>
     </>
