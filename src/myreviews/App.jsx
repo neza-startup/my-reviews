@@ -4,7 +4,7 @@ import {
   faBagShopping,
   faChartColumn,
   faCircleMinus,
-  faCommentDots,
+  faMessage,
   faLink,
   faLocationDot,
   faMartiniGlass,
@@ -43,7 +43,7 @@ import { Card, Phone, Scaled, Stand } from './pieces.jsx'
 
 const STEPS = [
   ['01', faMobileScreenButton, 'Acerca el celular o escanea el QR', 'Tu cliente toca la tarjeta con su celular (NFC) o escanea el QR con la cámara. Lo que le quede más a la mano.'],
-  ['02', faCommentDots, 'Deja su reseña', 'Se abre directo la página de reseñas de tu negocio en Google Maps. Pone sus estrellas, escribe un comentario y listo.'],
+  ['02', faMessage, 'Deja su reseña', 'Se abre directo la página de reseñas de tu negocio en Google Maps. Pone sus estrellas, escribe un comentario y listo.'],
   ['03', faLocationDot, 'Tu negocio sube en Google Maps', 'Más reseñas recientes ayudan a que más gente te encuentre y te elija cuando busca cerca de ella.'],
 ]
 
