@@ -743,7 +743,7 @@ export default function App() {
             </div>
           </div>
           <div className="footer-rule" aria-hidden="true" />
-          <p className="footer-copy">© 2026 Neza Startup. All rights reserved.</p>
+          <p className="footer-copy">© 2026 myReviews by Neza Startup. All rights reserved.</p>
         </div>
       </footer>
     </>
