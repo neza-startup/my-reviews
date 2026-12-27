@@ -323,6 +323,7 @@ export default function App() {
               <a href={href} key={href}>{label}</a>
             ))}
           </nav>
+          <QuoteLink className="btn btn-primary btn-nav">Pide tu tarjeta</QuoteLink>
           <button
             type="button"
             className="nav-toggle"
@@ -333,7 +334,6 @@ export default function App() {
           >
             <FontAwesomeIcon icon={menuOpen ? faXmark : faBars} />
           </button>
-          <QuoteLink className="btn btn-primary btn-nav">Pide tu tarjeta</QuoteLink>
         </div>
         <nav
           className="nav-mobile"
