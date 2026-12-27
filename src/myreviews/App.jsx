@@ -25,6 +25,7 @@ import {
 } from '@fortawesome/free-regular-svg-icons'
 import {
   CHOOSE_WHATSAPP_URL,
+  CONTACT_URL,
   EMAIL_LABEL,
   EMAIL_MAILTO,
   FACEBOOK_URL,
@@ -375,6 +376,17 @@ export default function App() {
                 <FontAwesomeIcon icon={faArrowRight} />
               </a>
             ))}
+            <div className="nav-mobile-footer">
+              <p>¿Tienes un negocio?</p>
+              <a
+                className="nav-mobile-demo"
+                href={CONTACT_URL}
+                onClick={() => setMenuOpen(false)}
+              >
+                Agendar demo
+                <FontAwesomeIcon icon={faArrowRight} />
+              </a>
+            </div>
           </nav>
         </div>
         {menuOpen ? createPortal(
