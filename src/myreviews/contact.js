@@ -3,6 +3,8 @@
 // mySellos sends its Spanish contact CTA to Neza's WhatsApp (the same
 // number the main site uses). myReviews quotes are in Spanish, so they
 // use that WhatsApp thread with a myReviews message.
+// The mobile dropdown "Agendar demo" footer uses the same Neza contact
+// destination as DrinkIn's "Book a demo" pill.
 const WHATSAPP_NUMBER = '527774447232'
 
 export function whatsappUrl(message) {
@@ -30,6 +32,7 @@ export const EMAIL_MAILTO = 'mailto:contact@nezastartup.com'
 export const EMAIL_LABEL = 'contact@nezastartup.com'
 export const NEZA_URL = 'https://nezastartup.com'
 export const NEZA_HOST = 'nezastartup.com'
+export const CONTACT_URL = 'https://www.nezastartup.com/#contact'
 export const INSTAGRAM_URL = 'https://www.instagram.com/neza.startup'
 export const FACEBOOK_URL = 'https://www.facebook.com/neza.startup'
 export const WHATSAPP_FOOTER_URL = 'https://wa.me/527774447232'
