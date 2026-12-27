@@ -141,7 +141,7 @@ a {
 }
 
 .nav.is-scrolled .nav-pill {
-  max-width: 920px;
+  max-width: min(1080px, calc(100vw - 48px));
   height: 64px;
   padding: 12px 12px 12px 24px;
   border-color: #e4e4e7;
@@ -230,6 +230,13 @@ main {
   color: var(--ink);
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 10px;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -246,6 +253,7 @@ main {
 
 .btn:focus-visible,
 .nav-links a:focus-visible,
+.btn-nav-demo:focus-visible,
 .nav-toggle:focus-visible,
 .nav-mobile a:focus-visible,
 .logo:focus-visible,
@@ -3074,14 +3082,67 @@ section[id] {
   padding: 14px 22px;
 }
 
+.btn.btn-nav-demo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 6px;
+  padding: 11px 16px 11px 18px;
+  border: 1px solid #e4e4e7;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #111111;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.21;
+  white-space: nowrap;
+  transition:
+    padding 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    font-size 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.nav:not(.is-scrolled) .btn.btn-nav-demo {
+  padding: 13px 18px 13px 20px;
+}
+
+.btn.btn-nav-demo:hover {
+  background: #f4f4f5;
+  border-color: #d4d4d8;
+}
+
+.btn-nav-demo-arrow {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nav-blur,
   .nav-shell,
   .nav-pill,
   .nav-inner,
   .nav-mobile,
-  .btn-nav {
+  .btn-nav,
+  .btn-nav-demo {
     transition: none;
+  }
+}
+
+@media (min-width: 1080px) and (max-width: 1279px) {
+  .nav-links {
+    gap: 24px;
+  }
+
+  .nav.is-scrolled .nav-pill {
+    max-width: calc(100vw - 32px);
+    padding: 12px 12px 12px 20px;
+  }
+
+  .nav.is-scrolled .nav-inner {
+    gap: 20px;
   }
 }
 
@@ -3138,6 +3199,15 @@ section[id] {
   }
 
   .nav-links {
+    display: none;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+    gap: 0;
+  }
+
+  .btn.btn-nav-demo {
     display: none;
   }
 

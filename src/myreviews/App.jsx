@@ -31,6 +31,7 @@ import {
   INSTAGRAM_URL,
   KIT_WHATSAPP_URL,
   MAPS_URL,
+  CONTACT_URL,
   NEZA_HOST,
   NEZA_URL,
   PHONE_LABEL,
@@ -350,7 +351,13 @@ export default function App() {
                   <a href={href} key={href}>{label}</a>
                 ))}
               </nav>
-              <QuoteLink className="btn btn-primary btn-nav">Pide tu tarjeta</QuoteLink>
+              <div className="nav-actions">
+                <a className="btn btn-nav-demo" href={CONTACT_URL}>
+                  Agendar demo
+                  <FontAwesomeIcon className="btn-nav-demo-arrow" icon={faArrowRight} />
+                </a>
+                <QuoteLink className="btn btn-primary btn-nav">Pide tu tarjeta</QuoteLink>
+              </div>
               <button
                 type="button"
                 className="nav-toggle"
