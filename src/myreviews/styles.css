@@ -3029,14 +3029,15 @@ section[id] {
   }
 
   .nav-shell {
-    padding: 14px 12px 8px;
+    padding: 14px 16px 8px;
   }
 
   .nav-pill {
     width: 100%;
     gap: 6px;
-    height: 56px;
-    padding: 0 8px 0 12px;
+    height: 62px;
+    min-height: 62px;
+    padding: 0 10px 0 14px;
     box-shadow: 0 2px 6px rgba(9, 9, 11, 0.04), 0 8px 24px -4px rgba(9, 9, 11, 0.06);
   }
 
@@ -3056,7 +3057,7 @@ section[id] {
   .btn-nav {
     display: inline-flex;
     margin-left: auto;
-    height: 34px;
+    height: 36px;
     padding: 0 12px;
     font-size: 13px;
     font-weight: 600;
@@ -3070,7 +3071,7 @@ section[id] {
     justify-content: center;
     flex: none;
     width: 28px;
-    height: 34px;
+    height: 36px;
     margin-left: 0;
     padding: 0;
     border: 0;
@@ -3145,7 +3146,7 @@ section[id] {
   }
 }
 
-@media (max-width: 389px) {
+@media (max-width: 390px) {
   .nav .lockup-divider {
     margin: 0 6px;
   }
