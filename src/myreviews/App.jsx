@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faArrowRight,
@@ -18,6 +19,7 @@ import {
   faUtensils,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons'
+import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import {
   faClock,
   faFaceSmile,
@@ -291,18 +293,26 @@ function Bullet({ children }) {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const navRef = useRef(null)
 
   useEffect(() => {
     if (!menuOpen) return undefined
     const onKeyDown = (event) => {
       if (event.key === 'Escape') setMenuOpen(false)
     }
+    const onPointer = (event) => {
+      if (!navRef.current?.contains(event.target)) setMenuOpen(false)
+    }
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onPointer)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointer)
+    }
   }, [menuOpen])
 
   useEffect(() => {
-    const media = window.matchMedia('(min-width: 768px)')
+    const media = window.matchMedia('(min-width: 1080px)')
     const onChange = () => {
       if (media.matches) setMenuOpen(false)
     }
@@ -312,39 +322,58 @@ export default function App() {
 
   return (
     <>
+      <div className="nav-blur" aria-hidden="true" />
       <a className="skip" href="#contenido">Saltar al contenido</a>
-      <header className={menuOpen ? 'nav is-open' : 'nav'} id="inicio">
-        <div className="wrap nav-inner">
-          <a className="logo" href="#inicio" aria-label="Neza myReviews, inicio">
-            <BrandLockup />
-          </a>
-          <nav className="nav-links" aria-label="Secciones">
+      <header className={menuOpen ? 'nav is-open' : 'nav'} id="inicio" ref={navRef}>
+        <div className="nav-shell">
+          <div className="nav-pill">
+            <a className="logo" href="#inicio" aria-label="Neza myReviews, inicio">
+              <BrandLockup />
+            </a>
+            <nav className="nav-links" aria-label="Secciones">
+              {NAV_LINKS.map(([href, label]) => (
+                <a href={href} key={href}>{label}</a>
+              ))}
+            </nav>
+            <QuoteLink className="btn btn-primary btn-nav">Pide tu tarjeta</QuoteLink>
+            <a
+              className="nav-wa"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Pide tu tarjeta por WhatsApp"
+            >
+              <FontAwesomeIcon icon={faWhatsapp} />
+            </a>
+            <button
+              type="button"
+              className="nav-toggle"
+              aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              aria-expanded={menuOpen}
+              aria-controls="nav-mobile"
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <FontAwesomeIcon icon={menuOpen ? faXmark : faBars} />
+            </button>
+          </div>
+          <nav
+            className="nav-mobile"
+            id="nav-mobile"
+            aria-label="Secciones"
+            hidden={!menuOpen}
+          >
             {NAV_LINKS.map(([href, label]) => (
-              <a href={href} key={href}>{label}</a>
+              <a href={href} key={href} onClick={() => setMenuOpen(false)}>
+                <span>{label}</span>
+                <FontAwesomeIcon icon={faArrowRight} />
+              </a>
             ))}
           </nav>
-          <QuoteLink className="btn btn-primary btn-nav">Pide tu tarjeta</QuoteLink>
-          <button
-            type="button"
-            className="nav-toggle"
-            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-            aria-expanded={menuOpen}
-            aria-controls="nav-mobile"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            <FontAwesomeIcon icon={menuOpen ? faXmark : faBars} />
-          </button>
         </div>
-        <nav
-          className="nav-mobile"
-          id="nav-mobile"
-          aria-label="Secciones"
-          hidden={!menuOpen}
-        >
-          {NAV_LINKS.map(([href, label]) => (
-            <a href={href} key={href} onClick={() => setMenuOpen(false)}>{label}</a>
-          ))}
-        </nav>
+        {menuOpen ? createPortal(
+          <button type="button" className="nav-backdrop" aria-label="Cerrar menú" onClick={() => setMenuOpen(false)} />,
+          document.body,
+        ) : null}
       </header>
 
       <main id="contenido">
