@@ -3489,3 +3489,529 @@ section[id] {
     font-size: 12px;
   }
 }
+
+.external-arrow {
+  display: inline-block;
+  width: 0.78em;
+  height: 0.78em;
+  margin-left: 0.2em;
+  flex: none;
+  overflow: visible;
+  vertical-align: middle;
+  pointer-events: none;
+}
+
+.demo-section {
+  background: #ffffff;
+}
+
+.demo-section .wrap {
+  width: min(1200px, calc(100% - 40px));
+}
+
+.demo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 auto;
+  padding: 5px 0 40px;
+  background: #ffffff;
+}
+
+.demo-copy {
+  flex: 0 0 440px;
+  width: 440px;
+  max-width: 440px;
+  padding-top: 145px;
+}
+
+.demo-copy h2 {
+  margin: 0;
+  color: #14110f;
+  font-size: 49px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1.35px;
+}
+
+.demo-lead {
+  margin: 16px 0 0;
+  max-width: 420px;
+  color: #5e5750;
+  font-size: 17.5px;
+  font-weight: 400;
+  line-height: 1.525;
+}
+
+.demo-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin: 24px 0 0;
+  padding: 0 0 22px;
+  list-style: none;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.demo-checks li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #111827;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.demo-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 23px;
+  height: 23px;
+  color: var(--blue);
+}
+
+.demo-check svg {
+  width: 23px;
+  height: 23px;
+}
+
+.demo-wa {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 19px;
+  color: #6b6560;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.demo-wa-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #1faf55;
+  font-weight: 500;
+}
+
+.demo-wa-name {
+  text-decoration: none;
+}
+
+.demo-wa:hover .demo-wa-name {
+  text-decoration: underline;
+}
+
+.demo-wa-brand svg {
+  width: 15px;
+  height: 15px;
+  color: #1faf55;
+}
+
+.demo-wa-brand .external-arrow {
+  width: 0.82em;
+  height: 0.82em;
+  margin-left: 0;
+  color: #1faf55;
+}
+
+.demo-wa:hover .demo-wa-brand,
+.demo-wa:hover .demo-wa-brand svg,
+.demo-wa:hover .demo-wa-brand .external-arrow {
+  color: #189447;
+}
+
+.demo-cal {
+  flex: 0 0 740px;
+  width: 740px;
+  min-width: 740px;
+  max-width: 740px;
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+.demo-cal .calendly-embed {
+  width: 940px;
+  min-width: 940px;
+  max-width: none;
+  margin-left: calc((100% - 940px) / 2);
+}
+
+.calendly-embed,
+.demo-cal-placeholder {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.demo-cal-placeholder {
+  height: 700px;
+}
+
+.calendly-frame {
+  display: block;
+  width: 100%;
+  height: 700px;
+  border: 0;
+  background: transparent;
+}
+
+.calendly-embed.is-crop .calendly-frame {
+  position: absolute;
+  max-width: none;
+}
+
+.demo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  background: rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.demo-dialog {
+  position: relative;
+  display: flex;
+  width: min(960px, calc(100vw - 64px));
+  height: min(630px, calc(100vh - 96px));
+  max-height: 90vh;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.22);
+  outline: none;
+}
+
+.demo-dialog-bar {
+  position: absolute;
+  top: 16px;
+  right: 14px;
+  z-index: 3;
+}
+
+@media (min-width: 1100px) {
+  .demo-dialog-bar {
+    top: 19px;
+    right: auto;
+    left: 206px;
+  }
+}
+
+.demo-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #f4f4f5;
+  color: #3f3f46;
+  cursor: pointer;
+}
+
+.demo-close:focus {
+  outline: none;
+}
+
+.demo-close:focus-visible {
+  outline: 2px solid #111827;
+  outline-offset: 2px;
+}
+
+.demo-close svg {
+  width: 14px;
+  height: 14px;
+}
+
+.demo-dialog-side {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  box-sizing: border-box;
+  width: 256px;
+  padding: 28px 20px 22px;
+  background: #fafafa;
+  border-right: 1px solid #e4e4e7;
+}
+
+.demo-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #09090b;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.demo-brand img {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.demo-dialog-side h2 {
+  margin: 24px 0 0;
+  color: #14110f;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.7px;
+}
+
+.demo-dialog-lead {
+  margin: 12px 0 0;
+  color: #71717a;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.demo-dialog-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-dialog-meta li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #3f3f46;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.demo-dialog-meta svg {
+  width: 14px;
+  height: 14px;
+  color: #52525b;
+  flex: none;
+}
+
+.demo-dialog-wa {
+  margin-top: auto;
+  font-size: 13px;
+}
+
+.demo-dialog-wa > span {
+  display: inline;
+}
+
+.demo-dialog-wa .demo-wa-brand {
+  gap: 4px;
+}
+
+.demo-dialog-wa .demo-wa-brand svg {
+  width: 14px;
+  height: 14px;
+}
+
+.demo-dialog-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.demo-dialog-cal {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 12px 8px 4px;
+  overflow: auto;
+  background: #ffffff;
+}
+
+body.demo-modal-open .wa-float {
+  visibility: hidden;
+}
+
+.demo-dialog-cal .calendly-embed {
+  position: relative;
+  width: 680px;
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 1239px) and (min-width: 1080px) {
+  .demo-copy {
+    flex: 1 1 380px;
+    width: auto;
+    max-width: 440px;
+  }
+
+  .demo-cal {
+    flex: 1 1 560px;
+    width: auto;
+    min-width: 0;
+    max-width: 740px;
+  }
+
+  .demo-cal .calendly-embed {
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 1079px) {
+  .demo {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+    width: 100%;
+    padding: 3px 0 0;
+  }
+
+  .demo-section {
+    padding-bottom: 40px;
+  }
+
+  .demo-copy {
+    flex: none;
+    width: auto;
+    max-width: none;
+    padding-top: 0;
+  }
+
+  .demo-copy h2 {
+    font-size: 33px;
+    line-height: 1.1;
+    letter-spacing: -0.8px;
+  }
+
+  .demo-lead {
+    margin-top: 14px;
+    max-width: none;
+    color: #5e5750;
+    font-size: 17.5px;
+    line-height: 1.525;
+  }
+
+  .demo-checks {
+    margin-top: 22px;
+    gap: 15px;
+    padding-bottom: 22px;
+  }
+
+  .demo-checks li {
+    gap: 12px;
+    color: #111827;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .demo-wa {
+    margin-top: 19px;
+    font-size: 15px;
+  }
+
+  .demo-cal {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    overflow: visible;
+  }
+
+  .demo-cal .calendly-embed,
+  .demo-cal .calendly-frame {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .demo-cal-placeholder {
+    height: 490px;
+  }
+}
+
+@media (max-width: 1099px) {
+  .demo-overlay {
+    align-items: stretch;
+    padding: 12px;
+  }
+
+  .demo-dialog {
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 24px);
+    overflow: hidden;
+    border-radius: 20px;
+  }
+
+  .demo-dialog-body {
+    flex-direction: column;
+    overflow: auto;
+  }
+
+  .demo-dialog-bar {
+    top: 16px;
+    right: 14px;
+  }
+
+  .demo-dialog-side {
+    width: 100%;
+    padding: 16px 20px 24px;
+    border-right: 0;
+    border-bottom: 1px solid #e4e4e7;
+  }
+
+  .demo-brand {
+    min-height: 36px;
+    padding-right: 48px;
+  }
+
+  .demo-dialog-side h2 {
+    margin-top: 20px;
+    font-size: 28px;
+  }
+
+  .demo-dialog-wa {
+    margin-top: 20px;
+  }
+
+  .demo-dialog-cal {
+    display: block;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .demo-dialog-cal .calendly-embed {
+    width: 100%;
+  }
+}

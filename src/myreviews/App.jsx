@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
@@ -26,7 +26,6 @@ import {
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import {
   CHOOSE_WHATSAPP_URL,
-  CONTACT_URL,
   EMAIL_LABEL,
   EMAIL_MAILTO,
   FACEBOOK_URL,
@@ -46,6 +45,8 @@ import {
   WHATSAPP_URL,
 } from './contact.js'
 import { Card, Phone, Scaled, Stand } from './pieces.jsx'
+import DemoModal from './DemoModal.jsx'
+import DemoSection from './DemoSection.jsx'
 
 const STEPS = [
   ['01', faMobileScreenButton, 'Acerca el celular o escanea el QR', 'Tu cliente toca la tarjeta con su celular (NFC) o escanea el QR con la cámara. Lo que le quede más a la mano.'],
@@ -313,7 +314,14 @@ function Bullet({ children }) {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [demoOpen, setDemoOpen] = useState(false)
   const navRef = useRef(null)
+  const openDemo = useCallback((event) => {
+    event.preventDefault()
+    setMenuOpen(false)
+    setDemoOpen(true)
+  }, [])
+  const closeDemo = useCallback(() => setDemoOpen(false), [])
 
   useEffect(() => {
     if (!menuOpen) return undefined
@@ -371,7 +379,7 @@ export default function App() {
                 ))}
               </nav>
               <div className="nav-actions">
-                <a className="btn btn-nav-demo" href={CONTACT_URL}>
+                <a className="btn btn-nav-demo" href="#demo" onClick={openDemo}>
                   Agendar demo
                   <FontAwesomeIcon className="btn-nav-demo-arrow" icon={faArrowRight} />
                 </a>
@@ -405,8 +413,8 @@ export default function App() {
               <p>¿Tienes un negocio?</p>
               <a
                 className="nav-mobile-demo"
-                href={CONTACT_URL}
-                onClick={() => setMenuOpen(false)}
+                href="#demo"
+                onClick={openDemo}
               >
                 Agendar demo
                 <FontAwesomeIcon icon={faArrowRight} />
@@ -796,6 +804,12 @@ export default function App() {
           </div>
         </section>
 
+        <section className="section demo-section" id="demo">
+          <div className="wrap">
+            <DemoSection />
+          </div>
+        </section>
+
         <section className="final">
           <div className="wrap">
             <div className="final-block">
@@ -869,6 +883,7 @@ export default function App() {
         </div>
       </footer>
       <WhatsAppFloat />
+      <DemoModal open={demoOpen} onClose={closeDemo} />
     </>
   )
 }
