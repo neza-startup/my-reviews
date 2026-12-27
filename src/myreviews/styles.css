@@ -3014,22 +3014,27 @@ a {
 
 @media (max-width: 767px) {
   .nav {
-    height: auto;
+    height: 64px;
     background: #ffffff;
     border-bottom: 1px solid #e5e7eb;
   }
 
   .nav.is-open {
+    height: auto;
     border-bottom: 0;
   }
 
   .nav .wrap.nav-inner {
     width: 100%;
-    height: 64px;
+    height: 100%;
     padding: 0 12px 0 16px;
     flex-wrap: nowrap;
     justify-content: flex-start;
     gap: 6px;
+  }
+
+  .nav.is-open .wrap.nav-inner {
+    height: 64px;
   }
 
   .nav-links {
