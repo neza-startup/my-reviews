@@ -3599,7 +3599,7 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #25d366;
+  color: #1faf55;
   font-weight: 500;
 }
 
@@ -3614,20 +3614,20 @@ section[id] {
 .demo-wa-brand svg {
   width: 15px;
   height: 15px;
-  color: #25d366;
+  color: #1faf55;
 }
 
 .demo-wa-brand .external-arrow {
   width: 0.82em;
   height: 0.82em;
   margin-left: 0;
-  color: #25d366;
+  color: #1faf55;
 }
 
 .demo-wa:hover .demo-wa-brand,
 .demo-wa:hover .demo-wa-brand svg,
 .demo-wa:hover .demo-wa-brand .external-arrow {
-  color: #25d366;
+  color: #189447;
 }
 
 .demo-cal {
