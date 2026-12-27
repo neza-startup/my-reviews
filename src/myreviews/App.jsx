@@ -292,6 +292,7 @@ function Bullet({ children }) {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
   const navRef = useRef(null)
 
   useEffect(() => {
@@ -319,32 +320,48 @@ export default function App() {
     return () => media.removeEventListener('change', onChange)
   }, [])
 
+  useEffect(() => {
+    const update = () => {
+      const y = window.scrollY || document.documentElement.scrollTop
+      setIsScrolled((scrolled) => (scrolled ? y > 12 : y > 24))
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
+
+  const navClass = ['nav', menuOpen ? 'is-open' : '', isScrolled ? 'is-scrolled' : '']
+    .filter(Boolean)
+    .join(' ')
+
   return (
     <>
-      <div className="nav-blur" aria-hidden="true" />
+      <div className={isScrolled ? 'nav-blur is-visible' : 'nav-blur'} aria-hidden="true" />
       <a className="skip" href="#contenido">Saltar al contenido</a>
-      <header className={menuOpen ? 'nav is-open' : 'nav'} id="inicio" ref={navRef}>
+      <header className={navClass} id="inicio" ref={navRef}>
         <div className="nav-shell">
           <div className="nav-pill">
-            <a className="logo" href="#inicio" aria-label="Neza myReviews, inicio">
-              <BrandLockup />
-            </a>
-            <nav className="nav-links" aria-label="Secciones">
-              {NAV_LINKS.map(([href, label]) => (
-                <a href={href} key={href}>{label}</a>
-              ))}
-            </nav>
-            <QuoteLink className="btn btn-primary btn-nav">Pide tu tarjeta</QuoteLink>
-            <button
-              type="button"
-              className="nav-toggle"
-              aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-              aria-expanded={menuOpen}
-              aria-controls="nav-mobile"
-              onClick={() => setMenuOpen((open) => !open)}
-            >
-              <FontAwesomeIcon icon={menuOpen ? faXmark : faBars} />
-            </button>
+            <div className="nav-inner">
+              <a className="logo" href="#inicio" aria-label="Neza myReviews, inicio">
+                <BrandLockup />
+              </a>
+              <nav className="nav-links" aria-label="Secciones">
+                {NAV_LINKS.map(([href, label]) => (
+                  <a href={href} key={href}>{label}</a>
+                ))}
+              </nav>
+              <QuoteLink className="btn btn-primary btn-nav">Pide tu tarjeta</QuoteLink>
+              <button
+                type="button"
+                className="nav-toggle"
+                aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+                aria-expanded={menuOpen}
+                aria-controls="nav-mobile"
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                <FontAwesomeIcon icon={menuOpen ? faXmark : faBars} />
+              </button>
+            </div>
           </div>
           <nav
             className="nav-mobile"
