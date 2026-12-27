@@ -1,7 +1,9 @@
+import { useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faArrowRight,
   faBagShopping,
+  faBars,
   faChartColumn,
   faCircleMinus,
   faMessage,
@@ -14,6 +16,7 @@ import {
   faScissors,
   faStar,
   faUtensils,
+  faXmark,
 } from '@fortawesome/free-solid-svg-icons'
 import {
   faClock,
@@ -170,6 +173,13 @@ const FAQS = [
   ['¿Cuánto cuesta y en cuánto tiempo la tengo?', 'Cada tarjeta y stand es personalizado, así que cotizamos según tu negocio. Escríbenos y te decimos precio y tiempos.'],
 ]
 
+const NAV_LINKS = [
+  ['#como-funciona', 'Cómo funciona'],
+  ['#beneficios', 'Beneficios'],
+  ['#formatos', 'Formatos'],
+  ['#preguntas', 'Preguntas'],
+]
+
 function QuoteLink({ className, children, href = WHATSAPP_URL }) {
   return (
     <a className={className} href={href} target="_blank" rel="noopener noreferrer">
@@ -280,22 +290,61 @@ function Bullet({ children }) {
 }
 
 export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 768px)')
+    const onChange = () => {
+      if (media.matches) setMenuOpen(false)
+    }
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
+  }, [])
+
   return (
     <>
       <a className="skip" href="#contenido">Saltar al contenido</a>
-      <header className="nav" id="inicio">
+      <header className={menuOpen ? 'nav is-open' : 'nav'} id="inicio">
         <div className="wrap nav-inner">
           <a className="logo" href="#inicio" aria-label="Neza myReviews, inicio">
             <BrandLockup />
           </a>
           <nav className="nav-links" aria-label="Secciones">
-            <a href="#como-funciona">Cómo funciona</a>
-            <a href="#beneficios">Beneficios</a>
-            <a href="#formatos">Formatos</a>
-            <a href="#preguntas">Preguntas</a>
+            {NAV_LINKS.map(([href, label]) => (
+              <a href={href} key={href}>{label}</a>
+            ))}
           </nav>
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={menuOpen}
+            aria-controls="nav-mobile"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <FontAwesomeIcon icon={menuOpen ? faXmark : faBars} />
+          </button>
           <QuoteLink className="btn btn-primary btn-nav">Pide tu tarjeta</QuoteLink>
         </div>
+        <nav
+          className="nav-mobile"
+          id="nav-mobile"
+          aria-label="Secciones"
+          hidden={!menuOpen}
+        >
+          {NAV_LINKS.map(([href, label]) => (
+            <a href={href} key={href} onClick={() => setMenuOpen(false)}>{label}</a>
+          ))}
+        </nav>
       </header>
 
       <main id="contenido">
