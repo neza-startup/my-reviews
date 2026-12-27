@@ -3599,7 +3599,7 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #1faf55;
+  color: #25d366;
   font-weight: 500;
 }
 
@@ -3614,20 +3614,20 @@ section[id] {
 .demo-wa-brand svg {
   width: 15px;
   height: 15px;
-  color: #1faf55;
+  color: #25d366;
 }
 
 .demo-wa-brand .external-arrow {
   width: 0.82em;
   height: 0.82em;
   margin-left: 0;
-  color: #1faf55;
+  color: #25d366;
 }
 
 .demo-wa:hover .demo-wa-brand,
 .demo-wa:hover .demo-wa-brand svg,
 .demo-wa:hover .demo-wa-brand .external-arrow {
-  color: #189447;
+  color: #25d366;
 }
 
 .demo-cal {
@@ -3892,7 +3892,11 @@ body.demo-modal-open .wa-float {
     align-items: stretch;
     gap: 28px;
     width: 100%;
-    padding: 3px 0 22px;
+    padding: 3px 0 0;
+  }
+
+  .demo-section {
+    padding-bottom: 40px;
   }
 
   .demo-copy {
@@ -3951,7 +3955,7 @@ body.demo-modal-open .wa-float {
   }
 
   .demo-cal-placeholder {
-    height: 700px;
+    height: 490px;
   }
 }
 

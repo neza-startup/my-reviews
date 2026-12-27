@@ -2,6 +2,8 @@ import { useCallback, useRef, useState } from 'react'
 import CalendlyFrame from './CalendlyFrame.jsx'
 
 export const CALENDLY_MIN_HEIGHT = 700
+export const CALENDLY_MOBILE_HEIGHT = 490
+export const CALENDLY_MOBILE_MONTH_MAX = 640
 export const CALENDLY_CARD_WIDTH = 680
 export const CALENDLY_IFRAME_WIDTH = 1000
 export const CALENDLY_CROP_X = (CALENDLY_IFRAME_WIDTH - CALENDLY_CARD_WIDTH) / 2
@@ -15,6 +17,7 @@ export default function CalendlyEmbed({
   crop = false,
   minHeight = CALENDLY_MIN_HEIGHT,
   heightPad = 8,
+  fitMobileCalendar = false,
 }) {
   const frameRef = useRef(null)
   const [pageHeight, setPageHeight] = useState(crop ? CALENDLY_PAGE_HEIGHT : minHeight)
@@ -42,7 +45,10 @@ export default function CalendlyEmbed({
     )
   }
 
-  const height = Math.max(minHeight, pageHeight + heightPad)
+  const monthView = fitMobileCalendar && pageHeight <= CALENDLY_MOBILE_MONTH_MAX
+  const height = monthView
+    ? CALENDLY_MOBILE_HEIGHT
+    : Math.max(minHeight, pageHeight + heightPad)
 
   return (
     <div className="calendly-embed" style={{ height }}>

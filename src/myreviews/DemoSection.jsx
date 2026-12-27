@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { faCircleCheck } from '@fortawesome/free-solid-svg-icons'
 import { DEMO_WHATSAPP_URL } from './contact.js'
-import CalendlyEmbed from './CalendlyEmbed.jsx'
+import CalendlyEmbed, { CALENDLY_MIN_HEIGHT, CALENDLY_MOBILE_HEIGHT } from './CalendlyEmbed.jsx'
 import ExternalArrow from './ExternalArrow.jsx'
 
 const CHECKS = [
@@ -12,8 +12,27 @@ const CHECKS = [
   'Agenda la reunión sin compromiso',
 ]
 
+const MOBILE_DEMO_QUERY = '(max-width: 1079px)'
+
+function useMobileDemo() {
+  const [mobile, setMobile] = useState(() => (
+    typeof window !== 'undefined' && window.matchMedia(MOBILE_DEMO_QUERY).matches
+  ))
+
+  useEffect(() => {
+    const media = window.matchMedia(MOBILE_DEMO_QUERY)
+    const sync = () => setMobile(media.matches)
+    sync()
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
+
+  return mobile
+}
+
 export default function DemoSection() {
   const rootRef = useRef(null)
+  const mobile = useMobileDemo()
   const [embedReady, setEmbedReady] = useState(() => typeof IntersectionObserver === 'undefined')
 
   useEffect(() => {
@@ -61,7 +80,13 @@ export default function DemoSection() {
       </div>
       <div className="demo-cal">
         {embedReady ? (
-          <CalendlyEmbed title="Selecciona día y hora para tu demo" heightPad={0} />
+          <CalendlyEmbed
+            key={mobile ? 'mobile' : 'desktop'}
+            title="Selecciona día y hora para tu demo"
+            heightPad={0}
+            minHeight={mobile ? CALENDLY_MOBILE_HEIGHT : CALENDLY_MIN_HEIGHT}
+            fitMobileCalendar={mobile}
+          />
         ) : (
           <div className="demo-cal-placeholder" aria-hidden="true" />
         )}
