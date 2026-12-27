@@ -19,7 +19,6 @@ import {
   faUtensils,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons'
-import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import {
   faClock,
   faFaceSmile,
@@ -336,15 +335,6 @@ export default function App() {
               ))}
             </nav>
             <QuoteLink className="btn btn-primary btn-nav">Pide tu tarjeta</QuoteLink>
-            <a
-              className="nav-wa"
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Pide tu tarjeta por WhatsApp"
-            >
-              <FontAwesomeIcon icon={faWhatsapp} />
-            </a>
             <button
               type="button"
               className="nav-toggle"
