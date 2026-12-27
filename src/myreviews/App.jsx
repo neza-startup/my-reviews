@@ -23,6 +23,7 @@ import {
   faClock,
   faFaceSmile,
 } from '@fortawesome/free-regular-svg-icons'
+import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import {
   CHOOSE_WHATSAPP_URL,
   CONTACT_URL,
@@ -265,6 +266,24 @@ function JourneySteps({ steps, connector }) {
         </div>
       ))}
     </div>
+  )
+}
+
+function WhatsAppFloat() {
+  return createPortal(
+    <a
+      className="wa-float"
+      href={WHATSAPP_FOOTER_URL}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Mándanos mensaje por WhatsApp"
+    >
+      <span className="wa-float-label">Mándanos mensaje</span>
+      <span className="wa-float-btn">
+        <FontAwesomeIcon icon={faWhatsapp} />
+      </span>
+    </a>,
+    document.body,
   )
 }
 
@@ -849,6 +868,7 @@ export default function App() {
           <p className="footer-copy">© 2026 myReviews by Neza Startup. All rights reserved.</p>
         </div>
       </footer>
+      <WhatsAppFloat />
     </>
   )
 }
