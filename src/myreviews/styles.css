@@ -3573,7 +3573,7 @@ section[id] {
   flex: none;
   width: 23px;
   height: 23px;
-  color: #2563eb;
+  color: var(--blue);
 }
 
 .demo-check svg {
