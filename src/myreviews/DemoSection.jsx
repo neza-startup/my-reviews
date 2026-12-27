@@ -55,7 +55,7 @@ export default function DemoSection() {
   return (
     <div className="demo" ref={rootRef}>
       <div className="demo-copy">
-        <h2>Agenda tu demo personalizada</h2>
+        <h2>Conoce cómo conseguirías más reseñas en Google</h2>
         <p className="demo-lead">
           Platiquemos de tu negocio y te mostramos en vivo cómo tus clientes dejarían su reseña en Google con un toque de la tarjeta NFC.
         </p>
