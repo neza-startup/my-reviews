@@ -3,8 +3,8 @@
 // mySellos sends its Spanish contact CTA to Neza's WhatsApp (the same
 // number the main site uses). myReviews quotes are in Spanish, so they
 // use that WhatsApp thread with a myReviews message.
-// The desktop "Agendar demo" navbar button uses the same Neza contact
-// destination as DrinkIn's "Book a demo" pill.
+// The desktop navbar and mobile dropdown "Agendar demo" links use the same
+// Neza contact destination as DrinkIn's "Book a demo" pill.
 const WHATSAPP_NUMBER = '527774447232'
 
 export function whatsappUrl(message) {
