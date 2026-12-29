@@ -4187,7 +4187,8 @@ body.demo-modal-open .wa-float {
 
 .contact-pill:focus-visible,
 .contact-submit:focus-visible,
-.contact-wa a:focus-visible {
+.contact-options-link:focus-visible,
+.channels-pill:focus-visible {
   outline: 2px solid #2f6bff;
   outline-offset: 3px;
 }
@@ -4273,12 +4274,14 @@ body.demo-modal-open .wa-float {
   line-height: 24px;
 }
 
-.contact-wa {
+.contact-options {
+  /* Switch --contact-options-link to #2f6bff to use the blue V1 link. */
+  --contact-options-link: #0b0b0f;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px;
   margin: 0;
   color: #5b6270;
   font-size: 15px;
@@ -4286,31 +4289,169 @@ body.demo-modal-open .wa-float {
   line-height: 18px;
 }
 
-.contact-wa a {
+.contact-options-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: #25d366;
+  gap: 6px;
+  color: var(--contact-options-link);
   font-weight: 600;
 }
 
-.contact-wa a svg {
+.contact-options-link svg {
   display: block;
+  width: 12px;
+  height: 12px;
+}
+
+.channels {
+  background: #ffffff;
+  padding: 64px 0;
+}
+
+.channels-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(1440px, 100%);
+  margin-inline: auto;
+  padding: 0 20px;
+}
+
+.channels-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(760px, 100%);
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.channels-header h2 {
+  width: 100%;
+  color: #0b0b0f;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+}
+
+.channels-header p {
+  width: min(560px, 100%);
+  color: #71717a;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 28px;
+}
+
+.channels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: min(900px, 100%);
+}
+
+.channels-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 48px;
+  padding: 0 18px;
+  border: 1px solid #ededf0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #18181b;
+}
+
+.channels-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
   width: 18px;
   height: 18px;
+  line-height: 0;
 }
 
-.contact-wa .external-arrow {
-  width: 14px;
-  height: 14px;
+.channels-icon svg {
+  display: block;
+  width: auto;
+  height: 18px;
+  max-width: 18px;
+}
+
+.channels-icon-muted { color: #a1a1aa; }
+.channels-icon-whatsapp { color: #25d366; }
+.channels-icon-instagram { color: #e1306c; }
+.channels-icon-facebook { color: #1877f2; }
+.channels-icon-location { color: #ea4335; }
+
+.channels-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: #18181b;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.channels-label-short {
+  display: none;
+}
+
+.channels-pill .external-arrow,
+.channels-arrow-right {
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 12px;
   margin-left: 0;
-  color: #25d366;
+  color: #a1a1aa;
 }
 
-.contact-wa a:hover,
-.contact-wa a:hover svg,
-.contact-wa a:hover .external-arrow {
-  color: #1ebe5d;
+@media (max-width: 959px) {
+  .channels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: min(560px, 100%);
+  }
+
+  .channels-pill-location {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 10px) / 2);
+  }
+}
+
+@media (max-width: 767px) {
+  .channels {
+    padding: 40px 0;
+  }
+
+  .channels-header h2 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .channels-header p {
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  .channels-grid {
+    width: min(350px, 100%);
+  }
+
+  .channels-label-full {
+    display: none;
+  }
+
+  .channels-label-short {
+    display: inline;
+  }
 }
 
 @media (max-width: 767px) {
@@ -4350,5 +4491,10 @@ body.demo-modal-open .wa-float {
 
   .contact-form {
     gap: 16px;
+  }
+
+  .contact-options {
+    gap: 8px 12px;
+    text-align: center;
   }
 }

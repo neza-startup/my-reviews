@@ -1,6 +1,7 @@
 import { useId, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
+  faArrowDown,
   faBagShopping,
   faBellConcierge,
   faBreadSlice,
@@ -14,15 +15,12 @@ import {
   faUtensils,
   faWandMagicSparkles,
 } from '@fortawesome/free-solid-svg-icons'
-import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
-import { WHATSAPP_FOOTER_URL } from './contact.js'
 import {
   BUSINESS_TYPES,
   EMPTY_INQUIRY,
   submitContactInquiry,
   validateContactInquiry,
 } from './contactInquiry.js'
-import ExternalArrow from './ExternalArrow.jsx'
 
 const BUSINESS_ICONS = {
   Restaurante: faUtensils,
@@ -198,12 +196,11 @@ export default function ContactSection() {
           )}
         </div>
 
-        <p className="contact-wa">
-          <span>¿Prefieres mandarnos mensaje?</span>
-          <a href={WHATSAPP_FOOTER_URL} target="_blank" rel="noopener noreferrer">
-            <FontAwesomeIcon icon={faWhatsapp} aria-hidden="true" />
-            <span>WhatsApp</span>
-            <ExternalArrow />
+        <p className="contact-options">
+          <span>¿Prefieres otra forma de contactarnos?</span>
+          <a className="contact-options-link" href="#contacto">
+            <span>Ver todas las opciones</span>
+            <FontAwesomeIcon icon={faArrowDown} aria-hidden="true" />
           </a>
         </p>
       </div>
