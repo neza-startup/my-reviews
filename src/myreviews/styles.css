@@ -4275,8 +4275,8 @@ body.demo-modal-open .wa-float {
 }
 
 .contact-options {
-  /* Switch --contact-options-link to #2f6bff to use the blue V1 link. */
-  --contact-options-link: #0b0b0f;
+  /* Switch --contact-options-link to #0b0b0f to use the black V1 link. */
+  --contact-options-link: #2f6bff;
   display: flex;
   align-items: center;
   justify-content: center;
