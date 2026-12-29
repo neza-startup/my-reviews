@@ -4325,6 +4325,23 @@ body.demo-modal-open .wa-float {
   margin-top: 19px;
 }
 
+.demo-options .contact-options {
+  justify-content: flex-start;
+  gap: 6px;
+  font-size: 15px;
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .demo-options .contact-options,
+  .demo-options .contact-options-link,
+  .demo-options .contact-options > span {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    letter-spacing: -0.035em;
+  }
+}
+
 .channels-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
