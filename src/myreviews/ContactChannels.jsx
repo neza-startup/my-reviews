@@ -139,9 +139,9 @@ export default function ContactChannels() {
   return (
     <section className="channels" id="contacto">
       <div className="channels-inner">
-        <div className="channels-header">
+        <div className="section-header channels-header">
           <h2>Contáctanos como prefieras</h2>
-          <p>Platícanos de tu negocio, nosotros te ayudamos.</p>
+          <p className="sub">Platícanos de tu negocio, nosotros te ayudamos.</p>
         </div>
         <div className="channels-grid">
           {CHANNELS.map((channel) => (

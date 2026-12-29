@@ -1,7 +1,6 @@
 import { useId, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
-  faArrowDown,
   faBagShopping,
   faBellConcierge,
   faBreadSlice,
@@ -21,6 +20,7 @@ import {
   submitContactInquiry,
   validateContactInquiry,
 } from './contactInquiry.js'
+import ContactOptions from './ContactOptions.jsx'
 
 const BUSINESS_ICONS = {
   Restaurante: faUtensils,
@@ -196,13 +196,7 @@ export default function ContactSection() {
           )}
         </div>
 
-        <p className="contact-options">
-          <span>¿Prefieres otra forma de contactarnos?</span>
-          <a className="contact-options-link" href="#contacto">
-            <span>Ver todas las opciones</span>
-            <FontAwesomeIcon icon={faArrowDown} aria-hidden="true" />
-          </a>
-        </p>
+        <ContactOptions />
       </div>
     </section>
   )
