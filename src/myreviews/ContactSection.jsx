@@ -39,7 +39,7 @@ const BUSINESS_ICONS = {
 const FIELDS = [
   { name: 'name', label: 'Tu nombre', placeholder: 'Ej. Carlos Méndez', autoComplete: 'name', type: 'text' },
   { name: 'business', label: 'Nombre de tu negocio', placeholder: 'Ej. Café Central', autoComplete: 'organization', type: 'text' },
-  { name: 'whatsapp', label: 'WhatsApp', placeholder: 'Ej. 777 123 4567', autoComplete: 'tel', type: 'tel' },
+  { name: 'whatsapp', label: 'Teléfono', placeholder: 'Ej. 777 123 4567', autoComplete: 'tel', type: 'tel' },
   { name: 'email', label: 'Correo electrónico', placeholder: 'tu@negocio.com', autoComplete: 'email', type: 'email' },
 ]
 

@@ -35,13 +35,13 @@ describe('validateContactInquiry', () => {
     assert.equal(result.ok, false)
     assert.equal(result.fields.name, 'Escribe tu nombre.')
     assert.equal(result.fields.business, 'Escribe el nombre de tu negocio.')
-    assert.equal(result.fields.whatsapp, 'Escribe tu WhatsApp.')
+    assert.equal(result.fields.whatsapp, 'Escribe tu teléfono.')
     assert.equal(result.fields.email, 'Escribe tu correo electrónico.')
     assert.equal(result.fields.businessType, 'Elige el tipo de negocio.')
     assert.equal(result.fields.message, undefined)
   })
 
-  it('rejects a bad email, a short WhatsApp number, and a long message', () => {
+  it('rejects a bad email, a short phone number, and a long message', () => {
     const result = validateContactInquiry({
       ...VALID,
       email: 'no-es-correo',
@@ -50,7 +50,7 @@ describe('validateContactInquiry', () => {
     })
     assert.equal(result.ok, false)
     assert.equal(result.fields.email, 'Escribe un correo electrónico válido.')
-    assert.equal(result.fields.whatsapp, 'Escribe un número de WhatsApp válido.')
+    assert.equal(result.fields.whatsapp, 'Escribe un número de teléfono válido.')
     assert.equal(result.fields.message, 'El mensaje es demasiado largo.')
   })
 })
@@ -103,6 +103,10 @@ describe('handleContactInquiry', () => {
     assert.equal(sent[0].replyTo, 'carlos@negocio.com')
     assert.equal(sent[0].subject, 'Nueva solicitud myReviews: Café <Central>')
     assert.match(sent[0].text, /Tipo de negocio: Cafetería/)
+    assert.match(sent[0].text, /Teléfono: 777 123 4567/)
+    assert.match(sent[0].html, /Teléfono: <b>777 123 4567<\/b>/)
+    assert.doesNotMatch(sent[0].text, /WhatsApp:/)
+    assert.doesNotMatch(sent[0].html, /WhatsApp:/)
     assert.match(sent[0].html, /Café &lt;Central&gt;/)
     assert.match(sent[0].html, /Hola &lt;script&gt;alert\(1\)&lt;\/script&gt;/)
     assert.doesNotMatch(sent[0].html, /<script>/)
