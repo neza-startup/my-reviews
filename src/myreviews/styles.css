@@ -4321,6 +4321,10 @@ body.demo-modal-open .wa-float {
   margin-bottom: 24px;
 }
 
+.channels-header .sub {
+  color: #5b6270;
+}
+
 .demo-options {
   margin-top: 19px;
 }
@@ -4357,10 +4361,17 @@ body.demo-modal-open .wa-float {
   min-width: 0;
   height: 48px;
   padding: 0 18px;
-  border: 1px solid #ededf0;
-  border-radius: 999px;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
   background: #ffffff;
   color: #18181b;
+  box-shadow: none;
+}
+
+.channels-pill:hover,
+.channels-pill:focus,
+.channels-pill:focus-visible {
+  box-shadow: none;
 }
 
 .channels-icon {
@@ -4380,7 +4391,7 @@ body.demo-modal-open .wa-float {
   max-width: 18px;
 }
 
-.channels-icon-muted { color: #a1a1aa; }
+.channels-icon-muted { color: #2f6bff; }
 .channels-icon-whatsapp { color: #25d366; }
 .channels-icon-instagram { color: #e1306c; }
 .channels-icon-facebook { color: #1877f2; }
@@ -4407,7 +4418,7 @@ body.demo-modal-open .wa-float {
   width: 12px;
   height: 12px;
   margin-left: 0;
-  color: #a1a1aa;
+  color: #2f6bff;
 }
 
 @media (max-width: 959px) {
