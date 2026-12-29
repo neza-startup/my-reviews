@@ -45,6 +45,7 @@ import {
   WHATSAPP_URL,
 } from './contact.js'
 import { Card, Phone, Scaled, Stand } from './pieces.jsx'
+import ContactSection from './ContactSection.jsx'
 import DemoModal from './DemoModal.jsx'
 import DemoSection from './DemoSection.jsx'
 
@@ -809,6 +810,8 @@ export default function App() {
             <DemoSection />
           </div>
         </section>
+
+        <ContactSection />
 
         <section className="final">
           <div className="wrap">
