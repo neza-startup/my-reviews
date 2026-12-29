@@ -14,15 +14,13 @@ import {
   faUtensils,
   faWandMagicSparkles,
 } from '@fortawesome/free-solid-svg-icons'
-import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
-import { WHATSAPP_FOOTER_URL } from './contact.js'
 import {
   BUSINESS_TYPES,
   EMPTY_INQUIRY,
   submitContactInquiry,
   validateContactInquiry,
 } from './contactInquiry.js'
-import ExternalArrow from './ExternalArrow.jsx'
+import ContactOptions from './ContactOptions.jsx'
 
 const BUSINESS_ICONS = {
   Restaurante: faUtensils,
@@ -198,14 +196,7 @@ export default function ContactSection() {
           )}
         </div>
 
-        <p className="contact-wa">
-          <span>¿Prefieres mandarnos mensaje?</span>
-          <a href={WHATSAPP_FOOTER_URL} target="_blank" rel="noopener noreferrer">
-            <FontAwesomeIcon icon={faWhatsapp} aria-hidden="true" />
-            <span>WhatsApp</span>
-            <ExternalArrow />
-          </a>
-        </p>
+        <ContactOptions />
       </div>
     </section>
   )

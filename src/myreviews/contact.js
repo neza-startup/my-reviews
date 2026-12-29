@@ -34,3 +34,5 @@ export const DEMO_WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`
 export const INSTAGRAM_URL = 'https://www.instagram.com/neza.startup'
 export const FACEBOOK_URL = 'https://www.facebook.com/neza.startup'
 export const WHATSAPP_FOOTER_URL = 'https://wa.me/527774447232'
+export const LINK_IN_BIO_URL = 'https://www.nezastartup.com/link-in-bio'
+export const CONTACT_MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Cuernavaca%20y%20CDMX%2C%20M%C3%A9xico'
