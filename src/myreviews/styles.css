@@ -289,6 +289,17 @@ main {
   border-color: #9aa1af;
 }
 
+.cta-row .btn-secondary {
+  gap: 8px;
+}
+
+.cta-row .btn-secondary svg {
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
 .btn-white {
   background: #fff;
   color: var(--blue);
