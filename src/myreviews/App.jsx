@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
@@ -56,9 +56,9 @@ import DemoModal from './DemoModal.jsx'
 import DemoSection from './DemoSection.jsx'
 
 const STEPS = [
-  ['01', faMobileScreenButton, 'Acerca el celular o escanea el QR', 'Tu cliente toca la tarjeta con su celular (NFC) o escanea el QR con la cámara. Lo que le quede más a la mano.'],
-  ['02', faMessage, 'Deja su reseña', 'Se abre directo la página de reseñas de tu negocio en Google Maps. Pone sus estrellas, escribe un comentario y listo.'],
-  ['03', faLocationDot, 'Tu negocio sube en Google Maps', 'Más reseñas recientes ayudan a que más gente te encuentre y te elija cuando busca cerca de ella.'],
+  ['01', '1', '1. Toca', faMobileScreenButton, 'Acerca el celular o escanea el QR', 'Tu cliente toca la tarjeta con su celular (NFC) o escanea el QR con la cámara. Lo que le quede más a la mano.'],
+  ['02', '2', '2. Reseña', faMessage, 'Deja su reseña', 'Se abre directo la página de reseñas de tu negocio en Google Maps. Pone sus estrellas, escribe un comentario y listo.'],
+  ['03', '3', '3. Destaca', faLocationDot, 'Tu negocio sube en Google Maps', 'Más reseñas recientes ayudan a que más gente te encuentre y te elija cuando busca cerca de ella.'],
 ]
 
 const BENEFITS = [
@@ -402,6 +402,102 @@ function Header({ tag, title, sub }) {
   )
 }
 
+function HowStepCopy({ icon, title, body, number }) {
+  return (
+    <>
+      <div className="how-card-head">
+        <span className="how-card-icon" aria-hidden="true">
+          <FontAwesomeIcon icon={icon} />
+        </span>
+        <h3>{title}</h3>
+        {number ? <span className="how-card-num">{number}</span> : null}
+      </div>
+      <p>{body}</p>
+    </>
+  )
+}
+
+function HowItWorks() {
+  const [step, setStep] = useState(0)
+
+  const onTabKeyDown = (event) => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft' && event.key !== 'Home' && event.key !== 'End') return
+    event.preventDefault()
+    const last = STEPS.length - 1
+    const next = event.key === 'Home' ? 0
+      : event.key === 'End' ? last
+      : event.key === 'ArrowRight' ? (step === last ? 0 : step + 1)
+      : (step === 0 ? last : step - 1)
+    setStep(next)
+    event.currentTarget.querySelectorAll('[role="tab"]')[next]?.focus()
+  }
+
+  return (
+    <>
+      <div className="how-desktop">
+        {STEPS.map(([number, , , icon, title, body], index) => (
+          <Fragment key={number}>
+            <article className="how-card">
+              <HowStepCopy icon={icon} title={title} body={body} number={number} />
+            </article>
+            {index < STEPS.length - 1 ? <span className="how-dots how-dots-gap" aria-hidden="true" /> : null}
+          </Fragment>
+        ))}
+      </div>
+      <div className="how-mobile">
+        <div
+          className="how-tabs"
+          role="tablist"
+          aria-label="Pasos"
+          onKeyDown={onTabKeyDown}
+        >
+          {STEPS.map(([, n, label], index) => {
+            const selected = step === index
+            return (
+              <button
+                key={n}
+                type="button"
+                role="tab"
+                id={`how-tab-${n}`}
+                aria-selected={selected}
+                aria-controls="how-panel"
+                tabIndex={selected ? 0 : -1}
+                className={selected ? 'is-on' : ''}
+                onClick={() => setStep(index)}
+              >
+                <span className="how-tab-slot">
+                  <span className="how-tab-num" aria-hidden="true">{n}</span>
+                </span>
+                <span className="how-tab-label">{label}</span>
+              </button>
+            )
+          })}
+          <span className="how-dots how-dots-a" aria-hidden="true" />
+          <span className="how-dots how-dots-b" aria-hidden="true" />
+        </div>
+        <div className="how-panels">
+          {STEPS.map(([number, n, , icon, title, body], index) => {
+            const selected = step === index
+            return (
+              <article
+                key={number}
+                className={selected ? 'how-card how-panel is-on' : 'how-card how-panel'}
+                role="tabpanel"
+                id={selected ? 'how-panel' : undefined}
+                aria-labelledby={`how-tab-${n}`}
+                aria-hidden={!selected}
+                inert={!selected}
+              >
+                <HowStepCopy icon={icon} title={title} body={body} />
+              </article>
+            )
+          })}
+        </div>
+      </div>
+    </>
+  )
+}
+
 function Bullet({ children }) {
   return (
     <p className="bullet">
@@ -583,23 +679,10 @@ export default function App() {
         <section className="section" id="como-funciona">
           <div className="wrap stack">
             <Header
-              tag="Cómo funciona"
               title="Así de fácil: tocar, reseñar, destacar"
               sub="Tres pasos y tu cliente ya te dejó su opinión, sin complicarse."
             />
-            <div className="grid-3">
-              {STEPS.map(([number, icon, title, body]) => (
-                <article className="step" key={number}>
-                  <div className="step-head">
-                    <p className="num">{number}</p>
-                    <span className="step-rule" aria-hidden="true"><i /><i /><i /><i /><i /></span>
-                    <span className="step-chip" aria-hidden="true"><FontAwesomeIcon icon={icon} /></span>
-                  </div>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </article>
-              ))}
-            </div>
+            <HowItWorks />
           </div>
         </section>
 

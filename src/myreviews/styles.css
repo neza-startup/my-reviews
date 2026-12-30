@@ -1093,7 +1093,6 @@ section[id] {
   gap: 24px;
 }
 
-.step,
 .benefit,
 .usecase {
   border: 1.5px solid var(--line);
@@ -1103,81 +1102,265 @@ section[id] {
   min-width: 0;
 }
 
-.step {
-  background: var(--gray);
-  border-radius: 28px;
-  padding: 36px;
-  gap: 14px;
+#como-funciona {
+  padding: 96px 0;
 }
 
-.step .num {
+#como-funciona .stack {
+  gap: 64px;
+}
+
+#como-funciona .section-header h2 {
+  line-height: 63px;
+  letter-spacing: -0.015em;
+}
+
+#como-funciona .section-header .sub {
+  line-height: 28px;
+  color: #4b5563;
+}
+
+.how-desktop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr) 48px minmax(0, 1fr);
+  align-items: stretch;
+  width: 100%;
+}
+
+.how-card {
+  background: #fff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 20px;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.how-desktop .how-card {
+  min-height: 208px;
+  padding: 28px 32px;
+  gap: 12px;
+}
+
+.how-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+}
+
+.how-desktop .how-card-head {
+  min-height: 62px;
+}
+
+.how-card-icon {
   display: flex;
   align-items: center;
   justify-content: center;
   flex: none;
-  box-sizing: border-box;
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background: rgba(47, 107, 255, 0.1);
-  border: 1px solid rgba(47, 107, 255, 0.2);
-  color: #c7d5ff;
-  font-size: 48px;
-  font-weight: 700;
-  line-height: 1.21;
-  font-variant-numeric: tabular-nums;
-}
-
-.step-head {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.step-rule {
-  width: 36px;
-  height: 3px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4.5px;
-  flex: none;
-}
-
-.step-rule i {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: rgba(47, 107, 255, 0.45);
-  display: block;
-}
-
-.step-chip {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: rgba(47, 107, 255, 0.1);
   color: #2f6bff;
-  display: inline-flex;
+  line-height: 0;
+}
+
+.how-desktop .how-card-icon {
+  height: 40px;
+}
+
+.how-card-icon svg {
+  display: block;
+  width: auto;
+  height: 22px;
+}
+
+.how-card h3 {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+  color: #0b0b0f;
+}
+
+.how-desktop .how-card h3 {
+  padding-top: 6px;
+  font-size: 21px;
+}
+
+.how-card-num {
+  display: flex;
   align-items: center;
   justify-content: center;
-  line-height: 0;
   flex: none;
-  font-size: 22px;
-}
-
-.step-chip svg {
-  display: block;
-  height: 1em;
-  width: auto;
-}
-
-.step h3 {
-  font-size: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #2f6bff;
+  color: #fff;
+  font-size: 14px;
   font-weight: 600;
+  line-height: 18px;
 }
 
-.step p,
+.how-card p {
+  width: 100%;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25px;
+  color: #4b5563;
+}
+
+.how-dots {
+  display: block;
+  height: 3px;
+  background-image: radial-gradient(circle, rgba(47, 107, 255, 0.45) 1.5px, transparent 1.55px);
+  background-size: 7.5px 3px;
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+
+.how-dots-gap {
+  align-self: start;
+  justify-self: center;
+  width: 33px;
+  margin-top: 46.5px;
+}
+
+.how-mobile {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.how-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 64px;
+  width: 100%;
+}
+
+.how-tabs button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+
+.how-tabs button:focus-visible {
+  outline: 2px solid #2f6bff;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.how-tab-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+
+.how-tab-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid #e5e7eb;
+  color: #2f6bff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.how-tabs button.is-on .how-tab-num {
+  background: #2f6bff;
+  border-color: #2f6bff;
+  color: #fff;
+}
+
+.how-tab-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: #71717a;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.how-tabs button.is-on .how-tab-label {
+  font-weight: 700;
+  color: #111;
+}
+
+.how-dots-a,
+.how-dots-b {
+  position: absolute;
+  top: 20.5px;
+  width: calc((100% / 3) - 60px);
+  pointer-events: none;
+}
+
+.how-dots-a {
+  left: calc(100% / 6 + 30px);
+}
+
+.how-dots-b {
+  left: calc(50% + 30px);
+}
+
+.how-panels {
+  display: grid;
+  width: 100%;
+}
+
+.how-panel {
+  grid-area: 1 / 1;
+  width: 100%;
+  padding: 20px;
+  gap: 10px;
+  visibility: hidden;
+}
+
+.how-panel.is-on {
+  visibility: visible;
+}
+
+.how-mobile .how-card-icon {
+  height: 28px;
+}
+
+.how-mobile .how-card-icon svg {
+  height: 20px;
+}
+
+.how-mobile .how-card-head {
+  gap: 10px;
+}
+
+.how-mobile .how-card h3 {
+  font-size: 18px;
+}
+
+.how-mobile .how-card p {
+  font-size: 15px;
+  line-height: 22px;
+}
+
 .benefit p {
   font-size: 16px;
   color: var(--body);
@@ -3254,22 +3437,24 @@ section[id] {
     font-size: 16px;
   }
 
+  #como-funciona .section-header h2 {
+    line-height: 39px;
+  }
+
+  #como-funciona .section-header .sub {
+    line-height: 24px;
+  }
+
   .grid-3,
   .grid-2 {
     grid-template-columns: 1fr;
   }
 
-  .step,
   .benefit,
   .usecase,
   .format,
   .faq {
     padding: 24px;
-  }
-
-  .step .num {
-    width: 88px;
-    height: 88px;
   }
 
   .usecase-icon {
@@ -3547,6 +3732,30 @@ section[id] {
 }
 
 @media (max-width: 1079px) {
+  #como-funciona {
+    padding: 64px 0;
+  }
+
+  #como-funciona .stack {
+    gap: 32px;
+  }
+
+  #como-funciona .section-header h2 {
+    letter-spacing: -0.015em;
+  }
+
+  #como-funciona .section-header .sub {
+    color: #4b5563;
+  }
+
+  .how-desktop {
+    display: none;
+  }
+
+  .how-mobile {
+    display: flex;
+  }
+
   .nav-blur {
     height: calc(env(safe-area-inset-top, 0px) + 72px);
   }
