@@ -13,8 +13,10 @@ import {
   faLocationDot,
   faMartiniGlass,
   faMinus,
+  faMobileScreen,
   faMobileScreenButton,
   faMugHot,
+  faPalette,
   faPlus,
   faRightFromBracket,
   faScissors,
@@ -538,9 +540,31 @@ export default function App() {
             <p className="hero-sub">Tarjetas y stands de mesa personalizados para tu negocio. Tus clientes acercan el celular o escanean el QR y llegan directo a dejar su reseña en Google Maps.</p>
             <div className="cta-row">
               <QuoteLink className="btn btn-primary">Pide tu tarjeta</QuoteLink>
-              <a className="btn btn-secondary" href="#como-funciona">Ver cómo funciona</a>
+              <a className="btn btn-secondary" href="#como-funciona">
+                Ver cómo funciona
+                <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+              </a>
             </div>
-            <p className="hero-note">Ejemplo ilustrativo · tarjeta, stand de mesa y la pantalla que ve tu cliente</p>
+            <div className="hero-trust">
+              <div className="hero-trust-item">
+                <span className="hero-trust-icon" aria-hidden="true">
+                  <FontAwesomeIcon icon={faMobileScreen} />
+                </span>
+                <p>Con un toque o con QR</p>
+              </div>
+              <div className="hero-trust-item">
+                <span className="hero-trust-icon" aria-hidden="true">
+                  <FontAwesomeIcon icon={faPalette} />
+                </span>
+                <p>Tarjetas y stands personalizados</p>
+              </div>
+              <div className="hero-trust-item">
+                <span className="hero-trust-icon" aria-hidden="true">
+                  <FontAwesomeIcon icon={faStar} />
+                </span>
+                <p>Directo a tu reseña en Google</p>
+              </div>
+            </div>
             <div className="hero-visual" aria-hidden="true">
               <img className="glow" src="/myreviews/hero-glow.svg" alt="" />
               <Scaled className="at-phone" scale="hero-phone">
