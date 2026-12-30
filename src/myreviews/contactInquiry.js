@@ -40,9 +40,9 @@ export function validateContactInquiry(input) {
 
   if (!values.name) fields.name = 'Escribe tu nombre.'
   if (!values.business) fields.business = 'Escribe el nombre de tu negocio.'
-  if (!values.whatsapp) fields.whatsapp = 'Escribe tu WhatsApp.'
+  if (!values.whatsapp) fields.whatsapp = 'Escribe tu teléfono.'
   else if (values.whatsapp.replace(/\D/g, '').length < 7) {
-    fields.whatsapp = 'Escribe un número de WhatsApp válido.'
+    fields.whatsapp = 'Escribe un número de teléfono válido.'
   }
   if (!values.email) fields.email = 'Escribe tu correo electrónico.'
   else if (values.email.length > 120 || !EMAIL.test(values.email)) {
