@@ -54,6 +54,7 @@ import ContactChannels from './ContactChannels.jsx'
 import ContactSection from './ContactSection.jsx'
 import DemoModal from './DemoModal.jsx'
 import DemoSection from './DemoSection.jsx'
+import Marquee from './Marquee.jsx'
 
 const STEPS = [
   ['01', faMobileScreenButton, 'Acerca el celular o escanea el QR', 'Tu cliente toca la tarjeta con su celular (NFC) o escanea el QR con la cámara. Lo que le quede más a la mano.'],
@@ -579,6 +580,8 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <Marquee />
 
         <section className="section" id="como-funciona">
           <div className="wrap stack">
