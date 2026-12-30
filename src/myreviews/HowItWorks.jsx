@@ -94,11 +94,11 @@ function StepArt({ kind }) {
   )
 }
 
-function StepCard({ step, headingId }) {
+function StepCard({ step, headingId, showNumber = true }) {
   return (
     <article className="how-card">
       <div className="how-card-art">
-        <span className="how-num">{step.number}</span>
+        {showNumber ? <span className="how-num">{step.number}</span> : null}
         <StepArt kind={step.art} />
       </div>
       <div className="how-card-copy">
@@ -174,7 +174,7 @@ export default function HowItWorks() {
           id="how-panel"
           aria-labelledby={`how-tab-${active.tab}`}
         >
-          <StepCard step={active} headingId="how-panel-title" />
+          <StepCard step={active} headingId="how-panel-title" showNumber={false} />
         </div>
       </div>
     </>

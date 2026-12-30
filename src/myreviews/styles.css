@@ -1468,16 +1468,6 @@ section[id] {
   gap: 8px;
 }
 
-.how-panel .how-num {
-  top: 8px;
-  right: 8px;
-  width: 26px;
-  height: 26px;
-  border-radius: 13px;
-  font-size: 9.1px;
-  line-height: 11.7px;
-}
-
 .how-panel .how-card h3 {
   font-size: 18px;
   letter-spacing: -0.01em;
