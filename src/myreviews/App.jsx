@@ -13,8 +13,10 @@ import {
   faLocationDot,
   faMartiniGlass,
   faMinus,
+  faMobileScreen,
   faMobileScreenButton,
   faMugHot,
+  faPalette,
   faPlus,
   faRightFromBracket,
   faScissors,
@@ -543,7 +545,26 @@ export default function App() {
                 <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
               </a>
             </div>
-            <p className="hero-note">Ejemplo ilustrativo · tarjeta, stand de mesa y la pantalla que ve tu cliente</p>
+            <div className="hero-trust">
+              <div className="hero-trust-item">
+                <span className="hero-trust-icon" aria-hidden="true">
+                  <FontAwesomeIcon icon={faMobileScreen} />
+                </span>
+                <p>Con un toque o con QR</p>
+              </div>
+              <div className="hero-trust-item">
+                <span className="hero-trust-icon" aria-hidden="true">
+                  <FontAwesomeIcon icon={faPalette} />
+                </span>
+                <p>Tarjetas y stands personalizados</p>
+              </div>
+              <div className="hero-trust-item">
+                <span className="hero-trust-icon" aria-hidden="true">
+                  <FontAwesomeIcon icon={faStar} />
+                </span>
+                <p>Directo a tu reseña en Google</p>
+              </div>
+            </div>
             <div className="hero-visual" aria-hidden="true">
               <img className="glow" src="/myreviews/hero-glow.svg" alt="" />
               <Scaled className="at-phone" scale="hero-phone">
