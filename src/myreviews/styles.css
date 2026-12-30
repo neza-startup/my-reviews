@@ -1530,29 +1530,36 @@ section[id] {
   gap: 16px;
 }
 
-.benefit h3 {
-  font-size: 21px;
-  font-weight: 600;
+.benefit-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
 }
 
-.icon-bubble {
-  width: 52px;
-  height: 52px;
-  border-radius: 26px;
-  background: var(--chip);
+.benefit-icon {
   color: var(--blue);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  line-height: 0;
   flex: none;
-  font-size: 20px;
+  width: 24px;
+  height: calc(21px * 1.21);
+  line-height: 0;
+  font-size: 24px;
 }
 
-.icon-bubble svg {
+.benefit-icon svg {
   display: block;
   height: 1em;
   width: auto;
+}
+
+.benefit h3 {
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.21;
+  min-width: 0;
 }
 
 .variants {
@@ -1821,16 +1828,12 @@ section[id] {
   position: absolute;
   top: 16px;
   right: 16px;
-  width: 50px;
-  height: 46px;
-  border-radius: 14px;
-  background: rgba(47, 107, 255, 0.1);
   color: #2f6bff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   line-height: 0;
-  font-size: 18px;
+  font-size: 21px;
 }
 
 .usecase-icon svg {
