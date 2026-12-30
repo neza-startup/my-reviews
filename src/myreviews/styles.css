@@ -2251,16 +2251,36 @@ section[id] {
   padding: 26px 32px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+}
+
+.faq h3 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
 }
 
 .faq-q {
   display: flex;
   align-items: center;
   gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.faq-q h3 {
+.faq-q:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.faq-q-text {
   flex: 1;
   font-size: 20px;
   font-weight: 600;
@@ -2281,9 +2301,33 @@ section[id] {
   flex: none;
 }
 
-.faq > p {
+.faq-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.28s ease, opacity 0.28s ease;
+}
+
+.faq.is-open .faq-a {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-a-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.faq-a p {
+  padding-top: 12px;
   font-size: 16px;
   color: var(--body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-a {
+    transition: none;
+  }
 }
 
 .final {
