@@ -594,8 +594,10 @@ export default function App() {
               <div className="grid-3">
                 {BENEFITS.slice(0, 3).map(([icon, title, body]) => (
                   <article className="benefit" key={title}>
-                    <span className="icon-bubble"><FontAwesomeIcon icon={icon} /></span>
-                    <h3>{title}</h3>
+                    <div className="benefit-head">
+                      <span className="benefit-icon" aria-hidden="true"><FontAwesomeIcon icon={icon} /></span>
+                      <h3>{title}</h3>
+                    </div>
                     <p>{body}</p>
                   </article>
                 ))}
@@ -603,8 +605,10 @@ export default function App() {
               <div className="grid-2">
                 {BENEFITS.slice(3).map(([icon, title, body]) => (
                   <article className="benefit" key={title}>
-                    <span className="icon-bubble"><FontAwesomeIcon icon={icon} /></span>
-                    <h3>{title}</h3>
+                    <div className="benefit-head">
+                      <span className="benefit-icon" aria-hidden="true"><FontAwesomeIcon icon={icon} /></span>
+                      <h3>{title}</h3>
+                    </div>
                     <p>{body}</p>
                   </article>
                 ))}
