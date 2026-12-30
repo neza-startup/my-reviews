@@ -6,6 +6,7 @@ import {
   faBagShopping,
   faBars,
   faChartColumn,
+  faCheck,
   faCircleMinus,
   faMessage,
   faLink,
@@ -141,18 +142,18 @@ const PLANS = [
 const COMPARE = [
   ['Tu logo, colores y diseño a la medida', 'yes', 'no'],
   ['Cambia el enlace cuando quieras, sin reimprimir', 'yes', 'no'],
-  ['Atención en persona en Cuernavaca y CDMX', 'yes', 'no'],
-  ['Entrega en Cuernavaca y CDMX', 'yes', 'dash'],
-  ['Funciona con un toque (NFC)', 'yes', 'yes'],
-  ['Código QR para celulares sin NFC', 'yes', 'yes'],
+  ['Atención y entrega en persona en Cuernavaca y CDMX', 'yes', 'no'],
   ['Estadísticas de toques y escaneos', 'yes', 'no'],
+  ['Funciona con NFC y código QR', 'yes', 'yes'],
 ]
 
-const COMPARE_MARKS = {
-  yes: ['/myreviews/icon-check-circle-clean.svg', 'Sí'],
-  no: ['/myreviews/icon-cross-circle-clean.svg', 'No'],
-  dash: ['/myreviews/icon-dash-clean.svg', 'Sin dato'],
-}
+const COMPARE_MOBILE = [
+  ['Diseño', ['Tu logo, colores y', 'diseño a la medida'], 'Diseño genérico', false],
+  ['Enlace', 'Cambia el enlace cuando quieras, sin reimprimir', 'Hay que reimprimir', false],
+  ['Atención', 'Atención y entrega en persona en Cuernavaca y CDMX', 'Sin atención en persona', false],
+  ['Estadísticas', 'Estadísticas de toques y escaneos', 'Sin estadísticas', false],
+  ['Tecnología', 'Funciona con NFC y código QR', 'Funciona con NFC y código QR', true],
+]
 
 const HOY_STEPS = [
   ['hoy', faFaceSmile, 'Cliente feliz', 'Sale contento de tu negocio.'],
@@ -248,9 +249,102 @@ function FooterContactLink({ href, icon, iconClass, children, external = false, 
   )
 }
 
-function CompareMark({ kind }) {
-  const [src, alt] = COMPARE_MARKS[kind]
-  return <img className="compare-mark" src={src} alt={alt} width="36" height="36" />
+function CompareMark({ kind, tone = 'table' }) {
+  const yes = kind === 'yes'
+  return (
+    <span className={`compare-mark compare-mark-${tone} ${yes ? 'is-yes' : 'is-no'}`}>
+      <FontAwesomeIcon icon={yes ? faCheck : faXmark} aria-hidden="true" />
+      <span className="compare-sr">{yes ? 'Sí' : 'No'}</span>
+    </span>
+  )
+}
+
+function CompareCta() {
+  return (
+    <QuoteLink className="btn btn-primary compare-cta">
+      Pide tu tarjeta
+      <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+    </QuoteLink>
+  )
+}
+
+function CompareMobile() {
+  const [mode, setMode] = useState('myreviews')
+  const mine = mode === 'myreviews'
+  const tabs = [
+    ['generic', 'Otras tarjetas'],
+    ['myreviews', 'myReviews'],
+  ]
+
+  const onToggleKeyDown = (event) => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft' && event.key !== 'Home' && event.key !== 'End') return
+    event.preventDefault()
+    const next = event.key === 'Home' || event.key === 'ArrowLeft' ? 'generic' : 'myreviews'
+    setMode(next)
+    const buttons = event.currentTarget.querySelectorAll('[role="tab"]')
+    const index = next === 'generic' ? 0 : 1
+    buttons[index]?.focus()
+  }
+
+  return (
+    <div className="compare-mobile">
+      <div
+        className="compare-toggle"
+        role="tablist"
+        aria-label="Comparar myReviews"
+        onKeyDown={onToggleKeyDown}
+      >
+        {tabs.map(([id, label]) => {
+          const selected = mode === id
+          return (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              id={`compare-tab-${id}`}
+              aria-selected={selected}
+              aria-controls="compare-panel"
+              tabIndex={selected ? 0 : -1}
+              className={selected ? (id === 'myreviews' ? 'is-myreviews' : 'is-generic') : ''}
+              onClick={() => setMode(id)}
+            >
+              {label}
+            </button>
+          )
+        })}
+      </div>
+      <article
+        className={mine ? 'compare-card' : 'compare-card is-generic'}
+        role="tabpanel"
+        id="compare-panel"
+        aria-labelledby={`compare-tab-${mode}`}
+      >
+        <header>
+          <h3>{mine ? 'myReviews' : 'Otras tarjetas'}</h3>
+        </header>
+        {COMPARE_MOBILE.map(([label, ours, theirs, theirsOk]) => {
+          const ok = mine || theirsOk
+          return (
+            <div className={ok ? 'compare-card-row' : 'compare-card-row is-muted'} key={label}>
+              <CompareMark kind={ok ? 'yes' : 'no'} tone="card" />
+              <span>
+                <small>{label}</small>
+                <strong>
+                  {mine && Array.isArray(ours) ? (
+                    <>
+                      {ours[0]}
+                      <br />
+                      {ours[1]}
+                    </>
+                  ) : (mine ? ours : theirs)}
+                </strong>
+              </span>
+            </div>
+          )
+        })}
+      </article>
+    </div>
+  )
 }
 
 function JourneySteps({ steps, connector }) {
@@ -754,23 +848,22 @@ export default function App() {
         <section className="section" id="compara">
           <div className="wrap stack">
             <Header
-              tag="Compara"
               title="Lo que te llevas con myReviews"
               sub="Muchas tarjetas tienen chip. Pocas se adaptan a tu negocio como la nuestra."
             />
             <div className="compare">
               <table>
-                <caption>Comparación entre myReviews y una tarjeta genérica</caption>
+                <caption>Comparación entre myReviews y otras tarjetas</caption>
                 <colgroup>
                   <col className="label" />
-                  <col className="mark" />
-                  <col className="mark" />
+                  <col className="mark ours" />
+                  <col className="mark theirs" />
                 </colgroup>
                 <thead>
                   <tr>
-                    <th scope="col">Lo que incluye</th>
+                    <th scope="col">Características</th>
                     <th scope="col"><span className="compare-brand">myReviews</span></th>
-                    <th scope="col">Tarjeta genérica</th>
+                    <th scope="col">Otras tarjetas</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -784,7 +877,11 @@ export default function App() {
                 </tbody>
               </table>
             </div>
-            <p className="compare-note">Tarjeta genérica = tarjetas NFC estándar, sin diseño personalizado ni panel. La entrega depende de cada proveedor.</p>
+            <CompareMobile />
+            <div className="compare-foot">
+              <p className="compare-note">Otras tarjetas = tarjetas NFC estándar, sin diseño personalizado ni panel. La entrega depende de cada proveedor.</p>
+              <CompareCta />
+            </div>
           </div>
         </section>
 
