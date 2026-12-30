@@ -1088,7 +1088,6 @@ section[id] {
 }
 
 .step,
-.benefit,
 .usecase {
   border: 1.5px solid var(--line);
   display: flex;
@@ -1171,8 +1170,7 @@ section[id] {
   font-weight: 600;
 }
 
-.step p,
-.benefit p {
+.step p {
   font-size: 16px;
   color: var(--body);
 }
@@ -1521,45 +1519,6 @@ section[id] {
 
 .how-panel .how-art-up svg {
   height: 18px;
-}
-
-.benefit {
-  background: #fff;
-  border-radius: 24px;
-  padding: 32px;
-  gap: 16px;
-}
-
-.benefit-head {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  width: 100%;
-}
-
-.benefit-icon {
-  color: var(--blue);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 24px;
-  height: calc(21px * 1.21);
-  line-height: 0;
-  font-size: 24px;
-}
-
-.benefit-icon svg {
-  display: block;
-  height: 1em;
-  width: auto;
-}
-
-.benefit h3 {
-  font-size: 21px;
-  font-weight: 600;
-  line-height: 1.21;
-  min-width: 0;
 }
 
 .variants {
@@ -3603,7 +3562,6 @@ section[id] {
   }
 
   .step,
-  .benefit,
   .usecase,
   .format,
   .faq {
