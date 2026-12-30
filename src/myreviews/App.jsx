@@ -11,8 +11,10 @@ import {
   faLink,
   faLocationDot,
   faMartiniGlass,
+  faMinus,
   faMobileScreenButton,
   faMugHot,
+  faPlus,
   faRightFromBracket,
   faScissors,
   faStar,
@@ -809,7 +811,9 @@ export default function App() {
                         onClick={() => setOpenFaq(isOpen ? -1 : index)}
                       >
                         <span className="faq-q-text">{question}</span>
-                        <span className="plus" aria-hidden="true">{isOpen ? '−' : '+'}</span>
+                        <span className="plus" aria-hidden="true">
+                          <FontAwesomeIcon icon={isOpen ? faMinus : faPlus} />
+                        </span>
                       </button>
                     </h3>
                     <div

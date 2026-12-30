@@ -2287,18 +2287,22 @@ section[id] {
 }
 
 .plus {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: var(--chip);
-  color: var(--blue);
+  color: #2f6bff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
-  font-size: 20px;
-  line-height: 1;
+  line-height: 0;
   flex: none;
+}
+
+.plus svg {
+  display: block;
+  width: 13px;
+  height: 13px;
 }
 
 .faq-a {
@@ -3083,10 +3087,6 @@ section[id] {
 
   .hero-visual .piece[data-scale="hero-stand"] {
     --s: 0.4;
-  }
-
-  .faq-q {
-    align-items: flex-start;
   }
 
   .stats {
