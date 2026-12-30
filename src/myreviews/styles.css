@@ -305,12 +305,13 @@ main {
   width: max-content;
   max-width: 100%;
   align-self: center;
-  background: #eef2ff;
+  background: #fff;
   color: #2f6bff;
   font-weight: 600;
   font-size: 13px;
   line-height: 1.21;
   padding: 7px 16px;
+  border: 1px solid var(--line);
   border-radius: 999px;
   white-space: nowrap;
   text-align: center;
