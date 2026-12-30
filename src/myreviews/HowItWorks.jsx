@@ -39,60 +39,37 @@ const STEPS = [
   },
 ]
 
-function GoldStars({ count, className }) {
-  return (
-    <span className={className} aria-hidden="true">
-      {Array.from({ length: count }, (_, index) => (
-        <FontAwesomeIcon key={index} icon={faStar} />
-      ))}
-    </span>
-  )
-}
-
 function StepArt({ kind }) {
   if (kind === 'tap') {
     return (
       <div className="how-art how-art-tap" aria-hidden="true">
-        <div className="how-art-review">
-          <span className="how-art-pin">
-            <FontAwesomeIcon icon={faLocationDot} />
-          </span>
-          <GoldStars count={3} className="how-art-mini-stars" />
-        </div>
-        <span className="how-art-nfc">
-          <i /><i /><i /><i /><i />
-        </span>
         <div className="how-art-phone">
           <span className="how-art-wifi">
             <FontAwesomeIcon icon={faWifi} />
           </span>
         </div>
+        <span className="how-art-signal">
+          <i /><i /><i />
+        </span>
       </div>
     )
   }
 
   if (kind === 'review') {
     return (
-      <div className="how-art how-art-review-card" aria-hidden="true">
-        <div className="how-art-stars-card">
-          <GoldStars count={5} className="how-art-five-stars" />
-          <span className="how-art-comment">
-            <i />
-            <i />
-          </span>
-        </div>
+      <div className="how-art how-art-stars" aria-hidden="true">
+        {Array.from({ length: 5 }, (_, index) => (
+          <FontAwesomeIcon key={index} icon={faStar} />
+        ))}
       </div>
     )
   }
 
   return (
     <div className="how-art how-art-rank" aria-hidden="true">
-      <div className="how-art-marker">
-        <span className="how-art-marker-pin">
-          <FontAwesomeIcon icon={faLocationDot} />
-        </span>
-        <span className="how-art-marker-base" />
-      </div>
+      <span className="how-art-pin">
+        <FontAwesomeIcon icon={faLocationDot} />
+      </span>
       <span className="how-art-up">
         <FontAwesomeIcon icon={faArrowUp} />
       </span>
@@ -100,19 +77,18 @@ function StepArt({ kind }) {
   )
 }
 
-function StepCard({ step, headingId }) {
+function StepCard({ step, headingId, showNumber = false }) {
   return (
     <article className="how-card">
       <div className="how-card-art">
+        <span className="how-card-icon">
+          <FontAwesomeIcon icon={step.icon} />
+        </span>
+        {showNumber ? <span className="how-num">{step.number}</span> : null}
         <StepArt kind={step.art} />
       </div>
       <div className="how-card-copy">
-        <div className="how-card-title">
-          <span className="how-card-icon">
-            <FontAwesomeIcon icon={step.icon} />
-          </span>
-          <h3 id={headingId}>{step.title}</h3>
-        </div>
+        <h3 id={headingId}>{step.title}</h3>
         <p>{step.body}</p>
       </div>
     </article>
@@ -138,15 +114,13 @@ export default function HowItWorks() {
   return (
     <>
       <div className="how-desktop">
-        {STEPS.map((item, index) => (
-          <div className="how-col" key={item.number}>
-            <div className="how-rail">
-              <span className="how-num">{item.number}</span>
-              {index < STEPS.length - 1 ? <span className="how-rail-dots" aria-hidden="true" /> : null}
-            </div>
-            <StepCard step={item} />
-          </div>
-        ))}
+        {STEPS.flatMap((item, index) => {
+          const nodes = [<StepCard key={item.number} step={item} showNumber />]
+          if (index < STEPS.length - 1) {
+            nodes.push(<span className="how-gap-dots" aria-hidden="true" key={`dots-${item.number}`} />)
+          }
+          return nodes
+        })}
       </div>
 
       <div className="how-mobile">
