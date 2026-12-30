@@ -583,7 +583,6 @@ export default function App() {
         <section className="section" id="como-funciona">
           <div className="wrap stack">
             <Header
-              tag="Cómo funciona"
               title="Así de fácil: tocar, reseñar, destacar"
               sub="Tres pasos y tu cliente ya te dejó su opinión, sin complicarse."
             />
@@ -606,7 +605,6 @@ export default function App() {
         <section className="section" id="beneficios">
           <div className="wrap stack">
             <Header
-              tag="Beneficios"
               title={<>Todo lo que necesitas para juntar <span className="break">reseñas</span></>}
               sub="Hecho para negocios locales que quieren crecer empezando con lo esencial."
             />
@@ -636,7 +634,6 @@ export default function App() {
         <section className="section" id="personalizada">
           <div className="wrap stack">
             <Header
-              tag="Personalizada para tu negocio"
               title={<>Una tarjeta con tu marca, no una <span className="break">genérica</span></>}
               sub="Cada tarjeta y stand es personalizado: tu nombre, tus colores, tu link de reseñas y tu QR. Eliges el estilo que va con tu negocio."
             />
@@ -659,7 +656,6 @@ export default function App() {
         <section className="section" id="panel">
           <div className="wrap panel-layout">
             <div className="panel-copy">
-              <Tag>Tu panel</Tag>
               <h2>Todas tus tarjetas en un solo lugar</h2>
               <p>Entra a tu panel, mira cómo van tus tarjetas y cambia a dónde mandan, sin tocar la tarjeta física.</p>
               <div className="bullets">
@@ -722,7 +718,6 @@ export default function App() {
         <section className="section" id="ideal">
           <div className="wrap stack">
             <Header
-              tag="Ideal para"
               title="Si tienes clientes contentos, te sirve"
               sub="Negocios locales donde pedir una reseña a tiempo hace toda la diferencia."
             />
@@ -742,7 +737,6 @@ export default function App() {
         <section className="section" id="te-suena">
           <div className="wrap stack journey-stack">
             <Header
-              tag="Escenario"
               title={<>Atiendes increíble… y nadie se entera <span className="break">en Google.</span></>}
               sub="Tus clientes se van contentos, pero sin una forma fácil de opinar, la reseña nunca llega."
             />
@@ -786,7 +780,6 @@ export default function App() {
         <section className="section" id="formatos">
           <div className="wrap stack">
             <Header
-              tag="Formatos"
               title="Elige cómo lo quieres en tu negocio"
               sub="Todos los formatos van personalizados con tu marca y se pagan una sola vez. El panel es de cobro mensual."
             />
