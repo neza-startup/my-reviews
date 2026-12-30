@@ -3,24 +3,19 @@ import { createPortal } from 'react-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faArrowRight,
-  faBagShopping,
   faBars,
   faChartColumn,
   faCheck,
   faCircleMinus,
   faLink,
   faLocationDot,
-  faMartiniGlass,
   faMinus,
   faMobileScreen,
   faMobileScreenButton,
-  faMugHot,
   faPalette,
   faPlus,
   faRightFromBracket,
-  faScissors,
   faStar,
-  faUtensils,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons'
 import {
@@ -54,6 +49,7 @@ import ContactSection from './ContactSection.jsx'
 import DemoModal from './DemoModal.jsx'
 import DemoSection from './DemoSection.jsx'
 import HowItWorks from './HowItWorks.jsx'
+import IdealPara from './IdealPara.jsx'
 
 const BENEFITS = [
   [faStar, 'Más reseñas', 'Le pones el camino fácil a tus clientes: un toque y ya están escribiendo. Sin buscar tu negocio ni copiar links.'],
@@ -85,15 +81,6 @@ const ROWS = [
   ['Café La Esquina', '2', '1,284', '612'],
   ['Barbería Don Beto', '1', '436', '201'],
   ['Taquería El Güero', '3', '902', '388'],
-]
-
-const USES = [
-  [faUtensils, 'Restaurantes', 'En la mesa o en la caja: la reseña la dejan antes de irse.'],
-  [faMartiniGlass, 'Bares', 'Que se acuerden de ti con las luces prendidas: un toque y listo.'],
-  [faMugHot, 'Cafés', 'En el mostrador, junto a la terminal, con el cliente ya contento.'],
-  [faScissors, 'Barberías', 'Cuando se ven el corte en el espejo es el mejor momento para pedirla.'],
-  [faBagShopping, 'Tiendas', 'En caja o en el aparador, sin presionar ni andar pidiendo.'],
-  [faLocationDot, 'Tours', 'Se la das al final del recorrido o la dejas en el punto de salida.'],
 ]
 
 const PLANS = [
@@ -707,16 +694,7 @@ export default function App() {
               title="Si tienes clientes contentos, te sirve"
               sub="Negocios locales donde pedir una reseña a tiempo hace toda la diferencia."
             />
-            <div className="grid-3">
-              {USES.map(([icon, title, body]) => (
-                <article className="usecase" key={title}>
-                  <span className="usecase-icon" aria-hidden="true"><FontAwesomeIcon icon={icon} /></span>
-                  <span className="accent-bar" aria-hidden="true" />
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </article>
-              ))}
-            </div>
+            <IdealPara />
           </div>
         </section>
 
