@@ -1177,6 +1177,352 @@ section[id] {
   color: var(--body);
 }
 
+#como-funciona .stack {
+  gap: 64px;
+}
+
+.how-desktop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr) 48px minmax(0, 1fr);
+  width: 100%;
+  align-items: stretch;
+}
+
+.how-num {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  background: var(--blue);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: normal;
+}
+
+.how-gap-dots,
+.how-tab-line {
+  background-image: radial-gradient(circle, rgba(47, 107, 255, 0.45) 1.5px, transparent 1.55px);
+  background-size: 7.5px 3px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+.how-gap-dots {
+  align-self: start;
+  width: 33px;
+  height: 3px;
+  margin: 46px auto 0;
+}
+
+.how-card {
+  width: 100%;
+  min-height: 384px;
+  background: #fff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 20px;
+  padding: 16px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.how-card-art {
+  position: relative;
+  width: 100%;
+  height: 208px;
+  background: #f4f4f6;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.how-card-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+}
+
+.how-card h3 {
+  width: 100%;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.how-card p {
+  width: 100%;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25px;
+  color: #4b5563;
+}
+
+.how-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.how-art-tap {
+  gap: 48px;
+}
+
+.how-art-qr {
+  color: #2f6bff;
+  line-height: 0;
+}
+
+.how-art-qr svg {
+  display: block;
+  height: 84px;
+  width: auto;
+}
+
+.how-art-nfc {
+  display: block;
+  width: 54.305px;
+  height: 84px;
+}
+
+.how-art-stars {
+  gap: 16px;
+  color: #f5b800;
+  line-height: 0;
+}
+
+.how-art-stars svg {
+  display: block;
+  width: 38px;
+  height: 33.778px;
+}
+
+.how-art-rank {
+  gap: 18.75px;
+}
+
+.how-art-marker {
+  width: 100px;
+  height: 100px;
+  border-radius: 50px;
+  background: #fff;
+  border: 1.5px solid #e5e7eb;
+  color: #2f6bff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  box-sizing: border-box;
+}
+
+.how-art-marker svg {
+  display: block;
+  height: 53.125px;
+  width: auto;
+}
+
+.how-art-up {
+  width: 62.5px;
+  height: 62.5px;
+  border-radius: 31.25px;
+  background: #2f6bff;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.how-art-up svg {
+  display: block;
+  height: 28.125px;
+  width: auto;
+}
+
+.how-mobile {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.how-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 64px;
+  width: 100%;
+}
+
+.how-tab-line {
+  position: absolute;
+  top: 20.5px;
+  height: 3px;
+  pointer-events: none;
+}
+
+.how-tab-line-a {
+  left: calc(16.666% + 30px);
+  width: calc(33.333% - 60px);
+}
+
+.how-tab-line-b {
+  left: calc(50% + 30px);
+  width: calc(33.333% - 60px);
+}
+
+.how-tabs button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+
+.how-tabs button:focus-visible {
+  outline: 2px solid #2f6bff;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.how-tab-slot {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.how-tab-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1.5px solid #e5e7eb;
+  color: #2f6bff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.how-tabs button.is-on .how-tab-num {
+  background: #2f6bff;
+  border-color: #2f6bff;
+  color: #fff;
+}
+
+.how-tab-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: #71717a;
+  text-align: center;
+}
+
+.how-tabs button.is-on .how-tab-label {
+  font-weight: 700;
+  color: #111;
+}
+
+.how-panel {
+  width: 100%;
+}
+
+.how-panel .how-card {
+  min-height: 259px;
+  padding: 16px;
+  gap: 16px;
+}
+
+.how-panel .how-card-art {
+  height: 100px;
+}
+
+.how-panel .how-card-copy {
+  gap: 8px;
+}
+
+.how-panel .how-card h3 {
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.how-panel .how-card p {
+  line-height: 24px;
+}
+
+.how-panel .how-art-tap {
+  gap: 32px;
+}
+
+.how-panel .how-art-qr svg {
+  height: 56px;
+}
+
+.how-panel .how-art-nfc {
+  width: 36.203px;
+  height: 56px;
+}
+
+.how-panel .how-art-stars {
+  gap: 12px;
+}
+
+.how-panel .how-art-stars svg {
+  width: 32px;
+  height: 28.444px;
+}
+
+.how-panel .how-art-rank {
+  gap: 12px;
+}
+
+.how-panel .how-art-marker {
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+}
+
+.how-panel .how-art-marker svg {
+  height: 34px;
+}
+
+.how-panel .how-art-up {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+}
+
+.how-panel .how-art-up svg {
+  height: 18px;
+}
+
 .benefit {
   background: #fff;
   border-radius: 24px;
@@ -3541,6 +3887,18 @@ section[id] {
 }
 
 @media (max-width: 1079px) {
+  #como-funciona .stack {
+    gap: 32px;
+  }
+
+  .how-desktop {
+    display: none;
+  }
+
+  .how-mobile {
+    display: flex;
+  }
+
   .nav-blur {
     height: calc(env(safe-area-inset-top, 0px) + 72px);
   }
