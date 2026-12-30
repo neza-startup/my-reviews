@@ -297,7 +297,7 @@ function Tag({ children }) {
 function Header({ tag, title, sub }) {
   return (
     <div className="section-header">
-      <Tag>{tag}</Tag>
+      {tag ? <Tag>{tag}</Tag> : null}
       <h2>{title}</h2>
       <p className="sub">{sub}</p>
     </div>
@@ -789,7 +789,6 @@ export default function App() {
         <section className="section" id="preguntas">
           <div className="wrap stack">
             <Header
-              tag="Preguntas frecuentes"
               title="Lo que más nos preguntan"
               sub="Si te queda otra duda, escríbenos y te ayudamos."
             />
