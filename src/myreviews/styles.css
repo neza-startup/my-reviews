@@ -1199,17 +1199,17 @@ section[id] {
   top: 12px;
   right: 12px;
   z-index: 1;
-  width: 40px;
-  height: 40px;
-  border-radius: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
   background: var(--blue);
   color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: 12.6px;
   font-weight: 600;
-  line-height: 18px;
+  line-height: 16.2px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1223,14 +1223,14 @@ section[id] {
 
 .how-gap-dots {
   align-self: start;
-  width: 48px;
+  width: 33px;
   height: 3px;
-  margin-top: 47px;
+  margin: 46px auto 0;
 }
 
 .how-card {
   width: 100%;
-  min-height: 336px;
+  min-height: 384px;
   background: #fff;
   border: 1.5px solid #e5e7eb;
   border-radius: 20px;
@@ -1245,7 +1245,7 @@ section[id] {
 .how-card-art {
   position: relative;
   width: 100%;
-  height: 160px;
+  height: 208px;
   background: #f4f4f6;
   border-radius: 16px;
   display: flex;
@@ -1260,28 +1260,6 @@ section[id] {
   align-items: flex-start;
   gap: 10px;
   width: 100%;
-}
-
-.how-card-icon {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 1;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: #fff;
-  color: #2f6bff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 0;
-}
-
-.how-card-icon svg {
-  display: block;
-  height: 18px;
-  width: auto;
 }
 
 .how-card h3 {
@@ -1309,105 +1287,66 @@ section[id] {
 }
 
 .how-art-tap {
-  gap: 10px;
-  align-items: flex-start;
-  padding-top: 8px;
+  gap: 48px;
 }
 
-.how-art-phone {
-  width: 58px;
-  height: 100px;
-  background: #fff;
-  border: 3px solid #2f6bff;
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.how-art-wifi {
-  width: 36px;
-  height: 36px;
-  border-radius: 18px;
-  background: #eef2ff;
+.how-art-qr {
   color: #2f6bff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   line-height: 0;
 }
 
-.how-art-wifi svg {
+.how-art-qr svg {
   display: block;
-  width: 20px;
-  height: 16px;
+  height: 84px;
+  width: auto;
 }
 
-.how-art-signal {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4.5px;
-  padding-top: 10px;
-}
-
-.how-art-signal i {
+.how-art-nfc {
   display: block;
-  border-radius: 50%;
-  background: rgba(47, 107, 255, 0.45);
-}
-
-.how-art-signal i:nth-child(1) {
-  width: 4px;
-  height: 4px;
-}
-
-.how-art-signal i:nth-child(2) {
-  width: 5px;
-  height: 5px;
-}
-
-.how-art-signal i:nth-child(3) {
-  width: 6px;
-  height: 6px;
+  width: 54.305px;
+  height: 84px;
 }
 
 .how-art-stars {
-  gap: 12px;
+  gap: 16px;
   color: #f5b800;
   line-height: 0;
 }
 
 .how-art-stars svg {
   display: block;
-  height: 32px;
-  width: auto;
+  width: 38px;
+  height: 33.778px;
 }
 
 .how-art-rank {
-  position: relative;
-  width: 88px;
-  height: 88px;
+  gap: 18.75px;
 }
 
-.how-art-pin {
+.how-art-marker {
+  width: 100px;
+  height: 100px;
+  border-radius: 50px;
+  background: #fff;
+  border: 1.5px solid #e5e7eb;
   color: #2f6bff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   line-height: 0;
+  box-sizing: border-box;
 }
 
-.how-art-pin svg {
+.how-art-marker svg {
   display: block;
-  height: 72px;
+  height: 53.125px;
   width: auto;
 }
 
 .how-art-up {
-  position: absolute;
-  right: 0;
-  bottom: 8px;
-  width: 32px;
-  height: 32px;
-  border-radius: 16px;
+  width: 62.5px;
+  height: 62.5px;
+  border-radius: 31.25px;
   background: #2f6bff;
   color: #fff;
   display: inline-flex;
@@ -1418,7 +1357,7 @@ section[id] {
 
 .how-art-up svg {
   display: block;
-  height: 16px;
+  height: 28.125px;
   width: auto;
 }
 
@@ -1535,14 +1474,14 @@ section[id] {
   gap: 8px;
 }
 
-.how-panel .how-card-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-}
-
-.how-panel .how-card-icon svg {
-  height: 16px;
+.how-panel .how-num {
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  font-size: 9.1px;
+  line-height: 11.7px;
 }
 
 .how-panel .how-card h3 {
@@ -1555,59 +1494,49 @@ section[id] {
 }
 
 .how-panel .how-art-tap {
-  gap: 8px;
-  padding-top: 4px;
+  gap: 32px;
 }
 
-.how-panel .how-art-phone {
-  width: 40px;
-  height: 68px;
-  border-width: 2px;
-  border-radius: 10px;
+.how-panel .how-art-qr svg {
+  height: 56px;
 }
 
-.how-panel .how-art-wifi {
-  width: 24px;
-  height: 24px;
-  border-radius: 12px;
-}
-
-.how-panel .how-art-wifi svg {
-  width: 14px;
-  height: 11.2px;
-}
-
-.how-panel .how-art-signal {
-  gap: 3.5px;
-  padding-top: 6px;
+.how-panel .how-art-nfc {
+  width: 36.203px;
+  height: 56px;
 }
 
 .how-panel .how-art-stars {
-  gap: 8px;
+  gap: 12px;
 }
 
 .how-panel .how-art-stars svg {
-  height: 22px;
+  width: 32px;
+  height: 28.444px;
 }
 
 .how-panel .how-art-rank {
-  width: 64px;
-  height: 64px;
+  gap: 12px;
 }
 
-.how-panel .how-art-pin svg {
-  height: 52px;
+.how-panel .how-art-marker {
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+}
+
+.how-panel .how-art-marker svg {
+  height: 34px;
 }
 
 .how-panel .how-art-up {
-  width: 24px;
-  height: 24px;
-  border-radius: 12px;
-  bottom: 4px;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
 }
 
 .how-panel .how-art-up svg {
-  height: 12px;
+  height: 18px;
 }
 
 .benefit {
