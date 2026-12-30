@@ -11,8 +11,10 @@ import {
   faLink,
   faLocationDot,
   faMartiniGlass,
+  faMinus,
   faMobileScreenButton,
   faMugHot,
+  faPlus,
   faRightFromBracket,
   faScissors,
   faStar,
@@ -297,7 +299,7 @@ function Tag({ children }) {
 function Header({ tag, title, sub }) {
   return (
     <div className="section-header">
-      <Tag>{tag}</Tag>
+      {tag ? <Tag>{tag}</Tag> : null}
       <h2>{title}</h2>
       <p className="sub">{sub}</p>
     </div>
@@ -317,6 +319,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [demoOpen, setDemoOpen] = useState(false)
+  const [openFaq, setOpenFaq] = useState(-1)
   const navRef = useRef(null)
   const openDemo = useCallback((event) => {
     event.preventDefault()
@@ -788,20 +791,45 @@ export default function App() {
         <section className="section" id="preguntas">
           <div className="wrap stack">
             <Header
-              tag="Preguntas frecuentes"
               title="Lo que más nos preguntan"
               sub="Si te queda otra duda, escríbenos y te ayudamos."
             />
             <div className="faq-list">
-              {FAQS.map(([question, answer]) => (
-                <article className="faq" key={question}>
-                  <div className="faq-q">
-                    <h3>{question}</h3>
-                    <span className="plus" aria-hidden="true">+</span>
-                  </div>
-                  <p>{answer}</p>
-                </article>
-              ))}
+              {FAQS.map(([question, answer], index) => {
+                const isOpen = openFaq === index
+                const questionId = `faq-q-${index}`
+                const answerId = `faq-a-${index}`
+                return (
+                  <article className={isOpen ? 'faq is-open' : 'faq'} key={question}>
+                    <h3>
+                      <button
+                        type="button"
+                        className="faq-q"
+                        id={questionId}
+                        aria-expanded={isOpen}
+                        aria-controls={answerId}
+                        onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                      >
+                        <span className="faq-q-text">{question}</span>
+                        <span className="plus" aria-hidden="true">
+                          <FontAwesomeIcon icon={isOpen ? faMinus : faPlus} />
+                        </span>
+                      </button>
+                    </h3>
+                    <div
+                      className="faq-a"
+                      id={answerId}
+                      role="region"
+                      aria-labelledby={questionId}
+                      aria-hidden={!isOpen}
+                    >
+                      <div className="faq-a-inner">
+                        <p>{answer}</p>
+                      </div>
+                    </div>
+                  </article>
+                )
+              })}
             </div>
           </div>
         </section>
