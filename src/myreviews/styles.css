@@ -258,7 +258,8 @@ main {
 .nav-mobile a:focus-visible,
 .logo:focus-visible,
 .footer a:focus-visible,
-.wa-float:focus-visible {
+.wa-float:focus-visible,
+.faq-whatsapp:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
@@ -329,7 +330,7 @@ main {
 }
 
 .hero {
-  background: var(--tint);
+  background: #ffffff;
   padding: 88px 0 40px;
 }
 
@@ -978,11 +979,7 @@ section[id] {
 
 .section {
   padding: 110px 0;
-  background: #fff;
-}
-
-.section.tint {
-  background: var(--gray);
+  background: #ffffff;
 }
 
 .stack {
@@ -2326,6 +2323,58 @@ section[id] {
   padding-top: 12px;
   font-size: 16px;
   color: var(--body);
+}
+
+.faq-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.faq-cta p {
+  margin: 0;
+  color: #111111;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.faq-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 50px;
+  padding: 15px 24px;
+  border-radius: 999px;
+  background: #1faf55;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.faq-whatsapp:hover {
+  background: #1a9a4b;
+}
+
+.faq-whatsapp-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  line-height: 0;
+}
+
+.faq-whatsapp-icon svg,
+.faq-whatsapp-icon .svg-inline--fa {
+  display: block;
+  width: 16px;
+  height: 18px;
 }
 
 @media (prefers-reduced-motion: reduce) {

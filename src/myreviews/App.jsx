@@ -485,7 +485,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section tint" id="beneficios">
+        <section className="section" id="beneficios">
           <div className="wrap stack">
             <Header
               tag="Beneficios"
@@ -538,7 +538,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section tint" id="panel">
+        <section className="section" id="panel">
           <div className="wrap panel-layout">
             <div className="panel-copy">
               <Tag>Tu panel</Tag>
@@ -665,7 +665,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section tint" id="formatos">
+        <section className="section" id="formatos">
           <div className="wrap stack">
             <Header
               tag="Formatos"
@@ -751,7 +751,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section tint" id="compara">
+        <section className="section" id="compara">
           <div className="wrap stack">
             <Header
               tag="Compara"
@@ -787,6 +787,16 @@ export default function App() {
             <p className="compare-note">Tarjeta genérica = tarjetas NFC estándar, sin diseño personalizado ni panel. La entrega depende de cada proveedor.</p>
           </div>
         </section>
+
+        <section className="section demo-section" id="demo">
+          <div className="wrap">
+            <DemoSection />
+          </div>
+        </section>
+
+        <ContactSection />
+
+        <ContactChannels />
 
         <section className="section" id="preguntas">
           <div className="wrap stack">
@@ -831,18 +841,22 @@ export default function App() {
                 )
               })}
             </div>
+            <div className="faq-cta">
+              <p>¿Tienes otra duda?</p>
+              <a
+                className="faq-whatsapp"
+                href={WHATSAPP_FOOTER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Escríbenos por WhatsApp
+                <span className="faq-whatsapp-icon" aria-hidden="true">
+                  <FontAwesomeIcon icon={faWhatsapp} />
+                </span>
+              </a>
+            </div>
           </div>
         </section>
-
-        <section className="section demo-section" id="demo">
-          <div className="wrap">
-            <DemoSection />
-          </div>
-        </section>
-
-        <ContactSection />
-
-        <ContactChannels />
 
         <section className="final">
           <div className="wrap">
