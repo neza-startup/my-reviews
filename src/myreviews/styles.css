@@ -2251,39 +2251,87 @@ section[id] {
   padding: 26px 32px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+}
+
+.faq h3 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
 }
 
 .faq-q {
   display: flex;
   align-items: center;
   gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.faq-q h3 {
+.faq-q:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.faq-q-text {
   flex: 1;
   font-size: 20px;
   font-weight: 600;
 }
 
 .plus {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: var(--chip);
-  color: var(--blue);
+  color: #2f6bff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
-  font-size: 20px;
-  line-height: 1;
+  line-height: 0;
   flex: none;
 }
 
-.faq > p {
+.plus svg {
+  display: block;
+  width: 13px;
+  height: 13px;
+}
+
+.faq-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.28s ease, opacity 0.28s ease;
+}
+
+.faq.is-open .faq-a {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-a-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.faq-a p {
+  padding-top: 12px;
   font-size: 16px;
   color: var(--body);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-a {
+    transition: none;
+  }
 }
 
 .final {
@@ -3039,10 +3087,6 @@ section[id] {
 
   .hero-visual .piece[data-scale="hero-stand"] {
     --s: 0.4;
-  }
-
-  .faq-q {
-    align-items: flex-start;
   }
 
   .stats {
