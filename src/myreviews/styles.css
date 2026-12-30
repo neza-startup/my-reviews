@@ -1183,6 +1183,611 @@ section[id] {
   color: var(--body);
 }
 
+#como-funciona .stack {
+  gap: 64px;
+}
+
+.how-desktop {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.how-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.how-rail {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 40px;
+}
+
+.how-col:not(:last-child) .how-rail-dots {
+  margin-right: -4px;
+}
+
+.how-num {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--blue);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.how-rail-dots,
+.how-tab-line {
+  background-image: radial-gradient(circle, rgba(47, 107, 255, 0.45) 1.5px, transparent 1.55px);
+  background-size: 7.5px 3px;
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+
+.how-rail-dots {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 3px;
+}
+
+.how-card {
+  width: 100%;
+  min-height: 336px;
+  background: #fff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 20px;
+  padding: 16px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.how-card-art {
+  width: 100%;
+  height: 160px;
+  background: #f4f4f6;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.how-card-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+}
+
+.how-card-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 28px;
+}
+
+.how-card-icon {
+  flex: none;
+  width: 20px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #2f6bff;
+  line-height: 0;
+}
+
+.how-card-icon svg {
+  display: block;
+  height: 20px;
+  width: auto;
+}
+
+.how-card h3 {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.how-card p {
+  width: 100%;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25px;
+  color: #4b5563;
+}
+
+.how-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.how-art-tap {
+  gap: 21px;
+}
+
+.how-art-review {
+  width: 93px;
+  height: 114px;
+  background: #fff;
+  border: 1.5px solid #d1d5db;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.how-art-pin {
+  width: 45px;
+  height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #2f6bff;
+  line-height: 0;
+}
+
+.how-art-pin svg {
+  display: block;
+  height: 45px;
+  width: auto;
+}
+
+.how-art-mini-stars,
+.how-art-five-stars {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5b800;
+  line-height: 0;
+}
+
+.how-art-mini-stars {
+  gap: 4.5px;
+}
+
+.how-art-mini-stars svg {
+  display: block;
+  height: 12px;
+  width: auto;
+}
+
+.how-art-nfc {
+  width: 49.5px;
+  height: 4.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.how-art-nfc i {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: rgba(47, 107, 255, 0.45);
+  display: block;
+}
+
+.how-art-phone {
+  width: 66px;
+  height: 114px;
+  background: #fff;
+  border: 3px solid #2f6bff;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.how-art-wifi {
+  width: 42px;
+  height: 42px;
+  border-radius: 21px;
+  background: #eef2ff;
+  color: #2f6bff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.how-art-wifi svg {
+  display: block;
+  width: 24px;
+  height: 19.2px;
+}
+
+.how-art-review-card {
+  width: 100%;
+}
+
+.how-art-review-card {
+  width: 100%;
+}
+
+.how-art-stars-card {
+  width: 312px;
+  max-width: 100%;
+  height: 108px;
+  background: #fff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.how-art-five-stars {
+  gap: 12px;
+}
+
+.how-art-five-stars svg {
+  display: block;
+  height: 29.333px;
+  width: auto;
+}
+
+.how-art-comment {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.how-art-comment i {
+  display: block;
+  height: 7.5px;
+  border-radius: 4.5px;
+  background: #e5e7eb;
+}
+
+.how-art-comment i:first-child {
+  width: 108px;
+}
+
+.how-art-comment i:last-child {
+  width: 60px;
+}
+
+.how-art-rank {
+  gap: 18px;
+}
+
+.how-art-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.how-art-marker-pin {
+  width: 81px;
+  height: 81px;
+  border-radius: 40.5px;
+  background: #fff;
+  border: 1.5px solid #e5e7eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #2f6bff;
+  line-height: 0;
+}
+
+.how-art-marker-pin svg {
+  display: block;
+  height: 48px;
+  width: auto;
+}
+
+.how-art-marker-base {
+  width: 51px;
+  height: 10.5px;
+  border-radius: 50%;
+  background: #c7d5ff;
+}
+
+.how-art-up {
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background: #2f6bff;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.how-art-up svg {
+  display: block;
+  height: 22.5px;
+  width: auto;
+}
+
+.how-mobile {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.how-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 64px;
+  width: 100%;
+}
+
+.how-tab-line {
+  position: absolute;
+  top: 20.5px;
+  height: 3px;
+  pointer-events: none;
+}
+
+.how-tab-line-a {
+  left: calc(16.666% + 30px);
+  width: calc(33.333% - 60px);
+}
+
+.how-tab-line-b {
+  left: calc(50% + 30px);
+  width: calc(33.333% - 60px);
+}
+
+.how-tabs button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+
+.how-tabs button:focus-visible {
+  outline: 2px solid #2f6bff;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.how-tab-slot {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.how-tab-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1.5px solid #e5e7eb;
+  color: #2f6bff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.how-tabs button.is-on .how-tab-num {
+  background: #2f6bff;
+  border-color: #2f6bff;
+  color: #fff;
+}
+
+.how-tab-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: #71717a;
+  text-align: center;
+}
+
+.how-tabs button.is-on .how-tab-label {
+  font-weight: 700;
+  color: #111;
+}
+
+.how-panel {
+  width: 100%;
+}
+
+.how-panel .how-card {
+  min-height: 259px;
+  padding: 16px;
+  gap: 16px;
+}
+
+.how-panel .how-card-art {
+  height: 100px;
+}
+
+.how-panel .how-card-copy {
+  gap: 8px;
+}
+
+.how-panel .how-card-icon {
+  width: 18px;
+}
+
+.how-panel .how-card-icon svg {
+  height: 18px;
+}
+
+.how-panel .how-card h3 {
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.how-panel .how-card p {
+  line-height: 24px;
+}
+
+.how-panel .how-art-tap {
+  gap: 14px;
+}
+
+.how-panel .how-art-review {
+  width: 62px;
+  height: 76px;
+  border-width: 1px;
+  border-radius: 10px;
+  gap: 6px;
+}
+
+.how-panel .how-art-pin,
+.how-panel .how-art-pin svg {
+  width: 30px;
+  height: 30px;
+}
+
+.how-panel .how-art-pin svg {
+  width: auto;
+}
+
+.how-panel .how-art-mini-stars {
+  gap: 3px;
+}
+
+.how-panel .how-art-mini-stars svg {
+  height: 8px;
+  width: auto;
+}
+
+.how-panel .how-art-nfc {
+  width: 33px;
+  height: 3px;
+}
+
+.how-panel .how-art-nfc i {
+  width: 3px;
+  height: 3px;
+}
+
+.how-panel .how-art-phone {
+  width: 44px;
+  height: 76px;
+  border-width: 2px;
+  border-radius: 10px;
+}
+
+.how-panel .how-art-wifi {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+}
+
+.how-panel .how-art-wifi svg {
+  width: 16px;
+  height: 12.8px;
+}
+
+.how-panel .how-art-stars-card {
+  width: min(208px, 100%);
+  height: 72px;
+  border-width: 1px;
+  border-radius: 12px;
+  gap: 10px;
+}
+
+.how-panel .how-art-five-stars {
+  gap: 8px;
+}
+
+.how-panel .how-art-five-stars svg {
+  height: 19.556px;
+  width: auto;
+}
+
+.how-panel .how-art-comment {
+  gap: 6px;
+}
+
+.how-panel .how-art-comment i {
+  height: 5px;
+  border-radius: 3px;
+}
+
+.how-panel .how-art-comment i:first-child {
+  width: 72px;
+}
+
+.how-panel .how-art-comment i:last-child {
+  width: 40px;
+}
+
+.how-panel .how-art-rank {
+  gap: 12px;
+}
+
+.how-panel .how-art-marker {
+  gap: 4px;
+}
+
+.how-panel .how-art-marker-pin {
+  width: 54px;
+  height: 54px;
+  border-radius: 27px;
+  border-width: 1px;
+}
+
+.how-panel .how-art-marker-pin svg {
+  height: 32px;
+}
+
+.how-panel .how-art-marker-base {
+  width: 34px;
+  height: 7px;
+}
+
+.how-panel .how-art-up {
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+}
+
+.how-panel .how-art-up svg {
+  height: 15px;
+}
+
 .benefit {
   background: #fff;
   border-radius: 24px;
@@ -3547,6 +4152,18 @@ section[id] {
 }
 
 @media (max-width: 1079px) {
+  #como-funciona .stack {
+    gap: 32px;
+  }
+
+  .how-desktop {
+    display: none;
+  }
+
+  .how-mobile {
+    display: flex;
+  }
+
   .nav-blur {
     height: calc(env(safe-area-inset-top, 0px) + 72px);
   }

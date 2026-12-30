@@ -8,7 +8,6 @@ import {
   faChartColumn,
   faCheck,
   faCircleMinus,
-  faMessage,
   faLink,
   faLocationDot,
   faMartiniGlass,
@@ -54,12 +53,7 @@ import ContactChannels from './ContactChannels.jsx'
 import ContactSection from './ContactSection.jsx'
 import DemoModal from './DemoModal.jsx'
 import DemoSection from './DemoSection.jsx'
-
-const STEPS = [
-  ['01', faMobileScreenButton, 'Acerca el celular o escanea el QR', 'Tu cliente toca la tarjeta con su celular (NFC) o escanea el QR con la cámara. Lo que le quede más a la mano.'],
-  ['02', faMessage, 'Deja su reseña', 'Se abre directo la página de reseñas de tu negocio en Google Maps. Pone sus estrellas, escribe un comentario y listo.'],
-  ['03', faLocationDot, 'Tu negocio sube en Google Maps', 'Más reseñas recientes ayudan a que más gente te encuentre y te elija cuando busca cerca de ella.'],
-]
+import HowItWorks from './HowItWorks.jsx'
 
 const BENEFITS = [
   [faStar, 'Más reseñas', 'Le pones el camino fácil a tus clientes: un toque y ya están escribiendo. Sin buscar tu negocio ni copiar links.'],
@@ -583,23 +577,10 @@ export default function App() {
         <section className="section" id="como-funciona">
           <div className="wrap stack">
             <Header
-              tag="Cómo funciona"
               title="Así de fácil: tocar, reseñar, destacar"
               sub="Tres pasos y tu cliente ya te dejó su opinión, sin complicarse."
             />
-            <div className="grid-3">
-              {STEPS.map(([number, icon, title, body]) => (
-                <article className="step" key={number}>
-                  <div className="step-head">
-                    <p className="num">{number}</p>
-                    <span className="step-rule" aria-hidden="true"><i /><i /><i /><i /><i /></span>
-                    <span className="step-chip" aria-hidden="true"><FontAwesomeIcon icon={icon} /></span>
-                  </div>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </article>
-              ))}
-            </div>
+            <HowItWorks />
           </div>
         </section>
 
