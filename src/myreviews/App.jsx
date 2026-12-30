@@ -861,7 +861,7 @@ export default function App() {
                 </colgroup>
                 <thead>
                   <tr>
-                    <th scope="col">Lo que incluye</th>
+                    <th scope="col">Características</th>
                     <th scope="col"><span className="compare-brand">myReviews</span></th>
                     <th scope="col">Otras tarjetas</th>
                   </tr>
