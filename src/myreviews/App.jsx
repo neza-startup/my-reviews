@@ -272,7 +272,7 @@ function CompareMobile() {
   const [mode, setMode] = useState('myreviews')
   const mine = mode === 'myreviews'
   const tabs = [
-    ['generic', 'Tarjeta genérica'],
+    ['generic', 'Otras tarjetas'],
     ['myreviews', 'myReviews'],
   ]
 
@@ -320,7 +320,7 @@ function CompareMobile() {
         aria-labelledby={`compare-tab-${mode}`}
       >
         <header>
-          <h3>{mine ? 'myReviews' : 'Tarjeta genérica'}</h3>
+          <h3>{mine ? 'myReviews' : 'Otras tarjetas'}</h3>
         </header>
         {COMPARE_MOBILE.map(([label, ours, theirs, theirsOk]) => {
           const ok = mine || theirsOk
@@ -853,7 +853,7 @@ export default function App() {
             />
             <div className="compare">
               <table>
-                <caption>Comparación entre myReviews y una tarjeta genérica</caption>
+                <caption>Comparación entre myReviews y otras tarjetas</caption>
                 <colgroup>
                   <col className="label" />
                   <col className="mark ours" />
@@ -863,7 +863,7 @@ export default function App() {
                   <tr>
                     <th scope="col">Lo que incluye</th>
                     <th scope="col"><span className="compare-brand">myReviews</span></th>
-                    <th scope="col">Tarjeta genérica</th>
+                    <th scope="col">Otras tarjetas</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -879,7 +879,7 @@ export default function App() {
             </div>
             <CompareMobile />
             <div className="compare-foot">
-              <p className="compare-note">Tarjeta genérica = tarjetas NFC estándar, sin diseño personalizado ni panel. La entrega depende de cada proveedor.</p>
+              <p className="compare-note">Otras tarjetas = tarjetas NFC estándar, sin diseño personalizado ni panel. La entrega depende de cada proveedor.</p>
               <CompareCta />
             </div>
           </div>
