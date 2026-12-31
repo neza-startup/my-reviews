@@ -1187,20 +1187,17 @@ section[id] {
 }
 
 .how-num {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 1;
-  width: 36px;
-  height: 36px;
-  border-radius: 18px;
-  background: var(--blue);
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: #2f6bff;
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   line-height: 1;
   font-variant-numeric: normal;
 }
@@ -1217,7 +1214,7 @@ section[id] {
   align-self: start;
   width: 33px;
   height: 3px;
-  margin: 46px auto 0;
+  margin: 257.5px auto 0;
 }
 
 .how-card {
@@ -1254,8 +1251,17 @@ section[id] {
   width: 100%;
 }
 
-.how-card h3 {
+.how-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   width: 100%;
+  min-height: 28px;
+}
+
+.how-card h3 {
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: 20px;
   font-weight: 600;
   line-height: 28px;
@@ -1464,6 +1470,10 @@ section[id] {
 
 .how-panel .how-card-copy {
   gap: 8px;
+}
+
+.how-panel .how-card-title {
+  gap: 0;
 }
 
 .how-panel .how-card h3 {
@@ -1810,6 +1820,160 @@ section[id] {
 .usecase p {
   font-size: 15px;
   color: var(--body);
+}
+
+#ideal {
+  padding: 96px 0;
+}
+
+#ideal .stack {
+  gap: 48px;
+}
+
+#ideal .section-header h2 {
+  letter-spacing: -1.3px;
+  line-height: 1.08;
+}
+
+#ideal .section-header .sub {
+  color: #52525b;
+  line-height: 1.5;
+}
+
+.ideal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+  max-width: 1280px;
+}
+
+.ideal-grid .ideal-card {
+  gap: 16px;
+  padding: 16px 12px 24px;
+  box-shadow: 0 8px 24px #14120f0a;
+}
+
+.ideal-grid .ideal-photo {
+  aspect-ratio: auto;
+  height: 167px;
+  border-radius: 12px;
+}
+
+.ideal-grid .ideal-copy {
+  gap: 6px;
+}
+
+.ideal-grid .ideal-card h3 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: normal;
+  letter-spacing: -0.22px;
+  color: #14110f;
+}
+
+.ideal-grid .ideal-card p {
+  font-size: 15px;
+  line-height: normal;
+  color: #52525b;
+}
+
+.ideal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  min-width: 0;
+  height: 100%;
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  border-radius: 20px;
+  padding: 12px 12px 24px;
+  box-shadow: 0 8px 24px #0000000d;
+}
+
+.ideal-photo {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 386.667 / 260;
+  border-radius: 12px;
+}
+
+.ideal-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.ideal-photo img[src*="cafes"] {
+  object-position: center 62%;
+}
+
+.ideal-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ideal-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ideal-title-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: #2f6bff;
+  line-height: 0;
+}
+
+.ideal-title-icon svg {
+  display: block;
+  height: 18px;
+  width: auto;
+}
+
+.ideal-card h3 {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.3px;
+  color: #0b0b0f;
+}
+
+.ideal-card p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #52525b;
+}
+
+.ideal-count {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #a1a1aa;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ideal-carousel {
+  display: none;
 }
 
 .formats {
@@ -3323,6 +3487,10 @@ section[id] {
 
   .grid-3 {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .ideal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .variants {
@@ -5136,5 +5304,256 @@ body.demo-modal-open .wa-float {
   .contact-options {
     gap: 8px 12px;
     text-align: center;
+  }
+}
+
+@media (max-width: 767px) {
+  #ideal {
+    padding: 56px 0;
+  }
+
+  #ideal .stack {
+    gap: 32px;
+  }
+
+  #ideal .wrap {
+    width: min(1280px, calc(100% - 40px));
+  }
+
+  #ideal .section-header {
+    gap: 12px;
+  }
+
+  #ideal .section-header h2 {
+    letter-spacing: -0.48px;
+    line-height: 39px;
+  }
+
+  #ideal .section-header .sub {
+    color: #4b5563;
+    line-height: 24px;
+  }
+
+  .ideal-grid {
+    display: none;
+  }
+
+  .ideal-carousel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .ideal-tabs-wrap {
+    position: relative;
+    width: calc(100% + 40px);
+    margin: 0 -20px;
+    height: 90px;
+  }
+
+  .ideal-tabs {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    height: 90px;
+    padding: 10.5px 28px 10.5px 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .ideal-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ideal-tabs-fade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 30px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .ideal-tabs-fade-right {
+    right: 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, #fff 100%);
+  }
+
+  .ideal-tabs-fade-left {
+    left: 0;
+    background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0) 100%);
+  }
+
+  .ideal-tabs-fade.is-end,
+  .ideal-tabs-fade.is-start {
+    opacity: 0;
+  }
+
+  .ideal-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+    flex-shrink: 0;
+    min-width: 54px;
+    padding: 0 5px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .ideal-tab-slot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+  }
+
+  .ideal-tab.is-on .ideal-tab-slot::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid #2f6bff;
+    border-radius: 17px;
+    background: #2f6bff1a;
+  }
+
+  .ideal-tab-badge {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: #f4f4f5;
+    color: #a1a1aa;
+  }
+
+  .ideal-tab.is-on .ideal-tab-badge {
+    background: transparent;
+    color: #2f6bff;
+  }
+
+  .ideal-tab-badge svg {
+    display: block;
+    height: 22px;
+    width: auto;
+  }
+
+  .ideal-tab-label {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    color: #71717a;
+    white-space: nowrap;
+  }
+
+  .ideal-tab.is-on .ideal-tab-label {
+    color: #111;
+    font-weight: 700;
+  }
+
+  .ideal-panel {
+    width: 100%;
+    touch-action: pan-y;
+  }
+
+  .ideal-carousel .ideal-card {
+    gap: 16px;
+    padding: 17px 17px 21px;
+    border-radius: 24px;
+    box-shadow: none;
+  }
+
+  .ideal-carousel .ideal-photo {
+    aspect-ratio: auto;
+    height: 168px;
+    border-radius: 16px;
+  }
+
+  .ideal-carousel .ideal-copy {
+    gap: 6px;
+  }
+
+  .ideal-carousel .ideal-title-row {
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .ideal-carousel .ideal-card h3 {
+    font-size: 21px;
+    line-height: 27px;
+    letter-spacing: 0;
+  }
+
+  .ideal-carousel .ideal-card p {
+    font-size: 14.5px;
+    line-height: 20px;
+  }
+
+  .ideal-carousel .ideal-count {
+    font-size: 13px;
+    line-height: 18px;
+    color: #a1a1aa;
+  }
+
+  .ideal-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    height: 44px;
+    width: 100%;
+  }
+
+  .ideal-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #e4e4e7;
+    border-radius: 999px;
+    background: #fff;
+    color: #111;
+    cursor: pointer;
+  }
+
+  .ideal-arrow svg {
+    display: block;
+    width: 12px;
+    height: 18px;
+  }
+
+  .ideal-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 10px;
+  }
+
+  .ideal-dots button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #d4d4d8;
+    cursor: pointer;
+  }
+
+  .ideal-dots button.is-on {
+    width: 10px;
+    height: 10px;
+    background: #2f6bff;
   }
 }

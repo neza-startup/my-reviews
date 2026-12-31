@@ -98,11 +98,13 @@ function StepCard({ step, headingId, showNumber = true }) {
   return (
     <article className="how-card">
       <div className="how-card-art">
-        {showNumber ? <span className="how-num">{step.tab}</span> : null}
         <StepArt kind={step.art} />
       </div>
       <div className="how-card-copy">
-        <h3 id={headingId}>{step.title}</h3>
+        <div className="how-card-title">
+          {showNumber ? <span className="how-num">{step.tab}</span> : null}
+          <h3 id={headingId}>{step.title}</h3>
+        </div>
         <p>{step.body}</p>
       </div>
     </article>
