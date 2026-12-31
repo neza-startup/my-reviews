@@ -542,7 +542,6 @@ export default function App() {
               </div>
             </div>
             <div className="hero-visual" aria-hidden="true">
-              <img className="glow" src="/myreviews/hero-glow.svg" alt="" />
               <div className="hero-visual-stage">
                 <Scaled className="at-phone" scale="hero-phone">
                   <Phone />
