@@ -52,8 +52,8 @@ import Marquee from './Marquee.jsx'
 import Beneficios from './Beneficios.jsx'
 
 const VARIANTS = [
-  ['classic', 'Tu Negocio', 'Clásica · blanca'],
-  ['black', 'Barbería Don Beto', 'Premium · negra'],
+  ['classic', 'Tu Negocio', 'Clásica blanca'],
+  ['black', 'Barbería Don Beto', 'Premium negra'],
   ['brand', 'Taquería El Güero', 'Con el color de tu marca'],
 ]
 
@@ -601,12 +601,23 @@ export default function App() {
         <section className="section" id="panel">
           <div className="wrap panel-layout">
             <div className="panel-copy">
-              <h2>Todas tus tarjetas en un solo lugar</h2>
+              <h2>
+                <span className="panel-title-line">Todas tus tarjetas</span>
+                <span className="panel-title-line panel-title-accent">en un solo lugar</span>
+              </h2>
               <p>Entra a tu panel, mira cómo van tus tarjetas y cambia a dónde mandan, sin tocar la tarjeta física.</p>
-              <div className="bullets">
-                {BULLETS.map((item) => <Bullet key={item}>{item}</Bullet>)}
-              </div>
-              <QuoteLink className="btn btn-primary">Pide tu tarjeta</QuoteLink>
+              <ul className="panel-list">
+                {BULLETS.map((item) => (
+                  <li key={item}>
+                    <span className="panel-dot" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <QuoteLink className="btn btn-primary panel-cta">
+                Pide tu tarjeta
+                <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+              </QuoteLink>
             </div>
             <div className="dashboard" aria-hidden="true">
               <div className="dash-top">
@@ -621,6 +632,7 @@ export default function App() {
                 ))}
               </div>
               <div className="dash-cards">
+                <div className="dash-cards-head">Negocio</div>
                 {ROWS.map(([name, cards, taps, scans]) => (
                   <div className="dash-card" key={name}>
                     <p>{name}</p>
@@ -632,11 +644,11 @@ export default function App() {
               <div className="dash-scroll">
                 <div className="dash-table">
                   <div className="dash-head">
-                    <span className="col-negocio">NEGOCIO</span>
-                    <span className="col-tarjetas">TARJETAS</span>
-                    <span className="col-toques">TOQUES</span>
-                    <span className="col-escaneos">ESCANEOS</span>
-                    <span className="col-link">LINK DE DESTINO</span>
+                    <span className="col-negocio">Negocio</span>
+                    <span className="col-tarjetas">Tarjetas</span>
+                    <span className="col-toques">Toques</span>
+                    <span className="col-escaneos">Escaneos</span>
+                    <span className="col-link">Link de destino</span>
                   </div>
                   {ROWS.map(([name, cards, taps, scans]) => (
                     <div className="dash-row" key={name}>
