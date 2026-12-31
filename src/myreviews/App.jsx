@@ -838,20 +838,44 @@ export default function App() {
               <div className="stats">
                 {STATS.map(([label, value]) => (
                   <div className="stat" key={label}>
-                    <span>{label}</span>
+                    <span>
+                      <span className="stat-label-full">{label}</span>
+                      {label === 'Tarjetas activas' ? (
+                        <span className="stat-label-wrap">
+                          Tarjetas
+                          <br />
+                          activas
+                        </span>
+                      ) : null}
+                    </span>
                     <strong>{value}</strong>
                   </div>
                 ))}
               </div>
               <div className="dash-cards">
-                <div className="dash-cards-head">Negocio</div>
-                {ROWS.map(([name, cards, taps, scans]) => (
+                <div className="dash-cards-head">
+                  <span>Negocios</span>
+                  <span className="dash-cards-count">3 negocios</span>
+                </div>
+                {ROWS.map(([name, cards, taps]) => (
                   <div className="dash-card" key={name}>
-                    <p>{name}</p>
-                    <p>{cards} tarjetas · {taps} toques · {scans} escaneos</p>
-                    <p>g.page/r/ejemplo</p>
+                    <div className="dash-card-biz">
+                      <p>{name}</p>
+                      <p>{cards} {cards === '1' ? 'tarjeta' : 'tarjetas'}</p>
+                    </div>
+                    <div className="dash-card-taps">
+                      <p>{taps}</p>
+                      <p>toques</p>
+                    </div>
                   </div>
                 ))}
+                <div className="dash-dest">
+                  <div>
+                    <p className="dash-dest-label">Link de destino · Café La Esquina</p>
+                    <p className="dash-dest-url">g.page/r/ejemplo/review</p>
+                  </div>
+                  <span className="dash-dest-edit">Editar link</span>
+                </div>
               </div>
               <div className="dash-scroll">
                 <div className="dash-table">
