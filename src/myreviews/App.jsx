@@ -385,6 +385,17 @@ function Bullet({ children }) {
   )
 }
 
+function PriceBullet({ children }) {
+  return (
+    <p className="bullet">
+      <span className="compare-mark compare-mark-table is-yes panel-check" aria-hidden="true">
+        <FontAwesomeIcon icon={faCheck} />
+      </span>
+      {children}
+    </p>
+  )
+}
+
 const PRICE_MOBILE_QUERY = '(max-width: 720px)'
 
 function usePriceMobile() {
@@ -436,7 +447,7 @@ function PriceCard({ plan, active = true, mobile = false }) {
         </div>
         <div className="price-rule" aria-hidden="true" />
         <div className="price-bullets">
-          {plan.items.map((item) => <Bullet key={item}>{item}</Bullet>)}
+          {plan.items.map((item) => <PriceBullet key={item}>{item}</PriceBullet>)}
         </div>
         <QuoteLink
           className={featured ? 'btn btn-primary price-btn' : 'btn btn-secondary price-btn'}
