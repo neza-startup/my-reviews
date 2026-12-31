@@ -3108,17 +3108,30 @@ section[id] {
 
 .price-card .bullet {
   gap: 10px;
-  align-items: flex-start;
+  align-items: center;
   font-size: 14px;
   font-weight: 400;
   line-height: 22px;
   color: #3f3f46;
 }
 
-.price-card .dot {
-  width: 5px;
-  height: 5px;
-  margin-top: 8.5px;
+.price-card .compare-mark-table.is-yes.panel-check {
+  width: 24px;
+  height: 24px;
+  margin-inline: 0;
+  margin-top: 0;
+  background: #eef3ff;
+  color: #2f6bff;
+  opacity: 1;
+}
+
+.price-card .panel-check svg {
+  display: block;
+  width: 12px;
+  height: auto;
+  opacity: 1;
+  color: #2f6bff;
+  fill: currentColor;
 }
 
 .price-spacer { flex: 1 0 26px; }
@@ -4278,13 +4291,14 @@ section[id] {
   .price-num { font-size: 34px; line-height: 38px; }
 
   .price-card .price-bullets {
-    gap: 5px;
+    gap: 8px;
     padding: 10px 0 12px;
   }
 
-  .price-card .bullet { line-height: 20px; }
-
-  .price-card .dot { margin-top: 7.5px; }
+  .price-card .bullet {
+    align-items: center;
+    line-height: 20px;
+  }
 
   .price-btn { height: 44px; }
 
