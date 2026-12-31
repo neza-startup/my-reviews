@@ -6475,13 +6475,17 @@ body.demo-modal-open .wa-float {
   }
 
   .benefit-panel {
+    display: grid;
     width: 100%;
     touch-action: pan-y;
   }
 
   .benefit-slide {
+    grid-area: 1 / 1;
     display: flex;
     flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
     gap: 12px;
     width: 100%;
     min-height: 204px;
@@ -6489,6 +6493,15 @@ body.demo-modal-open .wa-float {
     background: #fff;
     border: 1.5px solid #e5e7eb;
     border-radius: 20px;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .benefit-slide.is-on {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
   }
 
   .benefit-slide-title {
