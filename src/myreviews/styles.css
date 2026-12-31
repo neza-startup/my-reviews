@@ -3691,8 +3691,8 @@ section[id] {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
-  border: 1px solid #bfdbfe;
+  background: #FAFAFA;
+  border: 1px solid #EDEDF0;
   border-radius: 999px;
   margin-right: 10px;
 }
