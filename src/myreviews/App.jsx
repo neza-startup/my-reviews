@@ -70,9 +70,12 @@ const ROWS = [
   ['Taquería El Güero', '3', '902', '388'],
 ]
 
+const SHOW_KIT_PANEL = false
+
 const PLANS = [
   {
     product: 'tarjeta',
+    tab: 'Tarjeta',
     src: '/myreviews/precios/tarjeta.svg',
     width: 144,
     height: 218,
@@ -85,6 +88,7 @@ const PLANS = [
   },
   {
     product: 'placa',
+    tab: 'Placa',
     src: '/myreviews/precios/placa.svg',
     width: 217,
     height: 217,
@@ -97,6 +101,8 @@ const PLANS = [
   },
   {
     product: 'stand',
+    tab: 'Stand',
+    featured: true,
     src: '/myreviews/precios/stand.svg',
     width: 146,
     height: 200,
@@ -376,6 +382,134 @@ function Bullet({ children }) {
       <span className="dot" aria-hidden="true" />
       {children}
     </p>
+  )
+}
+
+const PRICE_MOBILE_QUERY = '(max-width: 720px)'
+
+function usePriceMobile() {
+  const [mobile, setMobile] = useState(() => (
+    typeof window !== 'undefined' && window.matchMedia(PRICE_MOBILE_QUERY).matches
+  ))
+
+  useEffect(() => {
+    const media = window.matchMedia(PRICE_MOBILE_QUERY)
+    const sync = () => setMobile(media.matches)
+    sync()
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
+
+  return mobile
+}
+
+function PriceCard({ plan, active = true, mobile = false }) {
+  const featured = Boolean(plan.featured)
+  return (
+    <article
+      className={[
+        'price-card',
+        featured ? 'is-featured' : '',
+        active ? 'is-active' : '',
+      ].filter(Boolean).join(' ')}
+      data-product={plan.product}
+      {...(mobile ? {
+        role: 'tabpanel',
+        id: `price-panel-${plan.product}`,
+        'aria-labelledby': `price-tab-${plan.product}`,
+        hidden: !active,
+      } : {})}
+    >
+      <div className="price-visual" data-product={plan.product}>
+        <img src={plan.src} alt="" width={plan.width} height={plan.height} />
+      </div>
+      <div className="price-info">
+        <div className="price-text">
+          <h3>{plan.title}</h3>
+          <p>{plan.body}</p>
+        </div>
+        <div className="price-block">
+          <p className="price-row">
+            <span className="price-num">{plan.price}</span>
+            <span className="price-mxn">MXN c/u (Pago único)</span>
+          </p>
+        </div>
+        <div className="price-rule" aria-hidden="true" />
+        <div className="price-bullets">
+          {plan.items.map((item) => <Bullet key={item}>{item}</Bullet>)}
+        </div>
+        <QuoteLink
+          className={featured ? 'btn btn-primary price-btn' : 'btn btn-secondary price-btn'}
+          href={plan.href}
+        >
+          {plan.button}
+        </QuoteLink>
+      </div>
+    </article>
+  )
+}
+
+function PricePlans() {
+  const mobile = usePriceMobile()
+  const [active, setActive] = useState('stand')
+
+  const onTabKeyDown = (event) => {
+    const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End']
+    if (!keys.includes(event.key)) return
+    event.preventDefault()
+    const index = PLANS.findIndex((plan) => plan.product === active)
+    const next = event.key === 'Home'
+      ? 0
+      : event.key === 'End'
+        ? PLANS.length - 1
+        : event.key === 'ArrowRight'
+          ? (index + 1) % PLANS.length
+          : (index - 1 + PLANS.length) % PLANS.length
+    const product = PLANS[next].product
+    setActive(product)
+    event.currentTarget.querySelector(`#price-tab-${product}`)?.focus()
+  }
+
+  return (
+    <>
+      {mobile ? (
+        <div
+          className="price-tabs"
+          role="tablist"
+          aria-label="Formatos"
+          onKeyDown={onTabKeyDown}
+        >
+          {PLANS.map((plan) => {
+            const selected = active === plan.product
+            return (
+              <button
+                key={plan.product}
+                type="button"
+                role="tab"
+                id={`price-tab-${plan.product}`}
+                aria-selected={selected}
+                aria-controls={`price-panel-${plan.product}`}
+                tabIndex={selected ? 0 : -1}
+                className={selected ? 'is-active' : ''}
+                onClick={() => setActive(plan.product)}
+              >
+                {plan.tab}
+              </button>
+            )
+          })}
+        </div>
+      ) : null}
+      <div className="price-plans">
+        {PLANS.map((plan) => (
+          <PriceCard
+            key={plan.product}
+            plan={plan}
+            active={!mobile || active === plan.product}
+            mobile={mobile}
+          />
+        ))}
+      </div>
+    </>
   )
 }
 
@@ -725,74 +859,52 @@ export default function App() {
               title="Elige cómo lo quieres en tu negocio"
               sub="Todos los formatos van personalizados con tu marca y se pagan una sola vez. El panel es de cobro mensual."
             />
-            <div className="price-plans">
-              {PLANS.map((plan) => (
-                <article className="price-card" key={plan.title}>
-                  <div className="price-visual" data-product={plan.product}>
-                    <img src={plan.src} alt="" width={plan.width} height={plan.height} />
+            <PricePlans />
+            {SHOW_KIT_PANEL ? (
+              <div className="price-pair">
+                <article className="price-kit">
+                  <div className="price-kit-visual">
+                    <img src="/myreviews/precios/kit.svg" alt="" width="330" height="230" />
                   </div>
+                  <div className="price-kit-copy">
+                    <div className="price-kit-pills">
+                      <span className="price-pill price-pill-solid">Mejor valor</span>
+                      <span className="price-pill price-pill-ghost">Pago único</span>
+                    </div>
+                    <div className="price-text">
+                      <h3>Kit tarjeta + stand</h3>
+                      <p>Llévate la tarjeta personalizada y el stand de mostrador juntos.</p>
+                    </div>
+                    <div className="price-kit-price">
+                      <p className="price-row">
+                        <span className="price-num">$799</span>
+                        <span className="price-mxn">MXN</span>
+                      </p>
+                      <p className="price-kit-note">Por separado, la tarjeta y el stand suman $898 MXN.</p>
+                    </div>
+                    <QuoteLink className="btn btn-white price-kit-btn" href={KIT_WHATSAPP_URL}>Quiero el kit</QuoteLink>
+                  </div>
+                </article>
+                <article className="price-panel">
                   <div className="price-text">
-                    <h3>{plan.title}</h3>
-                    <p>{plan.body}</p>
+                    <h3>Panel myReviews</h3>
+                    <p>Para ver tus tarjetas en un solo lugar y cambiar a dónde mandan.</p>
                   </div>
                   <div className="price-block">
-                    <p className="price-row">
-                      <span className="price-num">{plan.price}</span>
-                      <span className="price-mxn">MXN c/u</span>
+                    <p className="price-row price-row-panel">
+                      <span className="price-num">$149</span>
+                      <span className="price-mxn">MXN /mes</span>
                     </p>
-                    <span className="price-pill">Pago único</span>
+                    <span className="price-pill">Pago mensual</span>
                   </div>
                   <div className="price-bullets">
-                    {plan.items.map((item) => <Bullet key={item}>{item}</Bullet>)}
+                    <Bullet>Tus negocios y sus tarjetas</Bullet>
+                    <Bullet>Toques y escaneos por tarjeta</Bullet>
+                    <Bullet>Link de destino editable</Bullet>
                   </div>
-                  <div className="price-spacer" />
-                  <QuoteLink className="btn btn-secondary price-btn" href={plan.href}>{plan.button}</QuoteLink>
                 </article>
-              ))}
-            </div>
-            <div className="price-pair">
-              <article className="price-kit">
-                <div className="price-kit-visual">
-                  <img src="/myreviews/precios/kit.svg" alt="" width="330" height="230" />
-                </div>
-                <div className="price-kit-copy">
-                  <div className="price-kit-pills">
-                    <span className="price-pill price-pill-solid">Mejor valor</span>
-                    <span className="price-pill price-pill-ghost">Pago único</span>
-                  </div>
-                  <div className="price-text">
-                    <h3>Kit tarjeta + stand</h3>
-                    <p>Llévate la tarjeta personalizada y el stand de mostrador juntos.</p>
-                  </div>
-                  <div className="price-kit-price">
-                    <p className="price-row">
-                      <span className="price-num">$799</span>
-                      <span className="price-mxn">MXN</span>
-                    </p>
-                    <p className="price-kit-note">Por separado, la tarjeta y el stand suman $898 MXN.</p>
-                  </div>
-                  <QuoteLink className="btn btn-white price-kit-btn" href={KIT_WHATSAPP_URL}>Quiero el kit</QuoteLink>
-                </div>
-              </article>
-              <article className="price-panel">
-                <div className="price-text">
-                  <h3>Panel myReviews</h3>
-                  <p>Para ver tus tarjetas en un solo lugar y cambiar a dónde mandan.</p>
-                </div>
-                <div className="price-block">
-                  <p className="price-row price-row-panel">
-                    <span className="price-num">$149</span>
-                    <span className="price-mxn">MXN /mes</span>
-                  </p>
-                  <span className="price-pill">Pago mensual</span>
-                </div>
-                <div className="price-bullets">
-                  <Bullet>Tus negocios y sus tarjetas</Bullet>
-                  <Bullet>Toques y escaneos por tarjeta</Bullet>
-                  <Bullet>Link de destino editable</Bullet>
-                </div>
-              </article>
-            </div>
+              </div>
+            ) : null}
             <div className="price-band">
               <div className="price-band-copy">
                 <h3>¿No sabes cuál te conviene?</h3>
