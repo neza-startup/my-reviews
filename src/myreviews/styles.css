@@ -440,15 +440,6 @@ section[id] {
   display: none;
 }
 
-.glow {
-  position: absolute;
-  left: 20px;
-  top: 10px;
-  width: 1240px;
-  height: 660px;
-  pointer-events: none;
-}
-
 .iphone {
   position: relative;
   width: 380px;
@@ -3670,11 +3661,7 @@ section[id] {
     align-items: center;
     gap: 36px;
     padding: 8px 0 12px;
-    background: radial-gradient(ellipse 70% 42% at 50% 42%, #d5e1ff 0%, rgba(213, 225, 255, 0) 72%);
-  }
-
-  .glow {
-    display: none;
+    background: none;
   }
 
   .at-phone,
