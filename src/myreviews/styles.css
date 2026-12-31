@@ -1728,7 +1728,8 @@ section[id] {
   line-height: 26px;
 }
 
-.panel-list .compare-mark-table.is-yes.panel-check {
+.panel-list .compare-mark-table.is-yes.panel-check,
+.demo-checks .compare-mark-table.is-yes.panel-check {
   width: 24px;
   height: 24px;
   margin-inline: 0;
@@ -1738,7 +1739,8 @@ section[id] {
   opacity: 1;
 }
 
-.panel-list .panel-check svg {
+.panel-list .panel-check svg,
+.demo-checks .panel-check svg {
   display: block;
   width: 12px;
   height: auto;
@@ -3991,9 +3993,16 @@ section[id] {
     margin-top: 0;
   }
 
-  .panel-list .panel-check svg {
+  .panel-list .panel-check svg,
+  .demo-checks .panel-check svg {
     width: 12px;
     height: auto;
+  }
+
+  .demo-checks .compare-mark-table.is-yes.panel-check {
+    width: 24px;
+    height: 24px;
+    margin-top: -0.8px;
   }
 
   .panel-cta {
@@ -4653,7 +4662,7 @@ section[id] {
 
 .demo-checks li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
   color: #111827;
   font-size: 16px;
@@ -4661,19 +4670,8 @@ section[id] {
   line-height: 1.4;
 }
 
-.demo-check {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 23px;
-  height: 23px;
-  color: var(--blue);
-}
-
-.demo-check svg {
-  width: 23px;
-  height: 23px;
+.demo-checks .compare-mark-table.is-yes.panel-check {
+  margin-top: -0.8px;
 }
 
 .demo-wa {
