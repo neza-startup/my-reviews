@@ -8,9 +8,7 @@ import {
   faMartiniGlass,
   faMugHot,
   faScissors,
-  faStar,
   faUtensils,
-  faWifi,
 } from '@fortawesome/free-solid-svg-icons'
 
 const USES = [
@@ -21,7 +19,6 @@ const USES = [
     body: 'En la mesa o en la caja: la reseña la dejan antes de irse.',
     photo: '/myreviews/ideal/restaurantes.webp',
     alt: 'Tacos al pastor con huevo, guacamole y cebolla morada en un plato de barro',
-    badge: 'stars',
   },
   {
     id: 'bares',
@@ -30,7 +27,6 @@ const USES = [
     body: 'Que se acuerden de ti con las luces prendidas: un toque y listo.',
     photo: '/myreviews/ideal/bares.webp',
     alt: 'Cóctel rojo con una rodaja de lima sobre la barra, con botellas al fondo',
-    badge: 'nfc',
   },
   {
     id: 'cafes',
@@ -39,7 +35,6 @@ const USES = [
     body: 'En el mostrador, junto a la terminal, con el cliente ya contento.',
     photo: '/myreviews/ideal/cafes.webp',
     alt: 'Barista sirviendo café de filtro con una tetera de cuello de cisne',
-    badge: 'stars',
   },
   {
     id: 'barberias',
@@ -48,7 +43,6 @@ const USES = [
     body: 'Cuando se ven el corte en el espejo es el mejor momento para pedirla.',
     photo: '/myreviews/ideal/barberias.webp',
     alt: 'Sillas de barbero de piel café vacías en una barbería',
-    badge: 'stars',
   },
   {
     id: 'tiendas',
@@ -57,7 +51,6 @@ const USES = [
     body: 'En caja o en el aparador, sin presionar ni andar pidiendo.',
     photo: '/myreviews/ideal/tiendas.webp',
     alt: 'Puesto de artesanías en el mercado El Parián de Puebla',
-    badge: 'nfc',
   },
   {
     id: 'tours',
@@ -66,39 +59,10 @@ const USES = [
     body: 'Se la das al final del recorrido o la dejas en el punto de salida.',
     photo: '/myreviews/ideal/tours.webp',
     alt: 'Calle empedrada y el Teatro Juárez en el centro de Guanajuato',
-    badge: 'maps',
   },
 ]
 
-function PhotoBadge({ kind }) {
-  if (kind === 'stars') {
-    return (
-      <span className="ideal-badge" aria-hidden="true">
-        {Array.from({ length: 5 }, (_, index) => (
-          <FontAwesomeIcon key={index} icon={faStar} />
-        ))}
-      </span>
-    )
-  }
-
-  if (kind === 'nfc') {
-    return (
-      <span className="ideal-badge ideal-badge-nfc" aria-hidden="true">
-        <FontAwesomeIcon icon={faWifi} rotation={90} />
-        <span>NFC</span>
-      </span>
-    )
-  }
-
-  return (
-    <span className="ideal-badge ideal-badge-maps" aria-hidden="true">
-      <FontAwesomeIcon icon={faLocationDot} />
-      <span>Google Maps</span>
-    </span>
-  )
-}
-
-function IdealCard({ item, index, total, showCount = false }) {
+function IdealCard({ item, index, total, showCount = false, showIcon = false }) {
   return (
     <article className="ideal-card">
       <div className="ideal-photo">
@@ -110,10 +74,14 @@ function IdealCard({ item, index, total, showCount = false }) {
           loading="lazy"
           decoding="async"
         />
-        <PhotoBadge kind={item.badge} />
       </div>
       <div className="ideal-copy">
         <div className="ideal-title-row">
+          {showIcon ? (
+            <span className="ideal-title-icon" aria-hidden="true">
+              <FontAwesomeIcon icon={item.icon} />
+            </span>
+          ) : null}
           <h3>{item.title}</h3>
           {showCount ? <p className="ideal-count">{index + 1} / {total}</p> : null}
         </div>
@@ -258,7 +226,7 @@ export default function IdealPara() {
   return (
     <div className="ideal-grid">
       {USES.map((item, index) => (
-        <IdealCard key={item.id} item={item} index={index} total={USES.length} />
+        <IdealCard key={item.id} item={item} index={index} total={USES.length} showIcon />
       ))}
     </div>
   )

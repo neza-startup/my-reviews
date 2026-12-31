@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faArrowRight,
   faBars,
-  faChartColumn,
+  faChartSimple,
   faCheck,
   faCircleMinus,
   faLink,
@@ -56,7 +56,7 @@ const BENEFITS = [
   [faLocationDot, 'Mejor posición en Maps', 'Más reseñas, y más recientes, ayudan a que te encuentren y te elijan más fácil en Google Maps.'],
   [faMobileScreenButton, 'Sin apps', 'Funciona con el celular que ya traen: NFC o la cámara para el QR. No hay nada que descargar.'],
   [faLink, 'Link editable, sin reimprimir', '¿Cambió tu link o abriste otra sucursal? Lo editas desde el panel y la misma tarjeta sigue funcionando.'],
-  [faChartColumn, 'Conteo de toques y escaneos', 'Mira cuántas veces tocan o escanean tu tarjeta, por día y por tarjeta, para saber qué sí funciona.'],
+  [faChartSimple, 'Conteo de toques y escaneos', 'Mira cuántas veces tocan o escanean tu tarjeta, por día y por tarjeta, para saber qué sí funciona.'],
 ]
 
 const VARIANTS = [
@@ -392,6 +392,17 @@ function Bullet({ children }) {
   )
 }
 
+function FeatureCard({ icon, title, body }) {
+  return (
+    <article className="usecase">
+      <span className="usecase-icon" aria-hidden="true"><FontAwesomeIcon icon={icon} /></span>
+      <span className="accent-bar" aria-hidden="true" />
+      <h3>{title}</h3>
+      <p>{body}</p>
+    </article>
+  )
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
@@ -580,24 +591,12 @@ export default function App() {
             <div className="benefits">
               <div className="grid-3">
                 {BENEFITS.slice(0, 3).map(([icon, title, body]) => (
-                  <article className="benefit" key={title}>
-                    <div className="benefit-head">
-                      <span className="benefit-icon" aria-hidden="true"><FontAwesomeIcon icon={icon} /></span>
-                      <h3>{title}</h3>
-                    </div>
-                    <p>{body}</p>
-                  </article>
+                  <FeatureCard icon={icon} title={title} body={body} key={title} />
                 ))}
               </div>
               <div className="grid-2">
                 {BENEFITS.slice(3).map(([icon, title, body]) => (
-                  <article className="benefit" key={title}>
-                    <div className="benefit-head">
-                      <span className="benefit-icon" aria-hidden="true"><FontAwesomeIcon icon={icon} /></span>
-                      <h3>{title}</h3>
-                    </div>
-                    <p>{body}</p>
-                  </article>
+                  <FeatureCard icon={icon} title={title} body={body} key={title} />
                 ))}
               </div>
             </div>
