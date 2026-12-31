@@ -132,17 +132,17 @@ const COMPARE_MOBILE = [
 ]
 
 const HOY_STEPS = [
-  ['hoy', faFaceSmile, 'Cliente feliz', 'Sale contento de tu negocio.'],
-  ['hoy', faRightFromBracket, 'Se va del local', 'Pedirle una reseña en persona se siente incómodo.'],
-  ['hoy', faClock, 'Se le olvida', 'Y la reseña nunca llega.'],
-  ['amber', faCircleMinus, '0 reseñas nuevas', 'Tu competencia con más reseñas se lleva la confianza.'],
+  [faFaceSmile, 'Cliente feliz', 'Sale contento de tu negocio.'],
+  [faRightFromBracket, 'Se va del local', 'Pedirle una reseña en persona se siente incómodo.'],
+  [faClock, 'Se le olvida', 'Y la reseña nunca llega.'],
+  [faCircleMinus, '0 reseñas nuevas', 'Tu competencia con más reseñas se lleva la confianza.', 'result'],
 ]
 
 const MR_STEPS = [
-  ['mr', faFaceSmile, 'Cliente feliz', 'Lo invitas a reseñar mientras la experiencia está fresca.'],
-  ['mr', faMobileScreenButton, 'Acerca su celular a la tarjeta', 'Un toque o escanea el QR, sin apps ni cuentas.'],
-  ['mr', faLocationDot, 'Abre tu perfil de Google', 'Llega directo a dejar su reseña.'],
-  ['done', faStar, 'Reseña publicada ⭐', 'Más reseñas, más confianza y destacas en Google Maps.'],
+  [faFaceSmile, 'Cliente feliz', 'Lo invitas a reseñar mientras la experiencia está fresca.'],
+  [faMobileScreenButton, 'Acerca su celular a la tarjeta', 'Un toque o escanea el QR, sin apps ni cuentas.'],
+  [faLocationDot, 'Abre tu perfil de Google', 'Llega directo a dejar su reseña.'],
+  [faStar, 'Reseña publicada', 'Más reseñas, más confianza y destacas en Google Maps.', 'star'],
 ]
 
 const BANNER_PRODUCTS = [
@@ -326,11 +326,11 @@ function CompareMobile() {
 function JourneySteps({ steps, connector }) {
   return (
     <div className="journey-timeline">
-      {steps.map(([tone, icon, title, body], index) => (
-        <div className="journey-step" data-tone={tone} key={title}>
+      {steps.map(([icon, title, body, mark], index) => (
+        <div className="journey-step" data-mark={mark} key={title}>
           <div className="journey-rail">
-            <span className="journey-icon" data-tone={tone}>
-              <span><FontAwesomeIcon icon={icon} /></span>
+            <span className="journey-icon">
+              <FontAwesomeIcon icon={icon} />
             </span>
             {index < steps.length - 1 && <span className={`journey-connector ${connector}`} aria-hidden="true" />}
           </div>
@@ -340,6 +340,82 @@ function JourneySteps({ steps, connector }) {
           </div>
         </div>
       ))}
+    </div>
+  )
+}
+
+function JourneyCard({ kind, title, steps, connector, active }) {
+  return (
+    <article
+      className={`journey-card ${kind}${active ? ' is-active' : ''}`}
+      id={`journey-panel-${kind}`}
+      role="tabpanel"
+      aria-labelledby={`journey-tab-${kind}`}
+    >
+      <header className="journey-head">
+        {kind === 'hoy' ? (
+          <img className="journey-head-icon" src="/myreviews/icon-hoy-x.svg" width="24" height="24" alt="" />
+        ) : (
+          <span className="journey-head-icon journey-head-pin" aria-hidden="true">
+            <FontAwesomeIcon icon={faLocationDot} />
+          </span>
+        )}
+        <h3>{title}</h3>
+      </header>
+      <JourneySteps steps={steps} connector={connector} />
+    </article>
+  )
+}
+
+function JourneyCompare() {
+  const [mode, setMode] = useState('mr')
+  const tabs = [
+    ['hoy', 'Hoy'],
+    ['mr', 'Con myReviews'],
+  ]
+
+  const onToggleKeyDown = (event) => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft' && event.key !== 'Home' && event.key !== 'End') return
+    event.preventDefault()
+    const next = event.key === 'Home' || event.key === 'ArrowLeft' ? 'hoy' : 'mr'
+    setMode(next)
+    const buttons = event.currentTarget.querySelectorAll('[role="tab"]')
+    const index = next === 'hoy' ? 0 : 1
+    buttons[index]?.focus()
+  }
+
+  return (
+    <div className="journey">
+      <div
+        className="journey-tabs"
+        role="tablist"
+        aria-label="Comparar Hoy y Con myReviews"
+        onKeyDown={onToggleKeyDown}
+      >
+        {tabs.map(([id, label]) => {
+          const selected = mode === id
+          return (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              id={`journey-tab-${id}`}
+              aria-selected={selected}
+              aria-controls={`journey-panel-${id}`}
+              tabIndex={selected ? 0 : -1}
+              className={selected ? 'is-active' : ''}
+              onClick={() => setMode(id)}
+            >
+              {label}
+            </button>
+          )
+        })}
+      </div>
+      <JourneyCard kind="hoy" title="Hoy" steps={HOY_STEPS} connector="dashed" active={mode === 'hoy'} />
+      <span className="journey-badge" aria-hidden="true">
+        <FontAwesomeIcon icon={faArrowRight} />
+      </span>
+      <JourneyCard kind="mr" title="Con myReviews" steps={MR_STEPS} connector="solid" active={mode === 'mr'} />
     </div>
   )
 }
@@ -827,25 +903,7 @@ export default function App() {
               title={<>Atiendes increíble… y nadie se entera <span className="break">en Google.</span></>}
               sub="Tus clientes se van contentos, pero sin una forma fácil de opinar, la reseña nunca llega."
             />
-            <div className="journey">
-              <article className="journey-card hoy">
-                <header className="journey-head">
-                  <h3>Hoy</h3>
-                  <p>Lo que pasa casi siempre</p>
-                </header>
-                <JourneySteps steps={HOY_STEPS} connector="dashed" />
-              </article>
-              <span className="journey-badge" aria-hidden="true">
-                <FontAwesomeIcon icon={faArrowRight} />
-              </span>
-              <article className="journey-card mr">
-                <header className="journey-head">
-                  <h3>Con myReviews</h3>
-                  <p>La reseña pasa en el momento</p>
-                </header>
-                <JourneySteps steps={MR_STEPS} connector="solid" />
-              </article>
-            </div>
+            <JourneyCompare />
             <div className="journey-banner">
               <div className="journey-products">
                 {BANNER_PRODUCTS.map(([name, src, label]) => (
@@ -858,8 +916,11 @@ export default function App() {
               <div className="journey-banner-copy">
                 <p className="journey-banner-title">Un toque, sin apps ni cuentas.</p>
                 <p>Tu cliente reseña mientras la experiencia sigue fresca.</p>
-                <a href="#formatos">Ver formatos →</a>
               </div>
+              <a className="journey-banner-link" href="#formatos">
+                Ver formatos
+                <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </section>
