@@ -50,6 +50,7 @@ import DemoModal from './DemoModal.jsx'
 import DemoSection from './DemoSection.jsx'
 import HowItWorks from './HowItWorks.jsx'
 import IdealPara from './IdealPara.jsx'
+import Marquee from './Marquee.jsx'
 
 const BENEFITS = [
   [faStar, 'Más reseñas', 'Le pones el camino fácil a tus clientes: un toque y ya están escribiendo. Sin buscar tu negocio ni copiar links.'],
@@ -571,6 +572,8 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <Marquee />
 
         <section className="section" id="como-funciona">
           <div className="wrap stack">
