@@ -126,19 +126,28 @@ function BenefitCarousel() {
           go(active + (dx < 0 ? 1 : -1))
         }}
       >
-        <article className="benefit-slide">
-          <div className="benefit-card-top">
-            <span className="benefit-accent" aria-hidden="true" />
-            <span className="benefit-card-icon" aria-hidden="true">
-              <FontAwesomeIcon icon={item.icon} />
-            </span>
-          </div>
-          <div className="benefit-slide-title">
-            <h3>{item.title}</h3>
-            <p className="benefit-count">{active + 1} / {count}</p>
-          </div>
-          <p>{item.body}</p>
-        </article>
+        {BENEFITS.map((entry, index) => {
+          const selected = index === active
+          return (
+            <article
+              key={entry.id}
+              className={selected ? 'benefit-slide is-on' : 'benefit-slide'}
+              aria-hidden={!selected}
+            >
+              <div className="benefit-card-top">
+                <span className="benefit-accent" aria-hidden="true" />
+                <span className="benefit-card-icon" aria-hidden="true">
+                  <FontAwesomeIcon icon={entry.icon} />
+                </span>
+              </div>
+              <div className="benefit-slide-title">
+                <h3>{entry.title}</h3>
+                <p className="benefit-count">{index + 1} / {count}</p>
+              </div>
+              <p>{entry.body}</p>
+            </article>
+          )
+        })}
       </div>
 
       <div className="benefit-controls">
