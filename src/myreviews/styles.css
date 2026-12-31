@@ -1878,14 +1878,6 @@ section[id] {
   gap: 40px;
 }
 
-.benefit-intro {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 28px;
-  width: 100%;
-}
-
 #beneficios .section-header h2 {
   letter-spacing: -1.3px;
   line-height: 1.08;
@@ -5704,10 +5696,6 @@ body.demo-modal-open .wa-float {
 
   #beneficios .stack {
     gap: 32px;
-  }
-
-  .benefit-intro {
-    gap: 24px;
   }
 
   #beneficios .wrap {

@@ -567,14 +567,12 @@ export default function App() {
 
         <section className="section" id="beneficios">
           <div className="wrap stack">
-            <div className="benefit-intro">
-              <Header
-                title="Todo lo que necesitas para juntar reseñas"
-                sub="Hecho para negocios locales que quieren crecer empezando con lo esencial."
-              />
-              <QuoteLink className="btn btn-primary">Pide tu tarjeta</QuoteLink>
-            </div>
+            <Header
+              title="Todo lo que necesitas para juntar reseñas"
+              sub="Hecho para negocios locales que quieren crecer empezando con lo esencial."
+            />
             <Beneficios />
+            <QuoteLink className="btn btn-primary">Pide tu tarjeta</QuoteLink>
           </div>
         </section>
 
