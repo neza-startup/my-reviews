@@ -6166,12 +6166,8 @@ body.demo-modal-open .wa-float {
   }
 
   .ideal-carousel .ideal-title-row {
-    align-items: center;
-    gap: 10px;
-  }
-
-  .ideal-carousel .ideal-count {
-    margin-left: auto;
+    align-items: baseline;
+    gap: 12px;
   }
 
   .ideal-carousel .ideal-card h3 {
