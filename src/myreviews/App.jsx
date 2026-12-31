@@ -6,20 +6,17 @@ import {
   faBars,
   faCheck,
   faCircleMinus,
+  faClock,
+  faFaceSmile,
   faLocationDot,
   faMinus,
   faMobileScreen,
-  faMobileScreenButton,
   faPalette,
   faPlus,
   faRightFromBracket,
   faStar,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons'
-import {
-  faClock,
-  faFaceSmile,
-} from '@fortawesome/free-regular-svg-icons'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import {
   CHOOSE_WHATSAPP_URL,
@@ -140,7 +137,7 @@ const HOY_STEPS = [
 
 const MR_STEPS = [
   [faFaceSmile, 'Cliente feliz', 'Lo invitas a reseñar mientras la experiencia está fresca.'],
-  [faMobileScreenButton, 'Acerca su celular a la tarjeta', 'Un toque o escanea el QR, sin apps ni cuentas.'],
+  [faMobileScreen, 'Acerca su celular a la tarjeta', 'Un toque o escanea el QR, sin apps ni cuentas.'],
   [faLocationDot, 'Abre tu perfil de Google', 'Llega directo a dejar su reseña.'],
   [faStar, 'Reseña publicada', 'Más reseñas, más confianza y destacas en Google Maps.', 'star'],
 ]
