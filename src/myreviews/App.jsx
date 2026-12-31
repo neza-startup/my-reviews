@@ -3,25 +3,19 @@ import { createPortal } from 'react-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faArrowRight,
-  faBagShopping,
   faBars,
-  faChartColumn,
+  faChartSimple,
   faCheck,
   faCircleMinus,
-  faMessage,
   faLink,
   faLocationDot,
-  faMartiniGlass,
   faMinus,
   faMobileScreen,
   faMobileScreenButton,
-  faMugHot,
   faPalette,
   faPlus,
   faRightFromBracket,
-  faScissors,
   faStar,
-  faUtensils,
   faXmark,
 } from '@fortawesome/free-solid-svg-icons'
 import {
@@ -54,20 +48,16 @@ import ContactChannels from './ContactChannels.jsx'
 import ContactSection from './ContactSection.jsx'
 import DemoModal from './DemoModal.jsx'
 import DemoSection from './DemoSection.jsx'
+import HowItWorks from './HowItWorks.jsx'
+import IdealPara from './IdealPara.jsx'
 import Marquee from './Marquee.jsx'
-
-const STEPS = [
-  ['01', faMobileScreenButton, 'Acerca el celular o escanea el QR', 'Tu cliente toca la tarjeta con su celular (NFC) o escanea el QR con la cámara. Lo que le quede más a la mano.'],
-  ['02', faMessage, 'Deja su reseña', 'Se abre directo la página de reseñas de tu negocio en Google Maps. Pone sus estrellas, escribe un comentario y listo.'],
-  ['03', faLocationDot, 'Tu negocio sube en Google Maps', 'Más reseñas recientes ayudan a que más gente te encuentre y te elija cuando busca cerca de ella.'],
-]
 
 const BENEFITS = [
   [faStar, 'Más reseñas', 'Le pones el camino fácil a tus clientes: un toque y ya están escribiendo. Sin buscar tu negocio ni copiar links.'],
   [faLocationDot, 'Mejor posición en Maps', 'Más reseñas, y más recientes, ayudan a que te encuentren y te elijan más fácil en Google Maps.'],
   [faMobileScreenButton, 'Sin apps', 'Funciona con el celular que ya traen: NFC o la cámara para el QR. No hay nada que descargar.'],
   [faLink, 'Link editable, sin reimprimir', '¿Cambió tu link o abriste otra sucursal? Lo editas desde el panel y la misma tarjeta sigue funcionando.'],
-  [faChartColumn, 'Conteo de toques y escaneos', 'Mira cuántas veces tocan o escanean tu tarjeta, por día y por tarjeta, para saber qué sí funciona.'],
+  [faChartSimple, 'Conteo de toques y escaneos', 'Mira cuántas veces tocan o escanean tu tarjeta, por día y por tarjeta, para saber qué sí funciona.'],
 ]
 
 const VARIANTS = [
@@ -92,15 +82,6 @@ const ROWS = [
   ['Café La Esquina', '2', '1,284', '612'],
   ['Barbería Don Beto', '1', '436', '201'],
   ['Taquería El Güero', '3', '902', '388'],
-]
-
-const USES = [
-  [faUtensils, 'Restaurantes', 'En la mesa o en la caja: la reseña la dejan antes de irse.'],
-  [faMartiniGlass, 'Bares', 'Que se acuerden de ti con las luces prendidas: un toque y listo.'],
-  [faMugHot, 'Cafés', 'En el mostrador, junto a la terminal, con el cliente ya contento.'],
-  [faScissors, 'Barberías', 'Cuando se ven el corte en el espejo es el mejor momento para pedirla.'],
-  [faBagShopping, 'Tiendas', 'En caja o en el aparador, sin presionar ni andar pidiendo.'],
-  [faLocationDot, 'Tours', 'Se la das al final del recorrido o la dejas en el punto de salida.'],
 ]
 
 const PLANS = [
@@ -412,6 +393,17 @@ function Bullet({ children }) {
   )
 }
 
+function FeatureCard({ icon, title, body }) {
+  return (
+    <article className="usecase">
+      <span className="usecase-icon" aria-hidden="true"><FontAwesomeIcon icon={icon} /></span>
+      <span className="accent-bar" aria-hidden="true" />
+      <h3>{title}</h3>
+      <p>{body}</p>
+    </article>
+  )
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
@@ -586,50 +578,28 @@ export default function App() {
         <section className="section" id="como-funciona">
           <div className="wrap stack">
             <Header
-              tag="Cómo funciona"
               title="Así de fácil: tocar, reseñar, destacar"
               sub="Tres pasos y tu cliente ya te dejó su opinión, sin complicarse."
             />
-            <div className="grid-3">
-              {STEPS.map(([number, icon, title, body]) => (
-                <article className="step" key={number}>
-                  <div className="step-head">
-                    <p className="num">{number}</p>
-                    <span className="step-rule" aria-hidden="true"><i /><i /><i /><i /><i /></span>
-                    <span className="step-chip" aria-hidden="true"><FontAwesomeIcon icon={icon} /></span>
-                  </div>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </article>
-              ))}
-            </div>
+            <HowItWorks />
           </div>
         </section>
 
         <section className="section" id="beneficios">
           <div className="wrap stack">
             <Header
-              tag="Beneficios"
               title={<>Todo lo que necesitas para juntar <span className="break">reseñas</span></>}
               sub="Hecho para negocios locales que quieren crecer empezando con lo esencial."
             />
             <div className="benefits">
               <div className="grid-3">
                 {BENEFITS.slice(0, 3).map(([icon, title, body]) => (
-                  <article className="benefit" key={title}>
-                    <span className="icon-bubble"><FontAwesomeIcon icon={icon} /></span>
-                    <h3>{title}</h3>
-                    <p>{body}</p>
-                  </article>
+                  <FeatureCard icon={icon} title={title} body={body} key={title} />
                 ))}
               </div>
               <div className="grid-2">
                 {BENEFITS.slice(3).map(([icon, title, body]) => (
-                  <article className="benefit" key={title}>
-                    <span className="icon-bubble"><FontAwesomeIcon icon={icon} /></span>
-                    <h3>{title}</h3>
-                    <p>{body}</p>
-                  </article>
+                  <FeatureCard icon={icon} title={title} body={body} key={title} />
                 ))}
               </div>
             </div>
@@ -639,7 +609,6 @@ export default function App() {
         <section className="section" id="personalizada">
           <div className="wrap stack">
             <Header
-              tag="Personalizada para tu negocio"
               title={<>Una tarjeta con tu marca, no una <span className="break">genérica</span></>}
               sub="Cada tarjeta y stand es personalizado: tu nombre, tus colores, tu link de reseñas y tu QR. Eliges el estilo que va con tu negocio."
             />
@@ -662,7 +631,6 @@ export default function App() {
         <section className="section" id="panel">
           <div className="wrap panel-layout">
             <div className="panel-copy">
-              <Tag>Tu panel</Tag>
               <h2>Todas tus tarjetas en un solo lugar</h2>
               <p>Entra a tu panel, mira cómo van tus tarjetas y cambia a dónde mandan, sin tocar la tarjeta física.</p>
               <div className="bullets">
@@ -725,27 +693,16 @@ export default function App() {
         <section className="section" id="ideal">
           <div className="wrap stack">
             <Header
-              tag="Ideal para"
               title="Si tienes clientes contentos, te sirve"
               sub="Negocios locales donde pedir una reseña a tiempo hace toda la diferencia."
             />
-            <div className="grid-3">
-              {USES.map(([icon, title, body]) => (
-                <article className="usecase" key={title}>
-                  <span className="usecase-icon" aria-hidden="true"><FontAwesomeIcon icon={icon} /></span>
-                  <span className="accent-bar" aria-hidden="true" />
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </article>
-              ))}
-            </div>
+            <IdealPara />
           </div>
         </section>
 
         <section className="section" id="te-suena">
           <div className="wrap stack journey-stack">
             <Header
-              tag="Escenario"
               title={<>Atiendes increíble… y nadie se entera <span className="break">en Google.</span></>}
               sub="Tus clientes se van contentos, pero sin una forma fácil de opinar, la reseña nunca llega."
             />
@@ -789,7 +746,6 @@ export default function App() {
         <section className="section" id="formatos">
           <div className="wrap stack">
             <Header
-              tag="Formatos"
               title="Elige cómo lo quieres en tu negocio"
               sub="Todos los formatos van personalizados con tu marca y se pagan una sola vez. El panel es de cobro mensual."
             />
