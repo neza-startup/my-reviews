@@ -1849,6 +1849,10 @@ section[id] {
   color: var(--body);
 }
 
+.stat-label-wrap {
+  display: none;
+}
+
 .stat strong {
   font-weight: 700;
   font-size: 30px;
@@ -4511,28 +4515,57 @@ section[id] {
     --s: 0.4;
   }
 
+  .dash-title {
+    font-size: 18px;
+    line-height: 24px;
+    color: #0b0b0f;
+  }
+
   .stats {
     gap: 8px;
+    height: 88px;
   }
 
   .stat {
-    padding: 14px 6px;
+    height: 88px;
+    padding: 10px;
+    border: 0;
+    border-radius: 16px;
+    background: #f7f7f8;
+    gap: 3px;
   }
 
   .stat span {
-    font-size: 11px;
-    line-height: 15px;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    color: #5b6270;
+  }
+
+  .stat:last-child .stat-label-full {
+    display: none;
+  }
+
+  .stat .stat-label-wrap {
+    display: block;
+    line-height: 14px;
   }
 
   .stat strong {
-    font-size: 22px;
-    line-height: 28px;
+    order: -1;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 29px;
+    color: #0b0b0f;
   }
 
   .dashboard {
-    padding: 16px;
-    border-radius: 22px;
-    gap: 16px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    gap: 12px;
   }
 
   .dashboard,
@@ -4552,55 +4585,133 @@ section[id] {
     flex-direction: column;
     width: 100%;
     background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 16px;
+    border: 0;
+    border-radius: 20px;
+    padding: 14px 14px 12px;
+    box-shadow: inset 0 0 0 1px #e5e7eb;
     overflow: hidden;
   }
 
   .dash-cards-head {
-    padding: 10px 16px;
-    background: #f7f7f8;
-    color: #5b6270;
-    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 4px;
+    background: none;
+    color: #0b0b0f;
+    font-size: 14px;
     font-weight: 600;
-    line-height: 18px;
+    line-height: 20px;
+  }
+
+  .dash-cards-count {
+    color: #5b6270;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
   }
 
   .dash-card {
     background: #fff;
-    border-top: 1px solid #e5e7eb;
-    padding: 12px 16px;
+    border-top: 0;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 8px 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .dash-card:nth-last-child(2) {
+    border-bottom: 0;
+  }
+
+  .dash-card-biz {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 1px;
   }
 
-  .dash-card:nth-child(odd) {
-    background: #fafafb;
-  }
-
-  .dash-card p:first-child {
+  .dash-card-biz p:first-child {
     font-weight: 600;
-    font-size: 15px;
-    line-height: 21px;
+    font-size: 14px;
+    line-height: 19px;
     color: #0b0b0f;
   }
 
-  .dash-card p:nth-child(2) {
-    font-size: 14px;
-    line-height: 20px;
+  .dash-card-biz p:last-child {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
     color: #5b6270;
   }
 
-  .dash-card p:last-child {
+  .dash-card-taps {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1px;
+    text-align: right;
+  }
+
+  .dash-card-taps p:first-child {
+    font-weight: 600;
     font-size: 14px;
-    line-height: 20px;
+    line-height: 19px;
+    color: #0b0b0f;
+  }
+
+  .dash-card-taps p:last-child {
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 15px;
+    color: #5b6270;
+  }
+
+  .dashboard > .dest {
+    display: none;
+  }
+
+  .dash-dest {
+    margin-top: 12px;
+    background: #f7f7f8;
+    border-radius: 14px;
+    padding: 10px 10px 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dash-dest > div {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .dash-dest-label {
+    font-weight: 500;
+    font-size: 11px;
+    line-height: 15px;
+    color: #5b6270;
+  }
+
+  .dash-dest-url {
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 17px;
     color: #2f6bff;
   }
 
-  .dest {
-    align-items: flex-start;
-    flex-direction: column;
+  .dash-dest .edit-btn {
+    flex: none;
+    font-size: 12px;
+    line-height: 16px;
+    padding: 8px 12px;
   }
 
   .final {
