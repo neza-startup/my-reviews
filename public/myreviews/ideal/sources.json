@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Restaurantes",
+    "file": "restaurantes.jpg",
+    "id": "27365304",
+    "source_url": "https://www.pexels.com/photo/close-up-of-tacos-served-in-a-restaurant-27365304/",
+    "download_url": "https://images.pexels.com/photos/27365304/pexels-photo-27365304.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/"
+  },
+  {
+    "name": "Bares",
+    "file": "bares.jpg",
+    "id": "15327057",
+    "source_url": "https://www.pexels.com/photo/cocktail-on-counter-in-bar-15327057/",
+    "download_url": "https://images.pexels.com/photos/15327057/pexels-photo-15327057.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/"
+  },
+  {
+    "name": "Cafés",
+    "file": "cafes.jpg",
+    "id": "30267628",
+    "source_url": "https://www.pexels.com/photo/barista-pouring-coffee-with-precision-in-cafe-30267628/",
+    "download_url": "https://images.pexels.com/photos/30267628/pexels-photo-30267628.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/"
+  },
+  {
+    "name": "Barberías",
+    "file": "barberias.jpg",
+    "id": "13138476",
+    "source_url": "https://www.pexels.com/photo/brown-leather-barbers-chairs-in-a-barber-shop-13138476/",
+    "download_url": "https://images.pexels.com/photos/13138476/pexels-photo-13138476.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/"
+  },
+  {
+    "name": "Tiendas",
+    "file": "tiendas.jpg",
+    "id": "19676106",
+    "source_url": "https://www.pexels.com/photo/view-of-a-store-at-el-parian-handcraft-market-in-puebla-mexico-19676106/",
+    "download_url": "https://images.pexels.com/photos/19676106/pexels-photo-19676106.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/"
+  },
+  {
+    "name": "Tours",
+    "file": "tours.jpg",
+    "id": "16356524",
+    "source_url": "https://www.pexels.com/photo/people-on-street-in-guanajuato-16356524/",
+    "download_url": "https://images.pexels.com/photos/16356524/pexels-photo-16356524.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "license": "Pexels License",
+    "license_url": "https://www.pexels.com/license/"
+  }
+]
