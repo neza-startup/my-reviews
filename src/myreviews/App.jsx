@@ -50,12 +50,7 @@ import HowItWorks from './HowItWorks.jsx'
 import IdealPara from './IdealPara.jsx'
 import Marquee from './Marquee.jsx'
 import Beneficios from './Beneficios.jsx'
-
-const VARIANTS = [
-  ['classic', 'Tu Negocio', 'Clásica blanca'],
-  ['black', 'Barbería Don Beto', 'Premium negra'],
-  ['brand', 'Taquería El Güero', 'Con el color de tu marca'],
-]
+import Formatos from './Formatos.jsx'
 
 const BULLETS = [
   'Tus negocios y sus tarjetas',
@@ -582,19 +577,7 @@ export default function App() {
               title={<>Una tarjeta con tu marca, no una <span className="break">genérica</span></>}
               sub="Cada tarjeta y stand es personalizado: tu nombre, tus colores, tu link de reseñas y tu QR. Eliges el estilo que va con tu negocio."
             />
-            <div className="variants">
-              {VARIANTS.map(([theme, business, caption]) => (
-                <figure className="variant" key={theme}>
-                  <Scaled scale="variant">
-                    <Card theme={theme} business={business} />
-                  </Scaled>
-                  <figcaption>
-                    <p className="caption-title">{caption}</p>
-                    <p className="caption-biz">{business}</p>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
+            <Formatos />
           </div>
         </section>
 
