@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCircleCheck } from '@fortawesome/free-solid-svg-icons'
+import { faCheck } from '@fortawesome/free-solid-svg-icons'
 import CalendlyEmbed, { CALENDLY_MIN_HEIGHT, CALENDLY_MOBILE_HEIGHT } from './CalendlyEmbed.jsx'
 import ContactOptions from './ContactOptions.jsx'
 
@@ -60,8 +60,8 @@ export default function DemoSection() {
         <ul className="demo-checks">
           {CHECKS.map((item) => (
             <li key={item}>
-              <span className="demo-check" aria-hidden="true">
-                <FontAwesomeIcon icon={faCircleCheck} />
+              <span className="compare-mark compare-mark-table is-yes panel-check" aria-hidden="true">
+                <FontAwesomeIcon icon={faCheck} />
               </span>
               <span>{item}</span>
             </li>
