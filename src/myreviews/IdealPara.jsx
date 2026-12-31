@@ -181,7 +181,7 @@ function IdealCarousel() {
           go(active + (dx < 0 ? 1 : -1))
         }}
       >
-        <IdealCard item={item} index={active} total={count} showCount />
+        <IdealCard item={item} index={active} total={count} showCount showIcon />
       </div>
 
       <div className="ideal-controls">

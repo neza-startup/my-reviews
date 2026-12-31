@@ -1999,7 +1999,7 @@ section[id] {
   align-items: stretch;
   gap: 12px;
   min-width: 0;
-  height: 193px;
+  height: 213px;
   padding: 28px;
   background: #fff;
   border: 1.5px solid #e5e7eb;
@@ -2018,7 +2018,7 @@ section[id] {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 20px;
+  height: 40px;
 }
 
 .benefit-accent {
@@ -2032,6 +2032,11 @@ section[id] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #eef3ff;
   color: #2f6bff;
   line-height: 0;
 }
@@ -2165,8 +2170,8 @@ section[id] {
 .ideal-title-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  justify-content: flex-start;
+  gap: 10px;
 }
 
 .ideal-title-icon {
@@ -2174,13 +2179,17 @@ section[id] {
   align-items: center;
   justify-content: center;
   flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #eef3ff;
   color: #2f6bff;
   line-height: 0;
 }
 
 .ideal-title-icon svg {
   display: block;
-  height: 18px;
+  height: 16px;
   width: auto;
 }
 
@@ -2697,7 +2706,7 @@ section[id] {
 }
 
 .journey-rail {
-  width: 24px;
+  width: 40px;
   flex: none;
   position: relative;
   display: flex;
@@ -2706,39 +2715,41 @@ section[id] {
 }
 
 .journey-icon {
-  width: 24px;
-  height: 24px;
-  color: #8a91a0;
+  width: 40px;
+  height: 40px;
+  color: #8a8f98;
+  background: #ececee;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   line-height: 0;
   flex: none;
-  font-size: 18px;
   position: relative;
   z-index: 1;
 }
 
 .journey-icon svg {
   display: block;
-  height: 1em;
+  height: 18px;
   width: auto;
 }
 
-.journey-card.hoy .journey-step[data-mark="result"] .journey-icon {
-  color: #3f3f46;
+.journey-card.mr .journey-icon {
+  background: #eef3ff;
+  color: #2f6bff;
 }
 
 .journey-card.mr .journey-step[data-mark="star"] .journey-icon {
-  color: #2f6bff;
-  font-size: 20px;
+  background: #2f6bff;
+  color: #fff;
 }
 
 .journey-connector {
   position: absolute;
   left: 50%;
-  top: calc(50% + 20px);
-  height: calc(100% - 40px);
+  top: calc(50% + 28px);
+  height: calc(100% - 56px);
   transform: translateX(-50%);
   pointer-events: none;
 }
@@ -4077,16 +4088,26 @@ section[id] {
   }
 
   .journey-step {
-    gap: 14px;
+    gap: 12px;
     min-height: 96px;
   }
 
-  .journey-icon {
-    font-size: 17px;
+  .journey-rail {
+    width: 36px;
   }
 
-  .journey-card.mr .journey-step[data-mark="star"] .journey-icon {
-    font-size: 18px;
+  .journey-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .journey-icon svg {
+    height: 16px;
+  }
+
+  .journey-connector {
+    top: calc(50% + 26px);
+    height: calc(100% - 52px);
   }
 
   .journey-copy strong {
@@ -6145,8 +6166,12 @@ body.demo-modal-open .wa-float {
   }
 
   .ideal-carousel .ideal-title-row {
-    align-items: baseline;
-    gap: 12px;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ideal-carousel .ideal-count {
+    margin-left: auto;
   }
 
   .ideal-carousel .ideal-card h3 {
@@ -6350,9 +6375,9 @@ body.demo-modal-open .wa-float {
   .benefit-slide {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
     width: 100%;
-    height: 184px;
+    min-height: 204px;
     padding: 24px;
     background: #fff;
     border: 1.5px solid #e5e7eb;

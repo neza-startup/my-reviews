@@ -6,7 +6,7 @@ import {
   faChevronRight,
   faLink,
   faLocationDot,
-  faMobileScreenButton,
+  faMobileScreen,
   faStar,
 } from '@fortawesome/free-solid-svg-icons'
 
@@ -28,7 +28,7 @@ const BENEFITS = [
   {
     id: 'sin-apps',
     tab: 'Sin apps',
-    icon: faMobileScreenButton,
+    icon: faMobileScreen,
     title: 'Sin apps',
     body: 'Funciona con el celular que ya traen: NFC o la cámara para el QR. No hay nada que descargar.',
   },
@@ -127,6 +127,12 @@ function BenefitCarousel() {
         }}
       >
         <article className="benefit-slide">
+          <div className="benefit-card-top">
+            <span className="benefit-accent" aria-hidden="true" />
+            <span className="benefit-card-icon" aria-hidden="true">
+              <FontAwesomeIcon icon={item.icon} />
+            </span>
+          </div>
           <div className="benefit-slide-title">
             <h3>{item.title}</h3>
             <p className="benefit-count">{active + 1} / {count}</p>
