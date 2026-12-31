@@ -505,7 +505,15 @@ export default function App() {
               <span className="line">Más reseñas en Google</span>
               <span className="line accent">con un solo toque</span>
             </h1>
-            <p className="hero-sub">Tarjetas y stands de mesa personalizados para tu negocio. Tus clientes acercan el celular o escanean el QR y llegan directo a dejar su reseña en Google Maps.</p>
+            <p className="hero-sub">
+              Tarjetas y stands de mesa personalizados
+              <br className="hero-sub-break" />
+              {' '}para tu negocio. Tus clientes acercan el celular
+              <br className="hero-sub-break" />
+              {' '}o escanean el QR y llegan directo a dejar
+              <br className="hero-sub-break" />
+              {' '}su reseña en Google Maps.
+            </p>
             <div className="cta-row">
               <QuoteLink className="btn btn-primary">Pide tu tarjeta</QuoteLink>
               <a className="btn btn-secondary" href="#como-funciona">
@@ -515,35 +523,37 @@ export default function App() {
             </div>
             <div className="hero-trust">
               <div className="hero-trust-item">
-                <span className="hero-trust-icon" aria-hidden="true">
+                <span className="hero-trust-icon hero-trust-icon-phone" aria-hidden="true">
                   <FontAwesomeIcon icon={faMobileScreen} />
                 </span>
-                <p>Con un toque o con QR</p>
+                <p>Con un toque<br className="hero-trust-break" /> o con QR</p>
               </div>
               <div className="hero-trust-item">
-                <span className="hero-trust-icon" aria-hidden="true">
+                <span className="hero-trust-icon hero-trust-icon-palette" aria-hidden="true">
                   <FontAwesomeIcon icon={faPalette} />
                 </span>
-                <p>Tarjetas y stands personalizados</p>
+                <p>Tarjetas y stands<br className="hero-trust-break" /> personalizados</p>
               </div>
               <div className="hero-trust-item">
-                <span className="hero-trust-icon" aria-hidden="true">
+                <span className="hero-trust-icon hero-trust-icon-star" aria-hidden="true">
                   <FontAwesomeIcon icon={faStar} />
                 </span>
-                <p>Directo a tu reseña en Google</p>
+                <p>Directo a tu reseña<br className="hero-trust-break" /> en Google</p>
               </div>
             </div>
             <div className="hero-visual" aria-hidden="true">
               <img className="glow" src="/myreviews/hero-glow.svg" alt="" />
-              <Scaled className="at-phone" scale="hero-phone">
-                <Phone />
-              </Scaled>
-              <Scaled className="at-card" scale="hero-card">
-                <Card />
-              </Scaled>
-              <Scaled className="at-stand" scale="hero-stand">
-                <Stand />
-              </Scaled>
+              <div className="hero-visual-stage">
+                <Scaled className="at-phone" scale="hero-phone">
+                  <Phone />
+                </Scaled>
+                <Scaled className="at-card" scale="hero-card">
+                  <Card />
+                </Scaled>
+                <Scaled className="at-stand" scale="hero-stand">
+                  <Stand />
+                </Scaled>
+              </div>
             </div>
           </div>
         </section>
