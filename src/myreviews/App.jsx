@@ -52,8 +52,8 @@ import Marquee from './Marquee.jsx'
 import Beneficios from './Beneficios.jsx'
 
 const VARIANTS = [
-  ['classic', 'Tu Negocio', 'Clásica · blanca'],
-  ['black', 'Barbería Don Beto', 'Premium · negra'],
+  ['classic', 'Tu Negocio', 'Clásica blanca'],
+  ['black', 'Barbería Don Beto', 'Premium negra'],
   ['brand', 'Taquería El Güero', 'Con el color de tu marca'],
 ]
 
