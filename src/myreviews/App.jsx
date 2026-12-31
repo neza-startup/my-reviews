@@ -4,10 +4,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faArrowRight,
   faBars,
-  faChartSimple,
   faCheck,
   faCircleMinus,
-  faLink,
   faLocationDot,
   faMinus,
   faMobileScreen,
@@ -51,14 +49,7 @@ import DemoSection from './DemoSection.jsx'
 import HowItWorks from './HowItWorks.jsx'
 import IdealPara from './IdealPara.jsx'
 import Marquee from './Marquee.jsx'
-
-const BENEFITS = [
-  [faStar, 'Más reseñas', 'Le pones el camino fácil a tus clientes: un toque y ya están escribiendo. Sin buscar tu negocio ni copiar links.'],
-  [faLocationDot, 'Mejor posición en Maps', 'Más reseñas, y más recientes, ayudan a que te encuentren y te elijan más fácil en Google Maps.'],
-  [faMobileScreenButton, 'Sin apps', 'Funciona con el celular que ya traen: NFC o la cámara para el QR. No hay nada que descargar.'],
-  [faLink, 'Link editable, sin reimprimir', '¿Cambió tu link o abriste otra sucursal? Lo editas desde el panel y la misma tarjeta sigue funcionando.'],
-  [faChartSimple, 'Conteo de toques y escaneos', 'Mira cuántas veces tocan o escanean tu tarjeta, por día y por tarjeta, para saber qué sí funciona.'],
-]
+import Beneficios from './Beneficios.jsx'
 
 const VARIANTS = [
   ['classic', 'Tu Negocio', 'Clásica · blanca'],
@@ -393,17 +384,6 @@ function Bullet({ children }) {
   )
 }
 
-function FeatureCard({ icon, title, body }) {
-  return (
-    <article className="usecase">
-      <span className="usecase-icon" aria-hidden="true"><FontAwesomeIcon icon={icon} /></span>
-      <span className="accent-bar" aria-hidden="true" />
-      <h3>{title}</h3>
-      <p>{body}</p>
-    </article>
-  )
-}
-
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
@@ -587,22 +567,14 @@ export default function App() {
 
         <section className="section" id="beneficios">
           <div className="wrap stack">
-            <Header
-              title={<>Todo lo que necesitas para juntar <span className="break">reseñas</span></>}
-              sub="Hecho para negocios locales que quieren crecer empezando con lo esencial."
-            />
-            <div className="benefits">
-              <div className="grid-3">
-                {BENEFITS.slice(0, 3).map(([icon, title, body]) => (
-                  <FeatureCard icon={icon} title={title} body={body} key={title} />
-                ))}
-              </div>
-              <div className="grid-2">
-                {BENEFITS.slice(3).map(([icon, title, body]) => (
-                  <FeatureCard icon={icon} title={title} body={body} key={title} />
-                ))}
-              </div>
+            <div className="benefit-intro">
+              <Header
+                title="Todo lo que necesitas para juntar reseñas"
+                sub="Hecho para negocios locales que quieren crecer empezando con lo esencial."
+              />
+              <QuoteLink className="btn btn-primary">Pide tu tarjeta</QuoteLink>
             </div>
+            <Beneficios />
           </div>
         </section>
 
