@@ -1187,20 +1187,17 @@ section[id] {
 }
 
 .how-num {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 1;
-  width: 36px;
-  height: 36px;
-  border-radius: 18px;
-  background: var(--blue);
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: #2f6bff;
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 700;
   line-height: 1;
   font-variant-numeric: normal;
 }
@@ -1217,7 +1214,7 @@ section[id] {
   align-self: start;
   width: 33px;
   height: 3px;
-  margin: 46px auto 0;
+  margin: 257.5px auto 0;
 }
 
 .how-card {
@@ -1254,8 +1251,17 @@ section[id] {
   width: 100%;
 }
 
-.how-card h3 {
+.how-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   width: 100%;
+  min-height: 28px;
+}
+
+.how-card h3 {
+  flex: 1 1 auto;
+  min-width: 0;
   font-size: 20px;
   font-weight: 600;
   line-height: 28px;
@@ -1464,6 +1470,10 @@ section[id] {
 
 .how-panel .how-card-copy {
   gap: 8px;
+}
+
+.how-panel .how-card-title {
+  gap: 0;
 }
 
 .how-panel .how-card h3 {
