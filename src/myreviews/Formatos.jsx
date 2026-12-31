@@ -10,9 +10,9 @@ import {
 import { Card, Scaled } from './pieces.jsx'
 
 const VARIANTS = [
-  ['classic', 'Tu Negocio', 'Clásica blanca', faStar],
-  ['black', 'Barbería Don Beto', 'Premium negra', faCrown],
-  ['brand', 'Taquería El Güero', 'Con el color de tu marca', faPaintbrush],
+  ['classic', 'Tu Negocio', 'Clásica blanca', faStar, 'Clásica blanca'],
+  ['black', 'Barbería Don Beto', 'Premium negra', faCrown, 'Premium negra'],
+  ['brand', 'Taquería El Güero', 'Con el color de tu marca', faPaintbrush, 'Personalizada'],
 ]
 
 const MOBILE_QUERY = '(max-width: 767px)'
@@ -107,7 +107,7 @@ function FormatosMobile() {
   return (
     <div className="formatos-mobile">
       <div className="formatos-chips" ref={chipsRef} role="tablist" aria-label="Estilos de tarjeta">
-        {VARIANTS.map(([theme, , caption, icon], index) => {
+        {VARIANTS.map(([theme, , , icon, chip], index) => {
           const selected = index === active
           return (
             <button
@@ -120,7 +120,7 @@ function FormatosMobile() {
               onClick={() => go(index)}
             >
               <FontAwesomeIcon icon={icon} />
-              <span>{caption}</span>
+              <span>{chip}</span>
             </button>
           )
         })}
@@ -153,12 +153,12 @@ function FormatosMobile() {
           <FontAwesomeIcon icon={faChevronLeft} />
         </button>
         <div className="formatos-dots">
-          {VARIANTS.map(([theme, , caption], index) => (
+          {VARIANTS.map(([theme, , , , chip], index) => (
             <button
               key={theme}
               type="button"
               className={index === active ? 'is-on' : ''}
-              aria-label={`${caption}, ${index + 1} de ${count}`}
+              aria-label={`${chip}, ${index + 1} de ${count}`}
               aria-current={index === active ? 'true' : undefined}
               onClick={() => go(index)}
             />
