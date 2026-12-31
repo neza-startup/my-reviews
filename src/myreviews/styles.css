@@ -2620,7 +2620,7 @@ section[id] {
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 48px;
+  gap: 64px;
   align-items: stretch;
 }
 
