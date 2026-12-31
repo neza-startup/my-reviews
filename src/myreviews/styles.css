@@ -2605,6 +2605,16 @@ section[id] {
   gap: 56px;
 }
 
+@media (min-width: 1024px) {
+  #te-suena .section-header {
+    width: min(1280px, 100%);
+  }
+
+  #te-suena .section-header .break {
+    display: inline;
+  }
+}
+
 .journey {
   width: 100%;
   position: relative;
