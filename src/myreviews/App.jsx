@@ -609,7 +609,9 @@ export default function App() {
               <ul className="panel-list">
                 {BULLETS.map((item) => (
                   <li key={item}>
-                    <span className="panel-dot" aria-hidden="true" />
+                    <span className="compare-mark compare-mark-table is-yes panel-check" aria-hidden="true">
+                      <FontAwesomeIcon icon={faCheck} />
+                    </span>
                     {item}
                   </li>
                 ))}
