@@ -4010,6 +4010,40 @@ section[id] {
     width: 100%;
   }
 
+  #panel .panel-layout {
+    align-items: stretch;
+    gap: 0;
+  }
+
+  #panel .panel-copy {
+    display: contents;
+  }
+
+  #panel .panel-copy h2 {
+    order: 1;
+  }
+
+  #panel .panel-copy > p {
+    order: 2;
+    margin-top: 28px;
+  }
+
+  #panel .dashboard {
+    order: 3;
+    width: 100%;
+    margin-top: 32px;
+  }
+
+  #panel .panel-list {
+    order: 4;
+    margin-top: 32px;
+  }
+
+  #panel .panel-cta {
+    order: 5;
+    margin-top: 28px;
+  }
+
   .step,
   .format,
   .faq {
