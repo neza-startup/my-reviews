@@ -1728,17 +1728,23 @@ section[id] {
   line-height: 26px;
 }
 
-.panel-list .panel-check {
-  width: 26px;
-  height: 26px;
+.panel-list .compare-mark-table.is-yes.panel-check {
+  width: 24px;
+  height: 24px;
   margin-inline: 0;
-  margin-top: 0;
+  margin-top: 1px;
+  background: #eef3ff;
+  color: #2f6bff;
+  opacity: 1;
 }
 
 .panel-list .panel-check svg {
   display: block;
-  height: 11px;
-  width: auto;
+  width: 12px;
+  height: auto;
+  opacity: 1;
+  color: #2f6bff;
+  fill: currentColor;
 }
 
 .panel-cta {
@@ -3979,14 +3985,15 @@ section[id] {
     line-height: 24px;
   }
 
-  .panel-list .panel-check {
+  .panel-list .compare-mark-table.is-yes.panel-check {
     width: 24px;
     height: 24px;
     margin-top: 0;
   }
 
   .panel-list .panel-check svg {
-    height: 10px;
+    width: 12px;
+    height: auto;
   }
 
   .panel-cta {
