@@ -874,7 +874,7 @@ export default function App() {
                     <p className="dash-dest-label">Link de destino · Café La Esquina</p>
                     <p className="dash-dest-url">g.page/r/ejemplo/review</p>
                   </div>
-                  <span className="dash-dest-edit">Editar link</span>
+                  <span className="edit-btn">Editar link</span>
                 </div>
               </div>
               <div className="dash-scroll">
