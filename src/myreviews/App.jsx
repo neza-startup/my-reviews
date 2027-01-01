@@ -55,19 +55,16 @@ const BULLETS = [
   'Link de destino editable',
 ]
 
-const STATS = [
-  ['Toques', '2,622'],
-  ['Escaneos', '1,201'],
-  ['Tarjetas activas', '6'],
-]
-
-const ROWS = [
-  ['Café La Esquina', '2', '1,284', '612'],
-  ['Barbería Don Beto', '1', '436', '201'],
-  ['Taquería El Güero', '3', '902', '388'],
-]
-
 const SHOW_KIT_PANEL = false
+
+const PANEL_IPAD_WIDTHS = [800, 1200, 1600, 1920]
+const PANEL_IPAD_SIZES = '(max-width: 720px) 142vw, (max-width: 1319px) min(1187px, 118vw), 1187px'
+
+function panelIpadSrcSet(ext) {
+  return PANEL_IPAD_WIDTHS
+    .map((width) => `/myreviews/panel-ipad/panel-ipad-${width}.${ext} ${width}w`)
+    .join(', ')
+}
 
 const PLANS = [
   {
@@ -831,80 +828,30 @@ export default function App() {
                 <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
               </QuoteLink>
             </div>
-            <div className="dashboard" aria-hidden="true">
-              <div className="dash-top">
-                <p className="dash-title">Panel myReviews</p>
-              </div>
-              <div className="stats">
-                {STATS.map(([label, value]) => (
-                  <div className="stat" key={label}>
-                    <span>
-                      <span className="stat-label-full">{label}</span>
-                      {label === 'Tarjetas activas' ? (
-                        <span className="stat-label-wrap">
-                          Tarjetas
-                          <br />
-                          activas
-                        </span>
-                      ) : null}
-                    </span>
-                    <strong>{value}</strong>
-                  </div>
-                ))}
-              </div>
-              <div className="dash-cards">
-                <div className="dash-cards-head">
-                  <span>Negocios</span>
-                  <span className="dash-cards-count">3 negocios</span>
-                </div>
-                {ROWS.map(([name, cards, taps]) => (
-                  <div className="dash-card" key={name}>
-                    <div className="dash-card-biz">
-                      <p>{name}</p>
-                      <p>{cards} {cards === '1' ? 'tarjeta' : 'tarjetas'}</p>
-                    </div>
-                    <div className="dash-card-taps">
-                      <p>{taps}</p>
-                      <p>toques</p>
-                    </div>
-                  </div>
-                ))}
-                <div className="dash-dest">
-                  <div>
-                    <p className="dash-dest-label">Link de destino · Café La Esquina</p>
-                    <p className="dash-dest-url">g.page/r/ejemplo/review</p>
-                  </div>
-                  <span className="edit-btn">Editar link</span>
-                </div>
-              </div>
-              <div className="dash-scroll">
-                <div className="dash-table">
-                  <div className="dash-head">
-                    <span className="col-negocio">Negocio</span>
-                    <span className="col-tarjetas">Tarjetas</span>
-                    <span className="col-toques">Toques</span>
-                    <span className="col-escaneos">Escaneos</span>
-                    <span className="col-link">Link de destino</span>
-                  </div>
-                  {ROWS.map(([name, cards, taps, scans]) => (
-                    <div className="dash-row" key={name}>
-                      <span className="col-negocio">{name}</span>
-                      <span className="col-tarjetas">{cards}</span>
-                      <span className="col-toques">{taps}</span>
-                      <span className="col-escaneos">{scans}</span>
-                      <span className="col-link">g.page/r/ejemplo</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="dest">
-                <div>
-                  <p className="dest-label">Link de destino · Café La Esquina</p>
-                  <p className="dest-url">https://g.page/r/ejemplo/review</p>
-                </div>
-                <span className="edit-btn">Editar link</span>
-              </div>
-            </div>
+            <figure className="panel-ipad">
+              <picture>
+                <source
+                  type="image/avif"
+                  srcSet={panelIpadSrcSet('avif')}
+                  sizes={PANEL_IPAD_SIZES}
+                />
+                <source
+                  type="image/webp"
+                  srcSet={panelIpadSrcSet('webp')}
+                  sizes={PANEL_IPAD_SIZES}
+                />
+                <img
+                  src="/myreviews/panel-ipad/panel-ipad-1200.png"
+                  srcSet={panelIpadSrcSet('png')}
+                  sizes={PANEL_IPAD_SIZES}
+                  width="1920"
+                  height="1280"
+                  alt="Panel de myReviews en iPad"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </figure>
           </div>
         </section>
 
