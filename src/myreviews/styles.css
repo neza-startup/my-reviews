@@ -1663,7 +1663,7 @@ section[id] {
 }
 
 #panel {
-  padding: 96px 0 140px;
+  padding: 96px 0;
   overflow-x: clip;
 }
 
@@ -1792,31 +1792,25 @@ section[id] {
 }
 
 .panel-ipad {
-  position: relative;
-  width: 760px;
+  width: 770px;
   max-width: 100%;
-  aspect-ratio: 760 / 540.472;
   flex: none;
   margin: 0;
   overflow: visible;
+  filter:
+    drop-shadow(0 20px 40px rgba(15, 23, 42, 0.10))
+    drop-shadow(0 4px 10px rgba(15, 23, 42, 0.06));
 }
 
-.panel-ipad picture {
-  position: absolute;
-  left: -28.153%;
-  top: -23.341%;
+.panel-ipad picture,
+.panel-ipad img {
   display: block;
-  width: 156.225%;
-  max-width: none;
+  width: 100%;
+  height: auto;
 }
 
 .panel-ipad img {
-  width: 100%;
-  height: auto;
-  max-width: none;
-  aspect-ratio: 1920 / 1280;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 94%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 94%, transparent 100%);
+  aspect-ratio: 1245 / 889;
 }
 
 #beneficios {
@@ -4098,7 +4092,7 @@ section[id] {
   }
 
   #panel {
-    padding: 56px 0 68px;
+    padding: 56px 0;
   }
 
   .panel-copy {
@@ -4146,9 +4140,14 @@ section[id] {
     gap: 40px;
   }
 
-  #panel .panel-copy,
-  #panel .panel-ipad {
+  #panel .panel-copy {
     width: 100%;
+  }
+
+  #panel .panel-ipad {
+    width: calc(100% * 1245 / 1229);
+    max-width: none;
+    margin-inline: calc((100% - (100% * 1245 / 1229)) / 2);
   }
 
   .step,
