@@ -57,8 +57,8 @@ const BULLETS = [
 
 const SHOW_KIT_PANEL = false
 
-const PANEL_IPAD_WIDTHS = [800, 1200, 1245]
-const PANEL_IPAD_SIZES = '(max-width: 720px) 624px, 770px'
+const PANEL_IPAD_WIDTHS = [800, 1200, 1600, 2312]
+const PANEL_IPAD_SIZES = '(max-width: 720px) 1156px, 1156px'
 
 function panelIpadSrcSet(ext) {
   return PANEL_IPAD_WIDTHS
@@ -844,8 +844,8 @@ export default function App() {
                   src="/myreviews/panel-ipad/panel-ipad-1200.png"
                   srcSet={panelIpadSrcSet('png')}
                   sizes={PANEL_IPAD_SIZES}
-                  width="1245"
-                  height="889"
+                  width="2312"
+                  height="1651"
                   alt="Panel de myReviews en iPad"
                   loading="lazy"
                   decoding="async"

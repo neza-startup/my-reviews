@@ -1810,7 +1810,7 @@ section[id] {
 }
 
 .panel-ipad img {
-  aspect-ratio: 1245 / 889;
+  aspect-ratio: 2312 / 1651;
 }
 
 #beneficios {
@@ -4145,9 +4145,9 @@ section[id] {
   }
 
   #panel .panel-ipad {
-    width: calc(100% * 1245 / 1229);
+    width: calc(100% * 2312 / 2284);
     max-width: none;
-    margin-inline: calc((100% - (100% * 1245 / 1229)) / 2);
+    margin-inline: calc((100% - (100% * 2312 / 2284)) / 2);
   }
 
   .step,
