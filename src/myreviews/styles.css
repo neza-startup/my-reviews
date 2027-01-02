@@ -1664,7 +1664,7 @@ section[id] {
 
 #panel {
   padding: 96px 0;
-  overflow-x: clip;
+  overflow: visible;
 }
 
 #panel .wrap {
@@ -1792,14 +1792,11 @@ section[id] {
 }
 
 .panel-ipad {
-  width: 770px;
+  width: 760px;
   max-width: 100%;
   flex: none;
   margin: 0;
   overflow: visible;
-  filter:
-    drop-shadow(0 20px 40px rgba(15, 23, 42, 0.10))
-    drop-shadow(0 4px 10px rgba(15, 23, 42, 0.06));
 }
 
 .panel-ipad picture,
@@ -1810,7 +1807,7 @@ section[id] {
 }
 
 .panel-ipad img {
-  aspect-ratio: 2312 / 1651;
+  aspect-ratio: 1609 / 1069;
 }
 
 #beneficios {
@@ -4145,9 +4142,9 @@ section[id] {
   }
 
   #panel .panel-ipad {
-    width: calc(100% * 2312 / 2284);
-    max-width: none;
-    margin-inline: calc((100% - (100% * 2312 / 2284)) / 2);
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
   }
 
   .step,
