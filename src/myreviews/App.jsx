@@ -57,9 +57,11 @@ const BULLETS = [
 
 const SHOW_KIT_PANEL = false
 
-const PANEL_IPAD_SIZES = '(max-width: 720px) calc(100vw - 40px), 760px'
+const PANEL_IPAD_SIZES = '(min-width: 1024px) 760px, calc(100vw - 40px)'
 const PANEL_IPAD_WEBP_SRCSET =
-  '/myreviews/panel-ipad/panel-ipad-800.webp 800w, /myreviews/panel-ipad/panel-ipad-1234.webp 1234w'
+  '/myreviews/panel-ipad/panel-ipad-800.webp 800w, /myreviews/panel-ipad/panel-ipad-1520.webp 1520w, /myreviews/panel-ipad/panel-ipad-2614.webp 2614w'
+const PANEL_IPAD_PNG_SRCSET =
+  '/myreviews/panel-ipad/panel-ipad-1520.png 1520w, /myreviews/panel-ipad/panel-ipad-2614.png 2614w'
 
 const PLANS = [
   {
@@ -831,9 +833,11 @@ export default function App() {
                   sizes={PANEL_IPAD_SIZES}
                 />
                 <img
-                  src="/myreviews/panel-ipad/panel-ipad-1234.png"
-                  width="1234"
-                  height="878"
+                  src="/myreviews/panel-ipad/panel-ipad-2614.png"
+                  srcSet={PANEL_IPAD_PNG_SRCSET}
+                  sizes={PANEL_IPAD_SIZES}
+                  width="2614"
+                  height="1860"
                   alt="Panel de myReviews en iPad"
                   loading="lazy"
                   decoding="async"
