@@ -19,6 +19,8 @@ export const STAND_WHATSAPP_URL = whatsappUrl('Hola, quiero un stand de mostrado
 
 export const KIT_WHATSAPP_URL = whatsappUrl('Hola, quiero el kit tarjeta + stand myReviews para mi negocio.')
 
+export const PANEL_WHATSAPP_URL = whatsappUrl('Hola, quiero el panel myReviews para mi negocio.')
+
 export const CHOOSE_WHATSAPP_URL = whatsappUrl('Hola, no sé cuál formato myReviews me conviene. ¿Me ayudan a elegir?')
 
 export const SITE_URL = 'https://myreviews.nezastartup.com'
