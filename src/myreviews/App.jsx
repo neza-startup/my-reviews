@@ -75,13 +75,17 @@ const PANEL_IPAD_VERTICAL_WEBP_SRCSET =
 const PANEL_IPAD_VERTICAL_PNG_SRCSET =
   '/myreviews/panel-ipad/panel-ipad-vertical-640.png 640w, /myreviews/panel-ipad/panel-ipad-vertical-960.png 960w'
 
+const PRICE_PRECIOS = '/myreviews/precios'
+
 const PLANS = [
   {
     product: 'tarjeta',
     tab: 'Tarjeta',
-    src: '/myreviews/precios/tarjeta.svg',
     width: 144,
     height: 218,
+    webpSrcSet: `${PRICE_PRECIOS}/tarjeta-218.webp 1x, ${PRICE_PRECIOS}/tarjeta-436.webp 2x, ${PRICE_PRECIOS}/tarjeta-654.webp 3x`,
+    pngSrc: `${PRICE_PRECIOS}/tarjeta-218.png`,
+    pngSrcSet: `${PRICE_PRECIOS}/tarjeta-218.png 1x, ${PRICE_PRECIOS}/tarjeta-436.png 2x, ${PRICE_PRECIOS}/tarjeta-654.png 3x`,
     title: 'Tarjeta NFC + QR',
     body: 'Tamaño tarjeta de crédito. La dejas en el mostrador, la caja o la entregas en mano.',
     price: '$349',
@@ -92,9 +96,11 @@ const PLANS = [
   {
     product: 'placa',
     tab: 'Placa',
-    src: '/myreviews/precios/placa.svg',
     width: 217,
     height: 217,
+    webpSrcSet: `${PRICE_PRECIOS}/placa-182.webp 1x, ${PRICE_PRECIOS}/placa-364.webp 2x, ${PRICE_PRECIOS}/placa-546.webp 3x`,
+    pngSrc: `${PRICE_PRECIOS}/placa-182.png`,
+    pngSrcSet: `${PRICE_PRECIOS}/placa-182.png 1x, ${PRICE_PRECIOS}/placa-364.png 2x, ${PRICE_PRECIOS}/placa-546.png 3x`,
     title: 'Placa adherible',
     body: 'Pégala en la puerta, el mostrador, la vitrina o la mesa. Siempre lista para recibir reseñas.',
     price: '$449',
@@ -106,9 +112,11 @@ const PLANS = [
     product: 'stand',
     tab: 'Stand',
     featured: true,
-    src: '/myreviews/precios/stand.svg',
     width: 146,
     height: 200,
+    webpSrcSet: `${PRICE_PRECIOS}/stand-200.webp 1x, ${PRICE_PRECIOS}/stand-400.webp 2x, ${PRICE_PRECIOS}/stand-600.webp 3x`,
+    pngSrc: `${PRICE_PRECIOS}/stand-200.png`,
+    pngSrcSet: `${PRICE_PRECIOS}/stand-200.png 1x, ${PRICE_PRECIOS}/stand-400.png 2x, ${PRICE_PRECIOS}/stand-600.png 3x`,
     title: 'Stand de mostrador',
     body: 'Acrílico vertical para mesas y barras. Se ve de lejos y siempre está a la mano.',
     price: '$549',
@@ -560,7 +568,17 @@ function PriceCard({ plan, active = true, mobile = false }) {
             />
           </picture>
         ) : (
-          <img src={plan.src} alt="" width={plan.width} height={plan.height} />
+          <picture>
+            <source type="image/webp" srcSet={plan.webpSrcSet} />
+            <img
+              src={plan.pngSrc}
+              srcSet={plan.pngSrcSet}
+              alt=""
+              width={plan.width}
+              height={plan.height}
+              decoding="async"
+            />
+          </picture>
         )}
       </div>
       <div className="price-info">
