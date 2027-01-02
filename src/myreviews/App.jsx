@@ -55,18 +55,6 @@ const BULLETS = [
   'Link de destino editable',
 ]
 
-const STATS = [
-  ['Toques', '2,622'],
-  ['Escaneos', '1,201'],
-  ['Tarjetas activas', '6'],
-]
-
-const ROWS = [
-  ['Café La Esquina', '2', '1,284', '612'],
-  ['Barbería Don Beto', '1', '436', '201'],
-  ['Taquería El Güero', '3', '902', '388'],
-]
-
 const SHOW_KIT_PANEL = false
 
 const PANEL_IPAD_MEDIA = '(min-width: 721px)'
@@ -77,6 +65,13 @@ const PANEL_IPAD_PNG_SRCSET =
   '/myreviews/panel-ipad/panel-ipad-1520.png 1520w, /myreviews/panel-ipad/panel-ipad-2614.png 2614w'
 const PANEL_IPAD_PLACEHOLDER =
   'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='
+
+const PANEL_IPAD_VERTICAL_MEDIA = '(max-width: 720px)'
+const PANEL_IPAD_VERTICAL_SIZES = 'min(320px, calc(100vw - 40px))'
+const PANEL_IPAD_VERTICAL_WEBP_SRCSET =
+  '/myreviews/panel-ipad/panel-ipad-vertical-320.webp 320w, /myreviews/panel-ipad/panel-ipad-vertical-640.webp 640w, /myreviews/panel-ipad/panel-ipad-vertical-960.webp 960w, /myreviews/panel-ipad/panel-ipad-vertical-2790.webp 2790w'
+const PANEL_IPAD_VERTICAL_PNG_SRCSET =
+  '/myreviews/panel-ipad/panel-ipad-vertical-640.png 640w, /myreviews/panel-ipad/panel-ipad-vertical-960.png 960w'
 
 const PLANS = [
   {
@@ -840,80 +835,29 @@ export default function App() {
                 <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
               </QuoteLink>
             </div>
-            <div className="dashboard" aria-hidden="true">
-              <div className="dash-top">
-                <p className="dash-title">Panel myReviews</p>
-              </div>
-              <div className="stats">
-                {STATS.map(([label, value]) => (
-                  <div className="stat" key={label}>
-                    <span>
-                      <span className="stat-label-full">{label}</span>
-                      {label === 'Tarjetas activas' ? (
-                        <span className="stat-label-wrap">
-                          Tarjetas
-                          <br />
-                          activas
-                        </span>
-                      ) : null}
-                    </span>
-                    <strong>{value}</strong>
-                  </div>
-                ))}
-              </div>
-              <div className="dash-cards">
-                <div className="dash-cards-head">
-                  <span>Negocios</span>
-                  <span className="dash-cards-count">3 negocios</span>
-                </div>
-                {ROWS.map(([name, cards, taps]) => (
-                  <div className="dash-card" key={name}>
-                    <div className="dash-card-biz">
-                      <p>{name}</p>
-                      <p>{cards} {cards === '1' ? 'tarjeta' : 'tarjetas'}</p>
-                    </div>
-                    <div className="dash-card-taps">
-                      <p>{taps}</p>
-                      <p>toques</p>
-                    </div>
-                  </div>
-                ))}
-                <div className="dash-dest">
-                  <div>
-                    <p className="dash-dest-label">Link de destino · Café La Esquina</p>
-                    <p className="dash-dest-url">g.page/r/ejemplo/review</p>
-                  </div>
-                  <span className="edit-btn">Editar link</span>
-                </div>
-              </div>
-              <div className="dash-scroll">
-                <div className="dash-table">
-                  <div className="dash-head">
-                    <span className="col-negocio">Negocio</span>
-                    <span className="col-tarjetas">Tarjetas</span>
-                    <span className="col-toques">Toques</span>
-                    <span className="col-escaneos">Escaneos</span>
-                    <span className="col-link">Link de destino</span>
-                  </div>
-                  {ROWS.map(([name, cards, taps, scans]) => (
-                    <div className="dash-row" key={name}>
-                      <span className="col-negocio">{name}</span>
-                      <span className="col-tarjetas">{cards}</span>
-                      <span className="col-toques">{taps}</span>
-                      <span className="col-escaneos">{scans}</span>
-                      <span className="col-link">g.page/r/ejemplo</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="dest">
-                <div>
-                  <p className="dest-label">Link de destino · Café La Esquina</p>
-                  <p className="dest-url">https://g.page/r/ejemplo/review</p>
-                </div>
-                <span className="edit-btn">Editar link</span>
-              </div>
-            </div>
+            <figure className="panel-ipad-vertical">
+              <picture>
+                <source
+                  media={PANEL_IPAD_VERTICAL_MEDIA}
+                  type="image/webp"
+                  srcSet={PANEL_IPAD_VERTICAL_WEBP_SRCSET}
+                  sizes={PANEL_IPAD_VERTICAL_SIZES}
+                />
+                <source
+                  media={PANEL_IPAD_VERTICAL_MEDIA}
+                  srcSet={PANEL_IPAD_VERTICAL_PNG_SRCSET}
+                  sizes={PANEL_IPAD_VERTICAL_SIZES}
+                />
+                <img
+                  src={PANEL_IPAD_PLACEHOLDER}
+                  width="2790"
+                  height="3922"
+                  alt="Panel de myReviews en iPad"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </figure>
             <figure className="panel-ipad">
               <picture>
                 <source
