@@ -161,10 +161,38 @@ const MR_STEPS = [
   [faStar, 'Reseña publicada', 'Más reseñas, más confianza y destacas en Google Maps.', 'star'],
 ]
 
+const BANNER_UN_TOQUE = '/myreviews/un-toque'
+
 const BANNER_PRODUCTS = [
-  ['tarjeta', '/myreviews/banner-tarjeta.svg', 'Tarjeta'],
-  ['stand', '/myreviews/banner-stand.svg', 'Stand'],
-  ['placa', '/myreviews/banner-placa.svg', 'Placa'],
+  {
+    name: 'tarjeta',
+    label: 'Tarjeta',
+    width: 86,
+    height: 129,
+    webpSrcSet: `${BANNER_UN_TOQUE}/tarjeta@1x.webp 1x, ${BANNER_UN_TOQUE}/tarjeta@2x.webp 2x, ${BANNER_UN_TOQUE}/tarjeta@3x.webp 3x`,
+    pngSrc: `${BANNER_UN_TOQUE}/tarjeta@1x.png`,
+    pngSrcSet: `${BANNER_UN_TOQUE}/tarjeta@1x.png 1x, ${BANNER_UN_TOQUE}/tarjeta@2x.png 2x, ${BANNER_UN_TOQUE}/tarjeta@3x.png 3x`,
+  },
+  {
+    name: 'stand',
+    label: 'Stand',
+    width: 103,
+    height: 121,
+    sizes: '(max-width: 900px) 88.95px, 103.19px',
+    webpSrcSet: `${BANNER_UN_TOQUE}/stand@1x.webp 103w, ${BANNER_UN_TOQUE}/stand@2x.webp 206w, ${BANNER_UN_TOQUE}/stand@3x.webp 310w`,
+    pngSrc: `${BANNER_UN_TOQUE}/stand@1x.png`,
+    pngSrcSet: `${BANNER_UN_TOQUE}/stand@1x.png 103w, ${BANNER_UN_TOQUE}/stand@2x.png 206w, ${BANNER_UN_TOQUE}/stand@3x.png 310w`,
+  },
+  {
+    name: 'placa',
+    label: 'Placa',
+    width: 128,
+    height: 128,
+    sizes: '(max-width: 900px) 106.05px, 128.14px',
+    webpSrcSet: `${BANNER_UN_TOQUE}/placa@1x.webp 128w, ${BANNER_UN_TOQUE}/placa@2x.webp 256w, ${BANNER_UN_TOQUE}/placa@3x.webp 384w`,
+    pngSrc: `${BANNER_UN_TOQUE}/placa@1x.png`,
+    pngSrcSet: `${BANNER_UN_TOQUE}/placa@1x.png 128w, ${BANNER_UN_TOQUE}/placa@2x.png 256w, ${BANNER_UN_TOQUE}/placa@3x.png 384w`,
+  },
 ]
 
 const FAQS = [
@@ -952,10 +980,27 @@ export default function App() {
             <JourneyCompare />
             <div className="journey-banner">
               <div className="journey-products">
-                {BANNER_PRODUCTS.map(([name, src, label]) => (
-                  <div className="journey-product" data-product={name} key={name}>
-                    <span className="journey-visual"><img src={src} alt="" /></span>
-                    <span className="journey-label">{label}</span>
+                {BANNER_PRODUCTS.map((product) => (
+                  <div className="journey-product" data-product={product.name} key={product.name}>
+                    <span className="journey-visual">
+                      <picture>
+                        <source
+                          type="image/webp"
+                          srcSet={product.webpSrcSet}
+                          sizes={product.sizes}
+                        />
+                        <img
+                          src={product.pngSrc}
+                          srcSet={product.pngSrcSet}
+                          sizes={product.sizes}
+                          alt=""
+                          width={product.width}
+                          height={product.height}
+                          decoding="async"
+                        />
+                      </picture>
+                    </span>
+                    <span className="journey-label">{product.label}</span>
                   </div>
                 ))}
               </div>
