@@ -25,6 +25,7 @@ import {
   FACEBOOK_URL,
   INSTAGRAM_URL,
   KIT_WHATSAPP_URL,
+  PANEL_WHATSAPP_URL,
   MAPS_URL,
   NEZA_HOST,
   NEZA_URL,
@@ -55,7 +56,8 @@ const BULLETS = [
   'Link de destino editable',
 ]
 
-const SHOW_KIT_PANEL = false
+const SHOW_PANEL = true
+const SHOW_KIT = false
 
 const PANEL_IPAD_MEDIA = '(min-width: 721px)'
 const PANEL_IPAD_SIZES = '760px'
@@ -115,6 +117,19 @@ const PLANS = [
     href: STAND_WHATSAPP_URL,
   },
 ]
+
+const PANEL_PLAN = {
+  product: 'panel',
+  title: 'Panel myReviews',
+  body: 'Administra todas tus tarjetas en un solo lugar y cambia a dónde llevan cuando quieras.',
+  price: '$149',
+  mxn: 'MXN /mes (Pago mensual)',
+  items: BULLETS,
+  button: 'Quiero el panel',
+  href: PANEL_WHATSAPP_URL,
+}
+
+const PRICE_PANEL_IPAD_SIZES = '(max-width: 1100px) 42vw, 235px'
 
 const COMPARE = [
   ['Tu logo, colores y diseño a la medida', 'yes', 'no'],
@@ -453,15 +468,6 @@ function Header({ tag, title, sub }) {
   )
 }
 
-function Bullet({ children }) {
-  return (
-    <p className="bullet">
-      <span className="dot" aria-hidden="true" />
-      {children}
-    </p>
-  )
-}
-
 function PriceBullet({ children }) {
   return (
     <p className="bullet">
@@ -509,7 +515,25 @@ function PriceCard({ plan, active = true, mobile = false }) {
       } : {})}
     >
       <div className="price-visual" data-product={plan.product}>
-        <img src={plan.src} alt="" width={plan.width} height={plan.height} />
+        {plan.product === 'panel' ? (
+          <picture>
+            <source
+              type="image/webp"
+              srcSet={PANEL_IPAD_WEBP_SRCSET}
+              sizes={PRICE_PANEL_IPAD_SIZES}
+            />
+            <img
+              src="/myreviews/panel-ipad/panel-ipad-1520.png"
+              srcSet={PANEL_IPAD_PNG_SRCSET}
+              sizes={PRICE_PANEL_IPAD_SIZES}
+              alt=""
+              width="2614"
+              height="1860"
+            />
+          </picture>
+        ) : (
+          <img src={plan.src} alt="" width={plan.width} height={plan.height} />
+        )}
       </div>
       <div className="price-info">
         <div className="price-text">
@@ -519,7 +543,7 @@ function PriceCard({ plan, active = true, mobile = false }) {
         <div className="price-block">
           <p className="price-row">
             <span className="price-num">{plan.price}</span>
-            <span className="price-mxn">MXN c/u (Pago único)</span>
+            <span className="price-mxn">{plan.mxn || 'MXN c/u (Pago único)'}</span>
           </p>
         </div>
         <div className="price-rule" aria-hidden="true" />
@@ -587,7 +611,7 @@ function PricePlans() {
           })}
         </div>
       ) : null}
-      <div className="price-plans">
+      <div className={SHOW_PANEL ? 'price-plans has-panel' : 'price-plans'}>
         {PLANS.map((plan) => (
           <PriceCard
             key={plan.product}
@@ -596,8 +620,33 @@ function PricePlans() {
             mobile={mobile}
           />
         ))}
+        {SHOW_PANEL && !mobile ? <PriceCard plan={PANEL_PLAN} /> : null}
       </div>
+      {SHOW_PANEL && mobile ? <PricePanelMobile /> : null}
     </>
+  )
+}
+
+function PricePanelMobile() {
+  return (
+    <article className="price-panel-mobile">
+      <div className="price-text">
+        <h3>{PANEL_PLAN.title}</h3>
+        <p>{PANEL_PLAN.body}</p>
+      </div>
+      <div className="price-panel-mobile-detail">
+        <p className="price-row">
+          <span className="price-num">{PANEL_PLAN.price}</span>
+          <span className="price-mxn">{PANEL_PLAN.mxn}</span>
+        </p>
+        <div className="price-bullets">
+          {PANEL_PLAN.items.map((item) => <PriceBullet key={item}>{item}</PriceBullet>)}
+        </div>
+      </div>
+      <QuoteLink className="btn btn-secondary price-btn" href={PANEL_PLAN.href}>
+        {PANEL_PLAN.button}
+      </QuoteLink>
+    </article>
   )
 }
 
@@ -929,59 +978,45 @@ export default function App() {
               sub="Todos los formatos van personalizados con tu marca y se pagan una sola vez. El panel es de cobro mensual."
             />
             <PricePlans />
-            {SHOW_KIT_PANEL ? (
-              <div className="price-pair">
-                <article className="price-kit">
-                  <div className="price-kit-visual">
-                    <img src="/myreviews/precios/kit.svg" alt="" width="330" height="230" />
+            {SHOW_KIT ? (
+              <article className="price-kit">
+                <div className="price-kit-visual">
+                  <img src="/myreviews/precios/kit.svg" alt="" width="330" height="230" />
+                </div>
+                <div className="price-kit-copy">
+                  <div className="price-kit-pills">
+                    <span className="price-pill price-pill-solid">Mejor valor</span>
+                    <span className="price-pill price-pill-ghost">Pago único</span>
                   </div>
-                  <div className="price-kit-copy">
-                    <div className="price-kit-pills">
-                      <span className="price-pill price-pill-solid">Mejor valor</span>
-                      <span className="price-pill price-pill-ghost">Pago único</span>
-                    </div>
-                    <div className="price-text">
-                      <h3>Kit tarjeta + stand</h3>
-                      <p>Llévate la tarjeta personalizada y el stand de mostrador juntos.</p>
-                    </div>
-                    <div className="price-kit-price">
-                      <p className="price-row">
-                        <span className="price-num">$799</span>
-                        <span className="price-mxn">MXN</span>
-                      </p>
-                      <p className="price-kit-note">Por separado, la tarjeta y el stand suman $898 MXN.</p>
-                    </div>
-                    <QuoteLink className="btn btn-white price-kit-btn" href={KIT_WHATSAPP_URL}>Quiero el kit</QuoteLink>
-                  </div>
-                </article>
-                <article className="price-panel">
                   <div className="price-text">
-                    <h3>Panel myReviews</h3>
-                    <p>Para ver tus tarjetas en un solo lugar y cambiar a dónde mandan.</p>
+                    <h3>Kit tarjeta + stand</h3>
+                    <p>Llévate la tarjeta personalizada y el stand de mostrador juntos.</p>
                   </div>
-                  <div className="price-block">
-                    <p className="price-row price-row-panel">
-                      <span className="price-num">$149</span>
-                      <span className="price-mxn">MXN /mes</span>
+                  <div className="price-kit-price">
+                    <p className="price-row">
+                      <span className="price-num">$799</span>
+                      <span className="price-mxn">MXN</span>
                     </p>
-                    <span className="price-pill">Pago mensual</span>
+                    <p className="price-kit-note">Por separado, la tarjeta y el stand suman $898 MXN.</p>
                   </div>
-                  <div className="price-bullets">
-                    <Bullet>Tus negocios y sus tarjetas</Bullet>
-                    <Bullet>Toques y escaneos por tarjeta</Bullet>
-                    <Bullet>Link de destino editable</Bullet>
-                  </div>
-                </article>
-              </div>
+                  <QuoteLink className="btn btn-white price-kit-btn" href={KIT_WHATSAPP_URL}>Quiero el kit</QuoteLink>
+                </div>
+              </article>
             ) : null}
-            <div className="price-band">
-              <div className="price-band-copy">
-                <h3>¿No sabes cuál te conviene?</h3>
-                <p>Escríbenos, cuéntanos de tu negocio y te ayudamos a elegir. Te atendemos en persona en Cuernavaca y CDMX.</p>
+            <div className="price-foot">
+              <div className="price-band">
+                <div className="price-band-copy">
+                  <h3>¿No sabes cuál te conviene?</h3>
+                  <p>Escríbenos, cuéntanos de tu negocio y te ayudamos a elegir. Te atendemos en persona en Cuernavaca y CDMX.</p>
+                </div>
+                <QuoteLink className="btn btn-secondary price-band-btn" href={CHOOSE_WHATSAPP_URL}>
+                  <FontAwesomeIcon icon={faWhatsapp} aria-hidden="true" />
+                  Escríbenos por WhatsApp
+                </QuoteLink>
               </div>
-              <QuoteLink className="btn btn-primary price-band-btn" href={CHOOSE_WHATSAPP_URL}>Escríbenos por WhatsApp</QuoteLink>
+              <div className="price-split" aria-hidden="true" />
+              <p className="price-note">Precios en pesos mexicanos (MXN). Todos los formatos incluyen diseño personalizado con tu marca.</p>
             </div>
-            <p className="price-note">Precios en pesos mexicanos (MXN). Todos los formatos incluyen diseño personalizado con tu marca.</p>
           </div>
         </section>
 
