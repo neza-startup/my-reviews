@@ -2728,25 +2728,30 @@ section[id] {
   justify-content: center;
 }
 
+.journey-visual picture,
 .journey-visual img {
   display: block;
   max-width: none;
+}
+
+.journey-visual img {
   height: auto;
+  object-fit: contain;
 }
 
 .journey-product[data-product="tarjeta"] img {
   width: 85.65px;
-  height: 128.81px;
+  height: auto;
 }
 
 .journey-product[data-product="stand"] img {
   width: 103.19px;
-  height: 121.4px;
+  height: auto;
 }
 
 .journey-product[data-product="placa"] img {
   width: 128.14px;
-  height: 128.14px;
+  height: auto;
 }
 
 .journey-label {
@@ -4089,17 +4094,17 @@ section[id] {
 
   .journey-product[data-product="tarjeta"] img {
     width: 73.84px;
-    height: 111.05px;
+    height: auto;
   }
 
   .journey-product[data-product="stand"] img {
     width: 88.95px;
-    height: 104.65px;
+    height: auto;
   }
 
   .journey-product[data-product="placa"] img {
     width: 106.05px;
-    height: 106.05px;
+    height: auto;
   }
 
   .journey-banner-copy {
